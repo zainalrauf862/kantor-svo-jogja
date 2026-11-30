@@ -1,19 +1,79 @@
 {
  "sumber": "Diringkas dari laporan kontraktor & arsitek (PT HWG Arsitek) di grup WhatsApp proyek. Terbaru di atas.",
  "kondisi": {
-  "per_tanggal": "2026-10-22",
+  "per_tanggal": "2026-11-27",
   "area": [
+   {
+    "nama": "Ruang Meeting Besar",
+    "status": "berjalan",
+    "sekarang": "Plafon gypsum kotak-kotak tertutup, tahap compound",
+    "detail": "Rak kayu ber-LED mulai berdiri · HPL backdrop panggung sudah dipilih (21 Nov)"
+   },
+   {
+    "nama": "Area panggung",
+    "status": "berjalan",
+    "sekarang": "Struktur panggung bata lengkung berdiri, sedang diurug",
+    "detail": "Plafon aula belum dipasang · partisi gypsum di sekeliling aula sedang diplamir"
+   },
+   {
+    "nama": "Ruang CEO & toilet CEO",
+    "status": "berjalan",
+    "sekarang": "Plafon gypsum bertingkat terpasang, tahap compound",
+    "detail": "Toilet CEO: keramik mozaik dinding bawah terpasang, lantai belum (23 Nov)"
+   },
+   {
+    "nama": "Ruang HRD & Finance",
+    "status": "berjalan",
+    "sekarang": "Dinding & plafon gypsum tertutup, tahap compound",
+    "detail": ""
+   },
+   {
+    "nama": "Ruang Kreatif",
+    "status": "berjalan",
+    "sekarang": "Partisi gypsum berdiri & sudah dicompound",
+    "detail": "Plafon belum ditutup"
+   },
+   {
+    "nama": "Dapur",
+    "status": "berjalan",
+    "sekarang": "Plafon gypsum terpasang, tahap compound",
+    "detail": "Kitchen set: HPL Natural Oak, kulkas 4 pintu (dipilih 21 Nov)"
+   },
+   {
+    "nama": "Area makan outdoor",
+    "status": "berjalan",
+    "sekarang": "Roster terpasang, partisi gypsum dicompound",
+    "detail": "Plafon gypsum di sisi depan, bagian tengah ekspos dicat hitam · keramik lantai abu-abu muda dipilih (23 Okt)"
+   },
+   {
+    "nama": "Musholla",
+    "status": "berjalan",
+    "sekarang": "Plafon gypsum sudah tertutup",
+    "detail": "Dinding belum finishing · lantai direncanakan vinyl"
+   },
+   {
+    "nama": "Area tempat wudhu",
+    "status": "berjalan",
+    "sekarang": "Keramik mozaik dinding bawah terpasang",
+    "detail": "Lantai belum dicor/dikeramik"
+   },
+   {
+    "nama": "Toilet coffee shop",
+    "status": "berjalan",
+    "sekarang": "Dinding bata berdiri, bagian bawah mulai diplester",
+    "detail": "Bangunan baru di sisi depan gedung"
+   },
    {
     "nama": "Toilet laki-laki",
     "status": "berjalan",
-    "sekarang": "Tahap pengecatan",
-    "detail": "Keramik dinding selesai 12 Okt, granit bawah 15 Okt · berikutnya pilih warna cat"
+    "sekarang": "Tahap pengecatan (laporan 22 Okt)",
+    "detail": "Cat putih cerah (23 Okt) & sekat HPL Natural Oak (24 Okt) sudah dipilih · belum ada laporan baru"
    },
    {
     "nama": "Toilet perempuan",
     "status": "berjalan",
-    "sekarang": "Pemasangan keramik dinding",
-    "detail": "Kelistrikan & pemipaan sudah selesai (6–8 Okt)"
+    "sekarang": "Pemasangan keramik dinding (laporan 22 Okt)",
+    "detail": "Kelistrikan & pemipaan sudah selesai (6–8 Okt) · belum ada laporan baru"
    },
    {
     "nama": "Septic tank & sumur resapan",
@@ -24,43 +84,44 @@
    {
     "nama": "Sumur air bersih",
     "status": "berjalan",
-    "sekarang": "Sumur sudah ditutup, lanjut bak kontrol",
-    "detail": "Sumber air ditemukan di kedalaman ±8,3 m (22 Sep)"
-   },
-   {
-    "nama": "Ruang santai",
-    "status": "berjalan",
-    "sekarang": "Sudah dibobok",
-    "detail": "Berikutnya pemasangan keramik lantai"
-   },
-   {
-    "nama": "Area tempat wudhu",
-    "status": "berjalan",
-    "sekarang": "Proses galian",
-    "detail": ""
-   },
-   {
-    "nama": "Musholla, dapur & area makan outdoor",
-    "status": "persiapan",
-    "sekarang": "RAB konstruksi sudah direvisi (16 Okt)",
-    "detail": "Lantai musholla direncanakan vinyl"
+    "sekarang": "Sumur sudah ditutup, lanjut bak kontrol (laporan Okt)",
+    "detail": "Sumber air ditemukan di kedalaman ±8,3 m (22 Sep) · belum ada laporan baru"
    },
    {
     "nama": "Interior & furnitur",
-    "status": "persiapan",
-    "sekarang": "Render interior lengkap untuk 25 area",
-    "detail": "Render Ruang Kreatif & Ruang Loker CEO menyusul 23 Okt · granit lantai sudah dipesan (3 Okt)"
+    "status": "berjalan",
+    "sekarang": "Produksi interior dimulai, HPL sudah dibeli (21 Nov)",
+    "detail": "Render 25 area lengkap · logo akrilik ditahan menunggu nama cabang (24 Nov)"
    }
   ]
  },
- "berikutnya_per": "2026-10-22",
+ "berikutnya_per": "2026-11-27",
  "berikutnya": [
-  "Memilih warna cat dinding kamar mandi",
-  "Diskusi sekat bertekstur untuk interior",
-  "Memilih keramik lantai ruang santai",
+  "Persetujuan visualisasi terbaru backdrop panggung Ruang Meeting Besar (plafon kisi-kisi kayu)",
+  "Dari SVO: kirim logo SVO resolusi tinggi lengkap dengan nama cabang setelah nama cabang disetujui (produksi logo akrilik menunggu ini)",
   "Dari SVO: info rencana CCTV serta internet & LAN (titik CCTV sudah dibuatkan draft)"
  ],
  "keputusan": [
+  {
+   "tanggal": "2026-11-21",
+   "isi": "HPL backdrop panggung: Natural Oak + Clear White (matt)",
+   "ket": "Kitchen set & table island juga Natural Oak; table island ditambah HPL marmer White Carrera. Kulkas dapur jadi 4 pintu (Electrolux), dispenser dipindah."
+  },
+  {
+   "tanggal": "2026-11-05",
+   "isi": "Roster belakang memakai Alternatif 2",
+   "ket": "Roster dimulai setelah kotak pipa milik kos; sisi kotak pipa dibuat dinding polos."
+  },
+  {
+   "tanggal": "2026-10-24",
+   "isi": "Sekat modular kamar mandi: HPL kayu Natural Oak",
+   "ket": "Sesuai render dan rekomendasi arsitek."
+  },
+  {
+   "tanggal": "2026-10-23",
+   "isi": "Cat putih cerah & keramik lantai abu-abu muda",
+   "ket": "Cat putih cerah (bukan putih gading) untuk kamar mandi, tempat salat & area bermain. Keramik abu-abu muda untuk lantai area makan outdoor."
+  },
   {
    "tanggal": "2026-10-16",
    "isi": "Lantai musholla memakai vinyl",
@@ -94,12 +155,292 @@
  ],
  "entri": [
   {
+   "tanggal": "2026-11-27",
+   "judul": "Laporan progres 27 November",
+   "tahap": "Sipil & interior",
+   "poin": [
+    "Area panggung: struktur panggung bata berbentuk lengkung sudah berdiri dan sedang diurug; plafon aula belum dipasang.",
+    "Plafon gypsum Ruang Meeting Besar, Ruang CEO, Ruang HRD & Finance, dan dapur sudah tertutup, sekarang tahap compound (dempul sambungan).",
+    "Ruang Meeting Besar: rak kayu built-in dengan lampu LED mulai berdiri.",
+    "Ruang Kreatif: partisi gypsum sudah dicompound, plafon belum ditutup.",
+    "Plafon musholla sudah tertutup gypsum; area makan outdoor: partisi gypsum dicompound.",
+    "Toilet coffee shop: dinding bata bagian bawah mulai diplester."
+   ],
+   "foto": [
+    {
+     "f": "2026-11-27-laporan-progres-27-november-1",
+     "ket": "Area Panggung: struktur panggung bata bertingkat berdiri, belum diplester",
+     "w": 1600,
+     "h": 900,
+     "src": "00006206"
+    },
+    {
+     "f": "2026-11-27-laporan-progres-27-november-2",
+     "ket": "Ruang Meeting Besar: plafon gypsum kotak-kotak tertutup, rak kayu ber-LED berdiri",
+     "w": 1600,
+     "h": 900,
+     "src": "00006234"
+    },
+    {
+     "f": "2026-11-27-laporan-progres-27-november-3",
+     "ket": "Ruang CEO: plafon gypsum bertingkat terpasang, tahap compound",
+     "w": 1600,
+     "h": 2844,
+     "src": "00006248"
+    },
+    {
+     "f": "2026-11-27-laporan-progres-27-november-4",
+     "ket": "Dapur: plafon gypsum kotak terpasang, sebagian masih terbuka",
+     "w": 1600,
+     "h": 2844,
+     "src": "00006259"
+    },
+    {
+     "f": "2026-11-27-laporan-progres-27-november-5",
+     "ket": "Area Makan Outdoor: roster terpasang, plafon tengah ekspos dicat hitam",
+     "w": 900,
+     "h": 1600,
+     "src": "00006262"
+    },
+    {
+     "f": "2026-11-27-laporan-progres-27-november-6",
+     "ket": "Toilet Coffee Shop: dinding bata berdiri, bagian bawah diplester",
+     "w": 1600,
+     "h": 900,
+     "src": "00006229"
+    },
+    {
+     "f": "2026-11-27-laporan-progres-27-november-7",
+     "ket": "Area Panggung: panggung bata lengkung sedang diurug",
+     "w": 1600,
+     "h": 900,
+     "src": "00006224"
+    },
+    {
+     "f": "2026-11-27-laporan-progres-27-november-8",
+     "ket": "Area Panggung: dilihat dari backdrop sisi timur, plafon & lantai belum finishing",
+     "w": 1600,
+     "h": 900,
+     "src": "00006197"
+    },
+    {
+     "f": "2026-11-27-laporan-progres-27-november-9",
+     "ket": "Area Panggung: dilihat dari panggung, partisi gypsum sedang diplamir",
+     "w": 1280,
+     "h": 720,
+     "src": "00006214"
+    },
+    {
+     "f": "2026-11-27-laporan-progres-27-november-10",
+     "ket": "Area Panggung: panggung bata diurug; pasangan bata di bukaan depan",
+     "w": 1600,
+     "h": 900,
+     "src": "00006266"
+    },
+    {
+     "f": "2026-11-27-laporan-progres-27-november-11",
+     "ket": "Ruang Meeting Besar: plafon gypsum kotak-kotak sedang dicompound",
+     "w": 1600,
+     "h": 900,
+     "src": "00006235"
+    },
+    {
+     "f": "2026-11-27-laporan-progres-27-november-12",
+     "ket": "Ruang Kreatif: partisi gypsum berdiri, rangka plafon di tepi atas",
+     "w": 1600,
+     "h": 900,
+     "src": "00006238"
+    },
+    {
+     "f": "2026-11-27-laporan-progres-27-november-13",
+     "ket": "Area Wudhu: keramik mozaik putih terpasang di dinding bawah",
+     "w": 900,
+     "h": 1600,
+     "src": "00006255"
+    },
+    {
+     "f": "2026-11-27-laporan-progres-27-november-14",
+     "ket": "Aula: partisi gypsum ruang-ruang di sisi belakang sudah dicompound",
+     "w": 1280,
+     "h": 720,
+     "src": "00006221"
+    }
+   ]
+  },
+  {
+   "tanggal": "2026-11-24",
+   "judul": "Visualisasi baru backdrop panggung & logo SVO",
+   "tahap": "Desain",
+   "poin": [
+    "Arsitek mengirim visualisasi terbaru backdrop panggung Ruang Meeting Besar dengan HPL yang sudah dipilih. Plafon di atas panggung diubah dari rangka kayu kotak-kotak menjadi kisi-kisi kayu memanjang supaya biaya lebih hemat.",
+    "Vendor meminta file logo SVO resolusi tinggi untuk dicetak. Logo akan memuat nama cabang yang masih menunggu persetujuan, jadi produksi logo akrilik ditahan dulu."
+   ]
+  },
+  {
+   "tanggal": "2026-11-23",
+   "judul": "Laporan progres 23 November",
+   "tahap": "Sipil & interior",
+   "poin": [
+    "Plafon gypsum mulai terpasang: Ruang Meeting Besar (model kotak-kotak bertingkat), dapur, area makan outdoor, dan musholla.",
+    "Rangka plafon hollow dan partisi gypsum berdiri di Ruang CEO, Ruang Kreatif, Ruang HRD & Finance, serta sekat sisi barat.",
+    "Roster area makan outdoor sudah terpasang.",
+    "Toilet CEO & area wudhu: keramik mozaik putih di dinding bawah terpasang; lantai belum dikerjakan.",
+    "Toilet coffee shop di sisi depan gedung: dinding bata sudah berdiri."
+   ],
+   "foto": [
+    {
+     "f": "2026-11-23-laporan-progres-23-november-1",
+     "ket": "Ruang Meeting Besar: plafon gypsum bertingkat dicompound, ada pengerjaan multiplek",
+     "w": 1600,
+     "h": 2133,
+     "src": "00006110"
+    },
+    {
+     "f": "2026-11-23-laporan-progres-23-november-2",
+     "ket": "Area Makan Outdoor: roster terpasang, plafon gypsum sebagian",
+     "w": 1600,
+     "h": 2370,
+     "src": "00006155"
+    },
+    {
+     "f": "2026-11-23-laporan-progres-23-november-3",
+     "ket": "Dapur: plafon gypsum sebagian besar terpasang",
+     "w": 1600,
+     "h": 2133,
+     "src": "00006147"
+    },
+    {
+     "f": "2026-11-23-laporan-progres-23-november-4",
+     "ket": "Toilet CEO: keramik mozaik dinding terpasang, lantai belum dikerjakan",
+     "w": 1600,
+     "h": 2133,
+     "src": "00006127"
+    },
+    {
+     "f": "2026-11-23-laporan-progres-23-november-5",
+     "ket": "Area Wudhu: keramik mozaik dinding bawah terpasang, lantai masih tanah",
+     "w": 1600,
+     "h": 2735,
+     "src": "00006141"
+    },
+    {
+     "f": "2026-11-23-laporan-progres-23-november-6",
+     "ket": "Toilet Coffee Shop: dinding bata merah berdiri, belum diplester",
+     "w": 1600,
+     "h": 1200,
+     "src": "00006098"
+    },
+    {
+     "f": "2026-11-23-laporan-progres-23-november-7",
+     "ket": "Ruang CEO: rangka plafon hollow terpasang, partisi rangka metal stud",
+     "w": 1200,
+     "h": 1600,
+     "src": "00006124"
+    },
+    {
+     "f": "2026-11-23-laporan-progres-23-november-8",
+     "ket": "Musholla (tampak jauh): rangka plafon hollow terpasang di sisi depan",
+     "w": 1600,
+     "h": 1200,
+     "src": "00006132"
+    },
+    {
+     "f": "2026-11-23-laporan-progres-23-november-9",
+     "ket": "Area Wudhu: kolom mulai dipasang keramik mozaik",
+     "w": 1600,
+     "h": 2133,
+     "src": "00006142"
+    },
+    {
+     "f": "2026-11-23-laporan-progres-23-november-10",
+     "ket": "Area Makan Outdoor: plafon gypsum terpasang, roster di belakang",
+     "w": 1600,
+     "h": 2133,
+     "src": "00006152"
+    },
+    {
+     "f": "2026-11-23-laporan-progres-23-november-11",
+     "ket": "Toilet Coffee Shop: dinding bata tampak samping",
+     "w": 1600,
+     "h": 1200,
+     "src": "00006099"
+    }
+   ]
+  },
+  {
+   "tanggal": "2026-11-21",
+   "judul": "HPL backdrop panggung, kitchen set & table island dipilih",
+   "tahap": "Material",
+   "poin": [
+    "Backdrop panggung Ruang Meeting Besar: HPL kayu Natural Oak (CT-5572-T) dan HPL putih Clear White-T (matt). HPL langsung dibeli untuk produksi.",
+    "Kitchen set dapur: HPL kayu Natural Oak; kulkas diganti model 4 pintu (Electrolux); posisi dispenser dipindah.",
+    "Table island: HPL kayu Natural Oak dipadu HPL marmer White Carrera (CT-1614 F)."
+   ]
+  },
+  {
+   "tanggal": "2026-11-05",
+   "judul": "Roster belakang disesuaikan (Alternatif 2)",
+   "tahap": "Desain",
+   "isi": "Saat dinding belakang dibobok untuk roster, ternyata pemilik kos menambah pipa vertikal yang ditutup kotak pipa, sehingga roster tidak bisa dibuat selebar desain awal. Arsitek mengirim 2 alternatif dan tim SVO memilih Alternatif 2: roster dimulai setelah kotak pipa, sedangkan sisi kotak pipa dibuat dinding polos.",
+   "foto": [
+    {
+     "f": "2026-11-05-roster-belakang-disesuaikan-alternatif-2-1",
+     "ket": "Bukaan roster belakang selesai dibobok, tampak luar",
+     "w": 1600,
+     "h": 1204,
+     "src": "00003010"
+    },
+    {
+     "f": "2026-11-05-roster-belakang-disesuaikan-alternatif-2-2",
+     "ket": "Kotak penutup pipa kos di samping bukaan roster",
+     "w": 1204,
+     "h": 1600,
+     "src": "00003009"
+    },
+    {
+     "f": "2026-11-05-roster-belakang-disesuaikan-alternatif-2-3",
+     "ket": "Bukaan dari dalam, tampak pipa kos di balik dinding",
+     "w": 1204,
+     "h": 1600,
+     "src": "00003008"
+    },
+    {
+     "f": "2026-11-05-roster-belakang-disesuaikan-alternatif-2-4",
+     "ket": "Render Alternatif 2 (dipilih), roster dimulai setelah kotak pipa · PT HWG Arsitek Indonesia",
+     "w": 1600,
+     "h": 981,
+     "src": "roster-alt2"
+    }
+   ]
+  },
+  {
+   "tanggal": "2026-10-26",
+   "judul": "RAB area kerja, penunjang coffee shop & fasad bawah",
+   "tahap": "RAB",
+   "isi": "Arsitek mengirim RAB untuk area kerja, penunjang coffee shop, dan fasad bawah."
+  },
+  {
+   "tanggal": "2026-10-24",
+   "judul": "HPL sekat modular kamar mandi dipilih",
+   "tahap": "Material",
+   "isi": "Sekat modular kamar mandi memakai HPL motif kayu Natural Oak (CT-5572-T) seperti di render, sesuai rekomendasi arsitek. Material langsung dibelanjakan."
+  },
+  {
    "tanggal": "2026-10-23",
    "judul": "Render Ruang Kreatif & Ruang Loker CEO",
    "tahap": "Desain",
    "isi": "Arsitek menambahkan 3 render ke folder Render III: Ruang Kreatif (2) dan Ruang Loker CEO (1). Sekarang semua 25 area sudah punya render.",
    "link": "desain",
    "foto": []
+  },
+  {
+   "tanggal": "2026-10-23",
+   "judul": "Warna cat & keramik area makan outdoor dipilih",
+   "tahap": "Material",
+   "poin": [
+    "Cat dinding kamar mandi, tempat salat, dan area bermain: putih cerah (bukan putih gading).",
+    "Keramik lantai area makan outdoor dipilih warna abu-abu muda supaya area terlihat cerah, lalu langsung dipesan."
+   ]
   },
   {
    "tanggal": "2026-10-22",

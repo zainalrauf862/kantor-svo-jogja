@@ -6,7 +6,8 @@ galeri desain (Render Interior III), dan progres renovasi.
 - Live: https://zainalrauf862.github.io/kantor-svo-jogja/  (publik tanpa password; tidak diindeks mesin pencari lewat meta `noindex` — robots.txt di subfolder Pages tidak dibaca crawler)
 - Sumber awal data: "Dashboard Dana Kantor SVO Yogyakarta - 23 Oktober 2026.md",
   "Render Interior III - SVO Yogyakarta 19 Okt 2026.pdf", dan ekspor chat WA grup "PROJECT INTERIOR SVO"
-  (kontraktor PT HWG Arsitek) untuk timeline renovasi s/d laporan 22 Okt 2026.
+  (kontraktor PT HWG Arsitek) untuk timeline renovasi: ekspor ke-1 s/d laporan 22 Okt 2026,
+  ekspor ke-2 (23 Okt – 27 Nov 2026) s/d laporan 27 Nov 2026.
 
 ## Struktur
 
