@@ -1,5 +1,5 @@
 {
- "posisi_data": "2026-11-12",
+ "posisi_data": "2026-11-30",
  "target": 1900000000,
  "subsidi_kantor": {
   "nominal": 275000000,
@@ -813,6 +813,18 @@
    "tanggal": "2026-11-12",
    "nama": "Maul",
    "nominal": 10000000,
+   "keterangan": ""
+  },
+  {
+   "tanggal": "2026-11-23",
+   "nama": "Fatimah Almira Firdausi (Mira)",
+   "nominal": 20000000,
+   "keterangan": ""
+  },
+  {
+   "tanggal": "2026-11-25",
+   "nama": "Renaldo Ilham (Aldo)",
+   "nominal": 15000000,
    "keterangan": ""
   }
  ],
