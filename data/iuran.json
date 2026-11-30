@@ -346,8 +346,8 @@
    "kewajiban": 20000000
   },
   {
-   "nama": "Maul",
-   "panggilan": null,
+   "nama": "Maulana Alfarizi (Maul)",
+   "panggilan": "Maul",
    "posisi": "DE",
    "grup": "G2",
    "upline": "Kurnia",
@@ -811,7 +811,7 @@
   },
   {
    "tanggal": "2026-11-12",
-   "nama": "Maul",
+   "nama": "Maulana Alfarizi (Maul)",
    "nominal": 10000000,
    "keterangan": ""
   },
