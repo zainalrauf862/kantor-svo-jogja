@@ -201,7 +201,7 @@
    "luar_struktur": true
   },
   {
-   "nama": "Bogi",
+   "nama": "Bogi Candra",
    "panggilan": null,
    "posisi": "Komitmen",
    "grup": "-",
@@ -813,6 +813,12 @@
    "tanggal": "2026-11-12",
    "nama": "Maulana Alfarizi (Maul)",
    "nominal": 10000000,
+   "keterangan": ""
+  },
+  {
+   "tanggal": "2026-11-13",
+   "nama": "Bogi Candra",
+   "nominal": 15000000,
    "keterangan": ""
   },
   {
