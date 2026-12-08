@@ -1,5 +1,5 @@
 {
- "posisi_data": "2026-11-30",
+ "posisi_data": "2026-12-08",
  "target": 1900000000,
  "subsidi_kantor": {
   "nominal": 275000000,
@@ -184,7 +184,7 @@
    "kewajiban": 5000000
   },
   {
-   "nama": "Riyard",
+   "nama": "Riyard Setioso",
    "panggilan": null,
    "posisi": "Komitmen",
    "grup": "-",
@@ -831,6 +831,30 @@
    "tanggal": "2026-11-25",
    "nama": "Renaldo Ilham (Aldo)",
    "nominal": 15000000,
+   "keterangan": ""
+  },
+  {
+   "tanggal": "2026-11-30",
+   "nama": "Saffuan Mahadar",
+   "nominal": 10000000,
+   "keterangan": ""
+  },
+  {
+   "tanggal": "2026-11-30",
+   "nama": "M. Uways A.",
+   "nominal": 4500000,
+   "keterangan": "Pembayaran ke-2"
+  },
+  {
+   "tanggal": "2026-12-02",
+   "nama": "Riyard Setioso",
+   "nominal": 50000000,
+   "keterangan": ""
+  },
+  {
+   "tanggal": "2026-12-07",
+   "nama": "Firdaus (Daus)",
+   "nominal": 12500000,
    "keterangan": ""
   }
  ],
