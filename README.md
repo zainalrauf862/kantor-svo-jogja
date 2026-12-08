@@ -39,6 +39,8 @@ Status (Lunas / Sebagian / Belum bayar), total dibayar, dan sisa **dihitung otom
    (muncul sebagai catatan di bawah angka terkumpul).
 2. **Subsidi kantor diterima** — isi `subsidi_kantor.diterima` (angka, ≤ nominal) dan `status` berupa frasa
    huruf kecil yang pas di kalimat "Subsidi kantor RpX <status>.", mis. "sudah diterima".
+   Sejak 8 Des 2026 subsidi = 50% sewa kantor (`persen_sewa: 50`, dicek build.py); `nominal_lama` (Rp275 jt)
+   dipakai untuk menjelaskan kenaikan target.
 3. **Progres renovasi** — `data/renovasi.json`:
    - `entri` (terbaru di atas): `{"tanggal", "judul", "tahap", "isi"?, "poin": [..]?, "link": "<tab>"?, "foto": [..]}`
    - `kondisi.area[]` (status: selesai / berjalan / persiapan), `berikutnya[]`, `keputusan[]`.
@@ -51,7 +53,12 @@ Status (Lunas / Sebagian / Belum bayar), total dibayar, dan sisa **dihitung otom
 4. **RAB / pembayaran vendor** — `data/rab.json`: pembayaran baru ke vendor → tambah baris di `kontrak[].bayar`
    (urut tanggal) `{"tanggal", "termin", "nominal", "dari", "bukti": {"f", "ket", "w", "h"}}`; kontrak baru → tambah
    di `kontrak[]`. **`target` di iuran.json harus = `sewa.nominal` + total `nilai` kontrak**, dan
-   `target − target_lama` harus = total `tambahan_rab` anggota (kenaikan RAB ditanggung Zainal, 8 Des 2026).
+   `target − target_lama` harus = (`subsidi_kantor.nominal − nominal_lama`) + total `tambahan_rab` anggota
+   (kenaikan RAB: sebagian ditutup subsidi 50% sewa, sisanya ditanggung Zainal, 8 Des 2026).
+   **Aturan pemilik (8 Des 2026):** total bayar langsung Zainal = total transfer ke vendor − iuran anggota lain.
+   Kalau ada transfer vendor / iuran baru, hitung ulang dan tambahkan baris selisih untuk Zainal
+   (`"langsung": true, "langsung_untuk": "pembayaran ke vendor HWG"`). build.py memberi PERHATIAN kalau
+   total iuran ≠ total transfer ke vendor.
    PPh 23 (2%) dicatat per kontrak (`pph23`) tapi di luar target.
 5. Jalankan `python3 build.py` (GAGAL kalau nama salah ketik, tanggal bukan YYYY-MM-DD, baris ganda,
    bayar > kewajiban, atau angka tidak konsisten).

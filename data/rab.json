@@ -391,6 +391,7 @@
           "termin": "Termin 1",
           "nominal": 300000000,
           "dari": "Zaratech Global Digi (Mandiri)",
+          "tgl_kwitansi": true,
           "bukti": {
             "f": "tf-t3-a",
             "ket": "Bukti transfer Rp300.000.000",
