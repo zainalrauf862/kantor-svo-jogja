@@ -17,7 +17,7 @@ def load(name):
         return json.load(f)
 
 
-iu, ds, rv = load("iuran.json"), load("desain.json"), load("renovasi.json")
+iu, ds, rv, rb = load("iuran.json"), load("desain.json"), load("renovasi.json"), load("rab.json")
 
 
 def okdate(s):
@@ -67,7 +67,7 @@ for a in iu["anggota"]:
         err.append(f"{a['nama']}: posisi harus Komitmen / DE / JD.")
     if a["grup"] not in ("G1", "G2", "-"):
         err.append(f"{a['nama']}: grup harus G1 / G2 / -.")
-    bad = [k for k in NUM if not nonneg_int(a.get(k))]
+    bad = [k for k in NUM if not nonneg_int(a.get(k))] + (["tambahan_rab"] if not nonneg_int(a.get("tambahan_rab", 0)) else [])
     if bad:
         err.append(f"{a['nama']}: field harus angka bulat >= 0: {bad}")
         continue
@@ -76,9 +76,9 @@ for a in iu["anggota"]:
     t = a["staff"] * a["tarif_staff"] + a["jd_bawah"] * a["tarif_jd"]
     if t != a["tanggungan"]:
         err.append(f"{a['nama']}: tanggungan {a['tanggungan']} != staff×tarif + JD×tarif ({t})")
-    k = a["iuran_pribadi"] + a["tanggungan"] + a["komitmen_budget"]
+    k = a["iuran_pribadi"] + a["tanggungan"] + a["komitmen_budget"] + a.get("tambahan_rab", 0)
     if k != a["kewajiban"]:
-        err.append(f"{a['nama']}: kewajiban {a['kewajiban']} != pribadi + tanggungan + komitmen ({k})")
+        err.append(f"{a['nama']}: kewajiban {a['kewajiban']} != pribadi + tanggungan + komitmen + tambahan_rab ({k})")
     if paid.get(a["nama"], 0) > a["kewajiban"]:
         if any(p.get("lebih_ok") for p in iu["pembayaran"] if p["nama"] == a["nama"]):
             print(f"  catatan: {a['nama']} membayar lebih dari kewajiban (lebih_ok).")
@@ -95,6 +95,49 @@ st = {"Lunas": 0, "Sebagian": 0, "Belum bayar": 0}
 for a in iu["anggota"]:
     d = paid.get(a["nama"], 0)
     st["Lunas" if d >= a["kewajiban"] else "Sebagian" if d else "Belum bayar"] += 1
+
+# ---------- cek RAB & pembayaran vendor ----------
+rb_nilai = sum(k["nilai"] for k in rb["kontrak"])
+rb_paid = 0
+if not okdate(rb.get("per_tanggal")):
+    err.append("rab.json: per_tanggal harus YYYY-MM-DD.")
+if rb["sewa"]["nominal"] + rb_nilai != iu["target"]:
+    err.append(f"Target ({iu['target']}) harus = sewa ({rb['sewa']['nominal']}) + total nilai kontrak vendor ({rb_nilai}).")
+tambahan = sum(a.get("tambahan_rab", 0) for a in iu["anggota"])
+if iu["target"] - rb["target_lama"] != tambahan:
+    err.append(f"Kenaikan target ({iu['target'] - rb['target_lama']}) harus = total tambahan_rab anggota ({tambahan}).")
+ids = set()
+for k in rb["kontrak"]:
+    if k["id"] in ids:
+        err.append(f"rab.json: id kontrak ganda {k['id']}")
+    ids.add(k["id"])
+    if not nonneg_int(k["nilai"]) or not nonneg_int(k.get("pph23", 0)) or not okdate(k.get("tanggal")):
+        err.append(f"rab.json: nilai/pph23/tanggal kontrak {k['id']} tidak valid.")
+    prev_b = ""
+    for b in k["bayar"]:
+        if not okdate(b["tanggal"]) or not nonneg_int(b["nominal"]) or b["nominal"] <= 0:
+            err.append(f"rab.json: pembayaran vendor tidak valid: {b}")
+        elif b["tanggal"] < prev_b:
+            err.append(f"rab.json: pembayaran {k['id']} harus urut tanggal: {b}")
+        else:
+            prev_b = b["tanggal"]
+        if b.get("bukti"):
+            for w in (640, 1600):
+                if not os.path.exists(D("img", "rab", f"{b['bukti']['f']}-{w}.webp")):
+                    err.append(f"Bukti transfer hilang: img/rab/{b['bukti']['f']}-{w}.webp")
+    kp = sum(b["nominal"] for b in k["bayar"])
+    rb_paid += kp
+    if kp > k["nilai"]:
+        err.append(f"rab.json: pembayaran {k['id']} ({kp}) melebihi nilai kontrak ({k['nilai']}).")
+    for dk in k["dok"]:
+        if not os.path.exists(D(dk["pdf"])):
+            err.append(f"PDF hilang: {dk['pdf']}")
+        if not dk["hal"]:
+            err.append(f"Dokumen {dk['id']} tanpa halaman.")
+        for h in dk["hal"]:
+            for w in (640, 1600):
+                if not os.path.exists(D("img", "rab", f"{h['f']}-{w}.webp")):
+                    err.append(f"Halaman dokumen hilang: img/rab/{h['f']}-{w}.webp")
 
 # ---------- cek gambar ----------
 for a in ds["area"]:
@@ -117,7 +160,7 @@ for k in (rv.get("kondisi") or {}).get("area", []):
     if k.get("status") not in ("selesai", "berjalan", "persiapan"):
         err.append(f"Status kondisi area harus selesai/berjalan/persiapan: {k}")
 for e in rv["entri"]:
-    if e.get("link") and e["link"] not in ("ringkasan", "skema", "pembayaran", "desain", "renovasi"):
+    if e.get("link") and e["link"] not in ("ringkasan", "skema", "pembayaran", "rab", "desain", "renovasi"):
         err.append(f"link entri renovasi tidak dikenal: {e['link']}")
 for f in ("entrance-1", "workstation-3", "meeting-besar-3", "dapur-2"):
     if not os.path.exists(D("img", "desain", f"{f}-640.webp")):
@@ -161,6 +204,7 @@ for k, v in {
     "/*DATA_IURAN*/": js(iu),
     "/*DATA_DESAIN*/": js(ds),
     "/*DATA_RENOVASI*/": js(rv),
+    "/*DATA_RAB*/": js(rb),
     "/*OG_TERKUMPUL*/": rpk(terkumpul),
     "/*OG_TANGGAL*/": tgl_id(iu["posisi_data"]),
     "/*OG_TARGET*/": rpk(iu["target"]),
@@ -178,5 +222,7 @@ print(f"  sudah masuk      : {rp(terkumpul)}  ({terkumpul / iu['target'] * 100:.
 print(f"  sisa kewajiban   : {rp(sisa)}")
 print(f"  belum masuk      : {rp(iu['target'] - terkumpul)}")
 print(f"  status           : {st}")
+print(f"  biaya (target)   : sewa {rp(rb['sewa']['nominal'])} + kontrak vendor {rp(rb_nilai)}  (kenaikan dari target lama ditanggung: {rp(tambahan)})")
+print(f"  bayar ke vendor  : {rp(rb_paid)} dari {rp(rb_nilai)}  (sisa {rp(rb_nilai - rb_paid)})")
 print(f"  render desain    : {sum(len(a['gambar']) for a in ds['area'])} gambar, {sum(1 for a in ds['area'] if a['gambar'])} area")
 print(f"  entri renovasi   : {len(rv['entri'])} ({sum(len(e.get('foto', [])) for e in rv['entri'])} foto)")

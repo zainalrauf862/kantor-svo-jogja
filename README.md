@@ -1,13 +1,15 @@
 # Dashboard Kantor Baru SVO Yogyakarta
 
 Situs statis (GitHub Pages) berisi: ringkasan dana, skema iuran DE/JD, status pembayaran per orang,
-galeri desain (Render Interior III), dan progres renovasi.
+RAB & pembayaran ke vendor (dokumen SPK/RAB, kwitansi, bukti transfer), galeri desain (Render Interior III),
+dan progres renovasi.
 
 - Live: https://zainalrauf862.github.io/kantor-svo-jogja/  (publik tanpa password; tidak diindeks mesin pencari lewat meta `noindex` — robots.txt di subfolder Pages tidak dibaca crawler)
 - Sumber awal data: "Dashboard Dana Kantor SVO Yogyakarta - 23 Oktober 2026.md",
   "Render Interior III - SVO Yogyakarta 19 Okt 2026.pdf", dan ekspor chat WA grup "PROJECT INTERIOR SVO"
   (kontraktor PT HWG Arsitek) untuk timeline renovasi: ekspor ke-1 s/d laporan 22 Okt 2026,
-  ekspor ke-2 (23 Okt – 27 Nov 2026) s/d laporan 27 Nov 2026.
+  ekspor ke-2 (23 Okt – 27 Nov 2026) s/d laporan 27 Nov 2026. Tab RAB & Vendor: dokumen yang dikirim ulang
+  Mas Heru (HWG) di chat pribadi 8 Des 2026 (ekspor "WhatsApp Chat - Heru wibowo HWG.zip").
 
 ## Struktur
 
@@ -17,9 +19,12 @@ galeri desain (Render Interior III), dan progres renovasi.
 | `data/iuran.json` | Anggota (kewajiban & rinciannya) + **buku pembayaran** (`pembayaran`) |
 | `data/desain.json` | Daftar area & gambar render |
 | `data/renovasi.json` | Timeline progres (terbaru di atas) + foto |
+| `data/rab.json` | Biaya kantor: sewa + kontrak vendor (`kontrak[]`: nilai, dokumen `dok[]`, pembayaran `bayar[]` + bukti TF) |
+| `dok/` | PDF asli RAB/SPK, kwitansi, invoice (ditautkan dari tab RAB & Vendor) |
 | `build.py` | Cek konsistensi angka, lalu tulis `index.html` (data ditanam di dalamnya) |
 | `alat/foto_progres.py` | Tambah entri progres + ubah foto ke WebP 640/1600 px |
-| `img/desain/`, `img/progres/` | Gambar `<nama>-640.webp` dan `<nama>-1600.webp` |
+| `alat/rab_dokumen.py` | Contoh skrip: salin PDF ke `dok/`, render tiap halaman PDF + bukti TF ke `img/rab/` |
+| `img/desain/`, `img/progres/`, `img/rab/` | Gambar `<nama>-640.webp` dan `<nama>-1600.webp` |
 
 Status (Lunas / Sebagian / Belum bayar), total dibayar, dan sisa **dihitung otomatis** dari
 `pembayaran`. Jangan isi kolom dibayar/sisa secara manual.
@@ -41,13 +46,19 @@ Status (Lunas / Sebagian / Belum bayar), total dibayar, dan sisa **dihitung otom
      `~/.venv-svo/bin/python alat/foto_progres.py 2026-10-30 "Judul" foto1.jpg "foto2.jpg=Keterangan" --isi "..." --tahap "Sipil"`
    - Saring foto dari grup kontraktor: JANGAN pasang foto orang tunawisma/ODGJ di gerbang, wajah pekerja close-up,
      plat nomor, label harga, bukti transfer, screenshot chat, atau proyek klien lain. Info harga RAB / fee
-     tidak ditampilkan kecuali pemilik minta.
-4. Jalankan `python3 build.py` (GAGAL kalau nama salah ketik, tanggal bukan YYYY-MM-DD, baris ganda,
+     tidak ditampilkan di tab Renovasi (RAB, SPK, kwitansi & bukti TF ke vendor ada di tab RAB & Vendor —
+     atas permintaan pemilik 8 Des 2026, dipasang apa adanya tanpa sensor).
+4. **RAB / pembayaran vendor** — `data/rab.json`: pembayaran baru ke vendor → tambah baris di `kontrak[].bayar`
+   (urut tanggal) `{"tanggal", "termin", "nominal", "dari", "bukti": {"f", "ket", "w", "h"}}`; kontrak baru → tambah
+   di `kontrak[]`. **`target` di iuran.json harus = `sewa.nominal` + total `nilai` kontrak**, dan
+   `target − target_lama` harus = total `tambahan_rab` anggota (kenaikan RAB ditanggung Zainal, 8 Des 2026).
+   PPh 23 (2%) dicatat per kontrak (`pph23`) tapi di luar target.
+5. Jalankan `python3 build.py` (GAGAL kalau nama salah ketik, tanggal bukan YYYY-MM-DD, baris ganda,
    bayar > kewajiban, atau angka tidak konsisten).
-5. Commit & push ke `main` → GitHub Pages memperbarui dalam ±1 menit (cache browser ±10 menit).
+6. Commit & push ke `main` → GitHub Pages memperbarui dalam ±1 menit (cache browser ±10 menit).
 
 Kalau ada perubahan kewajiban/anggota (simulasi baru), ubah `anggota` di `data/iuran.json`
 (`posisi` persis Komitmen/DE/JD, `grup` G1/G2/-, field opsional: `panggilan`, `tarif_lama`, `luar_struktur`, `catatan`):
-`kewajiban = iuran_pribadi + tanggungan + komitmen_budget` dan
+`kewajiban = iuran_pribadi + tanggungan + komitmen_budget + tambahan_rab` (`tambahan_rab` opsional) dan
 `tanggungan = staff × tarif_staff + jd_bawah × tarif_jd` — `build.py` mengecek keduanya, dan
 total kewajiban + subsidi harus sama dengan `target`.

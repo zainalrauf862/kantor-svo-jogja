@@ -1,0 +1,628 @@
+{
+  "per_tanggal": "2026-12-08",
+  "vendor": "PT HWG Arsitek Indonesia",
+  "sumber": "Dokumen RAB/SPK, kwitansi/invoice, dan bukti transfer yang dikirim ulang Mas Heru (PT HWG Arsitek Indonesia) lewat chat WhatsApp, 8 Desember 2026.",
+  "target_lama": 1900000000,
+  "sewa": {
+    "judul": "Sewa kantor 2 tahun",
+    "nominal": 1200000000
+  },
+  "pph23_catatan": "ditanggung SVO dan dibayar terpisah dari transfer ke vendor",
+  "belum_dihitung": [
+    "Fasad bawah bagian interior (pola kayu-kayu)",
+    "Fasad atas",
+    "Sound system dan CCTV",
+    "Beberapa titik adendum"
+  ],
+  "kontrak": [
+    {
+      "id": "t1",
+      "judul": "Tahap 1 · Toilet",
+      "lingkup": "Renovasi toilet (konstruksi + sebagian interior)",
+      "tanggal": "2026-09-24",
+      "nilai": 241296000,
+      "pph23": 4825920,
+      "waktu": "75 hari kalender",
+      "dok": [
+        {
+          "id": "t1-rab",
+          "judul": "RAB & SPK Toilet",
+          "jenis": "RAB/SPK",
+          "pdf": "dok/tahap1-rab-spk-toilet.pdf",
+          "kb": 7065,
+          "hal": [
+            {
+              "f": "t1-rab-p01",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t1-rab-p02",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t1-rab-p03",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t1-rab-p04",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t1-rab-p05",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t1-rab-p06",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t1-rab-p07",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t1-rab-p08",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t1-rab-p09",
+              "w": 1600,
+              "h": 2257
+            }
+          ]
+        },
+        {
+          "id": "t1-kw",
+          "judul": "Kwitansi Termin 1 & 2",
+          "jenis": "Kwitansi",
+          "pdf": "dok/tahap1-kwitansi-termin-1-2.pdf",
+          "kb": 1602,
+          "hal": [
+            {
+              "f": "t1-kw-p01",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t1-kw-p02",
+              "w": 1600,
+              "h": 2257
+            }
+          ]
+        }
+      ],
+      "bayar": [
+        {
+          "tanggal": "2026-09-24",
+          "termin": "Termin 1 (bagian 1)",
+          "nominal": 50000000,
+          "dari": "rekening BCA",
+          "bukti": {
+            "f": "tf-t1-a",
+            "ket": "Bukti transfer BCA Rp50.000.000",
+            "w": 736,
+            "h": 1600
+          }
+        },
+        {
+          "tanggal": "2026-09-24",
+          "termin": "Termin 1 (bagian 2)",
+          "nominal": 50000000,
+          "dari": "Ahmad Zainal R (Mandiri)",
+          "bukti": {
+            "f": "tf-t1-b",
+            "ket": "Bukti transfer Livin' Mandiri Rp50.000.000",
+            "w": 1206,
+            "h": 1600
+          }
+        },
+        {
+          "tanggal": "2026-10-08",
+          "termin": "Termin 2 · pelunasan",
+          "nominal": 141296000,
+          "dari": "Ravel Prima Media (Mandiri)",
+          "tgl_kwitansi": true,
+          "bukti": {
+            "f": "tf-t1-c",
+            "ket": "Bukti transfer Rp141.296.000",
+            "w": 691,
+            "h": 682
+          }
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "judul": "Tahap 2 · Musala, Tempat Wudu, Dapur & Area Makan Outdoor",
+      "lingkup": "Renovasi musala, tempat wudu, dapur, dan area makan outdoor",
+      "tanggal": "2026-10-17",
+      "nilai": 299296000,
+      "pph23": 5985920,
+      "waktu": "150 hari kalender",
+      "dok": [
+        {
+          "id": "t2-spk",
+          "judul": "SPK & RAB Konstruksi Tahap 2",
+          "jenis": "RAB/SPK",
+          "pdf": "dok/tahap2-spk-rab-wudu-makan-outdoor.pdf",
+          "kb": 7135,
+          "hal": [
+            {
+              "f": "t2-spk-p01",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t2-spk-p02",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t2-spk-p03",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t2-spk-p04",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t2-spk-p05",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t2-spk-p06",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t2-spk-p07",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t2-spk-p08",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t2-spk-p09",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t2-spk-p10",
+              "w": 1600,
+              "h": 2257
+            }
+          ]
+        },
+        {
+          "id": "t2-inv1",
+          "judul": "Invoice Termin 1",
+          "jenis": "Invoice",
+          "pdf": "dok/tahap2-invoice-termin-1.pdf",
+          "kb": 808,
+          "hal": [
+            {
+              "f": "t2-inv1-p01",
+              "w": 1600,
+              "h": 2257
+            }
+          ]
+        },
+        {
+          "id": "t2-inv2",
+          "judul": "Invoice Termin 2",
+          "jenis": "Invoice",
+          "pdf": "dok/tahap2-invoice-termin-2.pdf",
+          "kb": 809,
+          "hal": [
+            {
+              "f": "t2-inv2-p01",
+              "w": 1600,
+              "h": 2257
+            }
+          ]
+        },
+        {
+          "id": "t2-inv3",
+          "judul": "Invoice Termin 3",
+          "jenis": "Invoice",
+          "pdf": "dok/tahap2-invoice-termin-3.pdf",
+          "kb": 811,
+          "hal": [
+            {
+              "f": "t2-inv3-p01",
+              "w": 1600,
+              "h": 2257
+            }
+          ]
+        }
+      ],
+      "bayar": [
+        {
+          "tanggal": "2026-10-17",
+          "termin": "Termin 1",
+          "nominal": 100000000,
+          "dari": "Ravel Prima Media (Mandiri)",
+          "bukti": {
+            "f": "tf-t2-a",
+            "ket": "Bukti transfer Mandiri Rp100.000.000",
+            "w": 1080,
+            "h": 776
+          }
+        },
+        {
+          "tanggal": "2026-10-23",
+          "termin": "Termin 2",
+          "nominal": 100000000,
+          "dari": "Ahmad Zainal R (Mandiri)",
+          "bukti": {
+            "f": "tf-t2-b",
+            "ket": "Bukti transfer Livin' Mandiri Rp100.000.000",
+            "w": 1206,
+            "h": 1600
+          }
+        },
+        {
+          "tanggal": "2026-10-28",
+          "termin": "Termin 3 · pelunasan",
+          "nominal": 99296000,
+          "dari": "Ahmad Zainal R (Mandiri)",
+          "bukti": {
+            "f": "tf-t2-c",
+            "ket": "Bukti transfer Livin' Mandiri Rp99.296.000",
+            "w": 1206,
+            "h": 1600
+          }
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "judul": "Tahap 3 · Area Kerja",
+      "lingkup": "Renovasi area kerja kantor (sipil, listrik & pemipaan)",
+      "tanggal": "2026-11-11",
+      "nilai": 484070000,
+      "pph23": 9681400,
+      "waktu": "180 hari kalender",
+      "dok": [
+        {
+          "id": "t3-spk",
+          "judul": "SPK & RAB Konstruksi Tahap 3",
+          "jenis": "RAB/SPK",
+          "pdf": "dok/tahap3-spk-rab-area-kerja.pdf",
+          "kb": 7250,
+          "hal": [
+            {
+              "f": "t3-spk-p01",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t3-spk-p02",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t3-spk-p03",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t3-spk-p04",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t3-spk-p05",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t3-spk-p06",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t3-spk-p07",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t3-spk-p08",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t3-spk-p09",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t3-spk-p10",
+              "w": 1600,
+              "h": 2257
+            }
+          ]
+        },
+        {
+          "id": "t3-kw1",
+          "judul": "Kwitansi Termin 1",
+          "jenis": "Kwitansi",
+          "pdf": "dok/tahap3-kwitansi-termin-1.pdf",
+          "kb": 808,
+          "hal": [
+            {
+              "f": "t3-kw1-p01",
+              "w": 1600,
+              "h": 2257
+            }
+          ]
+        },
+        {
+          "id": "t3-kw2",
+          "judul": "Kwitansi Termin 2",
+          "jenis": "Kwitansi",
+          "pdf": "dok/tahap3-kwitansi-termin-2.pdf",
+          "kb": 810,
+          "hal": [
+            {
+              "f": "t3-kw2-p01",
+              "w": 1600,
+              "h": 2257
+            }
+          ]
+        }
+      ],
+      "bayar": [
+        {
+          "tanggal": "2026-11-12",
+          "termin": "Termin 1",
+          "nominal": 300000000,
+          "dari": "Zaratech Global Digi (Mandiri)",
+          "bukti": {
+            "f": "tf-t3-a",
+            "ket": "Bukti transfer Rp300.000.000",
+            "w": 568,
+            "h": 676
+          }
+        },
+        {
+          "tanggal": "2026-11-25",
+          "termin": "Termin 2 (bagian 1)",
+          "nominal": 100000000,
+          "dari": "Ahmad Zainal R (Mandiri)",
+          "bukti": {
+            "f": "tf-t3-b",
+            "ket": "Bukti transfer Livin' Mandiri Rp100.000.000",
+            "w": 1206,
+            "h": 1600
+          }
+        },
+        {
+          "tanggal": "2026-11-28",
+          "termin": "Termin 2 (bagian 2) · pelunasan",
+          "nominal": 84070000,
+          "dari": "Ahmad Zainal Rauf (Mandiri)",
+          "bukti": {
+            "f": "tf-t3-c",
+            "ket": "Bukti transfer Livin' Mandiri Rp84.070.000",
+            "w": 1206,
+            "h": 1600
+          }
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "judul": "Tahap 4 · Fasad Bawah & Coffee Shop + Percepatan",
+      "lingkup": "Renovasi fasad bawah dan penunjang coffee shop (Rp270.020.000) + biaya percepatan pekerjaan (Rp50.594.879)",
+      "tanggal": "2026-12-04",
+      "nilai": 320614879,
+      "pph23": 6412298,
+      "waktu": "150 hari kalender",
+      "dok": [
+        {
+          "id": "t4-spk",
+          "judul": "SPK & RAB Konstruksi Tahap 4",
+          "jenis": "RAB/SPK",
+          "pdf": "dok/tahap4-spk-rab-fasad-bawah-percepatan.pdf",
+          "kb": 8928,
+          "hal": [
+            {
+              "f": "t4-spk-p01",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p02",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p03",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p04",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p05",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p06",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p07",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p08",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p09",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p10",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p11",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p12",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p13",
+              "w": 1600,
+              "h": 2257
+            }
+          ]
+        }
+      ],
+      "bayar": [
+        {
+          "tanggal": "2026-12-07",
+          "termin": "Termin 1",
+          "nominal": 120000000,
+          "dari": "Zaratech Global Digi (Mandiri)",
+          "bukti": {
+            "f": "tf-t4-a",
+            "ket": "Bukti transfer Mandiri Rp120.000.000",
+            "w": 943,
+            "h": 691
+          }
+        },
+        {
+          "tanggal": "2026-12-07",
+          "termin": "Termin 2",
+          "nominal": 150020000,
+          "dari": "Zaratech Global Digi (Mandiri)",
+          "bukti": {
+            "f": "tf-t4-b",
+            "ket": "Bukti transfer Mandiri Rp150.020.000",
+            "w": 845,
+            "h": 693
+          }
+        },
+        {
+          "tanggal": "2026-12-07",
+          "termin": "Percepatan",
+          "nominal": 50594879,
+          "dari": "Zaratech Global Digi (Mandiri)",
+          "bukti": {
+            "f": "tf-t4-c",
+            "ket": "Bukti transfer Mandiri Rp50.594.879",
+            "w": 965,
+            "h": 696
+          }
+        }
+      ]
+    },
+    {
+      "id": "interior",
+      "judul": "Produksi Interior",
+      "lingkup": "Produksi interior (meja kerja, vinyl, pintu, rumah lampu, kabinet, backdrop, kitchen set, dll.)",
+      "tanggal": "2026-11-23",
+      "nilai": 737441727,
+      "pph23": 14748835,
+      "waktu": "9 Nov 2026 – 10 Jan 2027",
+      "jadwal": "Dibayar 1 termin pada Desember 2026 (sesuai SPK)",
+      "dok": [
+        {
+          "id": "int-spk",
+          "judul": "SPK & RAB Produksi Interior",
+          "jenis": "RAB/SPK",
+          "pdf": "dok/interior-spk-rab-produksi.pdf",
+          "kb": 13296,
+          "hal": [
+            {
+              "f": "int-spk-p01",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "int-spk-p02",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "int-spk-p03",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "int-spk-p04",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "int-spk-p05",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "int-spk-p06",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "int-spk-p07",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "int-spk-p08",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "int-spk-p09",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "int-spk-p10",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "int-spk-p11",
+              "w": 1600,
+              "h": 2257
+            }
+          ]
+        }
+      ],
+      "bayar": []
+    }
+  ]
+}

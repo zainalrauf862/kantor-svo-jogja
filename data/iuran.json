@@ -1,6 +1,6 @@
 {
  "posisi_data": "2026-12-08",
- "target": 1900000000,
+ "target": 3282718606,
  "subsidi_kantor": {
   "nominal": 275000000,
   "diterima": 0,
@@ -65,7 +65,8 @@
    "tarif_jd": 1500000,
    "tanggungan": 37500000,
    "komitmen_budget": 627000000,
-   "kewajiban": 664500000,
+   "tambahan_rab": 1382718606,
+   "kewajiban": 2047218606,
    "catatan": "Dibayar langsung: sewa kantor + RAB sipil"
   },
   {

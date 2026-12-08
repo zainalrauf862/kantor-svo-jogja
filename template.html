@@ -27,7 +27,7 @@
   --charcoal:#1c1b19;
   --accent:#1f6dcc; --accent-bg:rgba(42,120,214,.10);
   --paid:#2a78d6; --remain:#b7d3f6; --track:#dbe8f9;
-  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#8a5cd0;
   --good:#0ca30c; --warn:#fab219; --crit:#d03b3b; --warn-line:#b77900;
   --good-bg:rgba(12,163,12,.11); --warn-bg:rgba(250,178,25,.17); --crit-bg:rgba(208,59,59,.10);
   --hatch-a:#ebe9e2; --hatch-b:#b3b0a6;
@@ -44,7 +44,7 @@
     --charcoal:#121211;
     --accent:#6ea9ef; --accent-bg:rgba(57,135,229,.16);
     --paid:#3987e5; --remain:#184f95; --track:#1e2c40;
-    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#9a74e0;
     --good-bg:rgba(12,163,12,.18); --warn-bg:rgba(250,178,25,.15); --crit-bg:rgba(208,59,59,.2); --warn-line:#fab219;
     --hatch-a:#262624; --hatch-b:#5a5852;
     --shadow:0 1px 2px rgba(0,0,0,.3);
@@ -58,7 +58,7 @@
   --charcoal:#121211;
   --accent:#6ea9ef; --accent-bg:rgba(57,135,229,.16);
   --paid:#3987e5; --remain:#184f95; --track:#1e2c40;
-  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#9a74e0;
   --good-bg:rgba(12,163,12,.18); --warn-bg:rgba(250,178,25,.15); --crit-bg:rgba(208,59,59,.2); --warn-line:#fab219;
   --hatch-a:#262624; --hatch-b:#5a5852;
   --shadow:0 1px 2px rgba(0,0,0,.3);
@@ -142,7 +142,7 @@ main{padding:18px 0 40px}
 .legend .lg-p{font-weight:500;color:var(--muted);font-size:12.5px}
 .legend .lg-s{grid-column:2/-1;display:block;color:var(--muted);font-size:12.5px}
 @media (max-width:400px){.legend li{grid-template-columns:14px minmax(0,1fr)}.legend b{grid-column:2;text-align:left}}
-@media (min-width:860px){.fund .legend{grid-template-columns:repeat(3,1fr);gap:16px}.fund .legend li{grid-template-columns:14px 1fr;align-items:start}.fund .legend li b{grid-column:2;text-align:left}.fund .legend .sw{margin-top:5px}}
+@media (min-width:860px){.fund .legend{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.fund .legend li{grid-template-columns:14px 1fr;align-items:start}.fund .legend li b{grid-column:2;text-align:left}.fund .legend .sw{margin-top:5px}}
 .inkind{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:13px;color:var(--ink-2);line-height:1.45}
 .inkind svg{width:16px;height:16px;flex:none;margin-top:1px;color:var(--muted)}
 .inkind b{color:var(--ink)}
@@ -396,6 +396,53 @@ button.meter:hover{background:var(--surface-2)}
 .callout{display:flex;gap:12px;align-items:flex-start;background:var(--surface-2);border:1.5px dashed var(--line-2);border-radius:var(--r-sm);padding:14px 16px;color:var(--ink-2);font-size:14px}
 .callout svg{flex:none;width:22px;height:22px;color:var(--muted);margin-top:1px}
 
+/* ---------- RAB & vendor ---------- */
+.k-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.k-nums > div{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}
+.k-nums small{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.k-nums b{display:block;font-size:clamp(13px,3.6vw,16px);font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
+.k-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px 12px;flex-wrap:wrap}
+.k-head h2{font-size:17px;font-weight:700}
+.k-no{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.k-sub{font-size:13.5px;color:var(--ink-2);margin-top:3px}
+.k-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.k-meta b{color:var(--ink-2);font-weight:600}
+.k-sec{margin-top:16px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.docs{display:grid;gap:8px;margin-top:8px}
+@media (min-width:700px){.docs{grid-template-columns:1fr 1fr}}
+.doc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:8px 10px 8px 8px}
+.doc-open{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;border:0;background:none;padding:0;text-align:left;cursor:pointer;min-width:0;border-radius:8px}
+.doc-open img{width:44px;height:62px;object-fit:cover;object-position:top;border-radius:5px;border:1px solid var(--line-2);background:#fff}
+.doc-open .tx{min-width:0}
+.doc-open b{display:block;font-size:14px;font-weight:700;line-height:1.3}
+.doc-open small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.doc:hover{border-color:var(--line-2)}
+.doc-pdf{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none;border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.doc-pdf svg{width:15px;height:15px}
+.doc-pdf:hover{border-color:var(--accent)}
+.pays{list-style:none;margin:8px 0 0;padding:0}
+.pays li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:1px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.pays li:first-child{border-top:0}
+.pays .tfb{grid-row:1/3;width:52px;height:52px;border:1px solid var(--line-2);border-radius:8px;overflow:hidden;padding:0;background:var(--sunk)}
+.pays .tfb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pays .t{font-weight:700;font-size:14.5px;min-width:0}
+.pays .amt{font-weight:700;font-size:14.5px;text-align:right;white-space:nowrap}
+.pays .meta{grid-column:2/-1;font-size:12.5px;color:var(--muted)}
+.pays li.tot{grid-template-columns:1fr auto;border-top:1px solid var(--line-2);font-weight:800;font-size:14.5px}
+.k-wait{margin-top:8px;padding:12px 14px;border-radius:10px;background:var(--crit-bg);font-size:14px;color:var(--ink-2)}
+.k-wait b{color:var(--ink)}
+@media (max-width:559px){
+  .k-nums{grid-template-columns:1fr;gap:0;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:0 12px}
+  .k-nums > div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 0}
+  .k-nums > div:first-child{border-top:0}
+  .k-nums small{font-size:13px}
+  .k-nums b{font-size:15px}
+  .doc{grid-template-columns:1fr;gap:6px}
+  .doc-pdf{justify-self:start;margin-left:56px}
+}
+.tile.go{cursor:pointer;text-align:left;font:inherit;color:inherit}
+.tile.go:hover{border-color:var(--line-2)}
+
 /* ---------- lightbox ---------- */
 .lb{position:fixed;inset:0;z-index:100;background:rgba(10,10,9,.97);display:grid;grid-template-rows:auto 1fr auto;color:#fff}
 .lb[hidden]{display:none}
@@ -444,6 +491,7 @@ footer .wrap{display:grid;gap:4px}
   <section class="view" id="v-ringkasan" aria-labelledby="t-ringkasan"></section>
   <section class="view" id="v-skema" aria-labelledby="t-skema" hidden></section>
   <section class="view" id="v-pembayaran" aria-labelledby="t-pembayaran" hidden></section>
+  <section class="view" id="v-rab" aria-labelledby="t-rab" hidden></section>
   <section class="view" id="v-desain" aria-labelledby="t-desain" hidden></section>
   <section class="view" id="v-renovasi" aria-labelledby="t-renovasi" hidden></section>
 </main>
@@ -451,7 +499,7 @@ footer .wrap{display:grid;gap:4px}
 <footer><div class="wrap">
   <div><b>Dashboard Kantor Baru SVO Yogyakarta</b> · <span id="footAsof"></span></div>
   <div>Angka iuran mengacu pada simulasi iuran final yang sudah disetujui. Tanggal pembayaran = tanggal dicatat.</div>
-  <div>Render interior &amp; laporan progres: PT HWG Arsitek Indonesia.</div>
+  <div>Render interior, laporan progres, RAB/SPK &amp; kwitansi: PT HWG Arsitek Indonesia.</div>
 </div></footer>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Penampil gambar">
@@ -476,13 +524,14 @@ footer .wrap{display:grid;gap:4px}
 <script id="data-iuran" type="application/json">/*DATA_IURAN*/</script>
 <script id="data-desain" type="application/json">/*DATA_DESAIN*/</script>
 <script id="data-renovasi" type="application/json">/*DATA_RENOVASI*/</script>
+<script id="data-rab" type="application/json">/*DATA_RAB*/</script>
 <script>
 (function(){
 "use strict";
 var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 function J(id){ return JSON.parse(document.getElementById(id).textContent); }
-var IU = J("data-iuran"), DS = J("data-desain"), RV = J("data-renovasi");
+var IU = J("data-iuran"), DS = J("data-desain"), RV = J("data-renovasi"), RB = J("data-rab");
 var root = document.documentElement;
 
 /* ---------- format ---------- */
@@ -512,6 +561,8 @@ var IC = {
   pembayaran: svg('<circle cx="9" cy="8" r="3.6"/><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0"/><path d="m15.8 11.2 2.2 2.2 4.2-4.6"/>'),
   desain: svg('<rect x="3" y="4" width="18" height="16" rx="2.2"/><circle cx="9" cy="9.5" r="1.8"/><path d="m21 15.5-4.8-4.8L6 20.5"/>'),
   renovasi: svg('<path d="M2.5 19h19"/><path d="M4.5 19v-2.6a7.5 7.5 0 0 1 15 0V19"/><path d="M10 9.2V6.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2.7"/><path d="M8 19v-3M16 19v-3"/>'),
+  rab: svg('<path d="M6.5 2.5h8l4 4v13a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2z"/><path d="M14.5 2.5v4h4"/><path d="M8 11h8M8 14.5h8M8 18h5"/>'),
+  pdf: svg('<path d="M12 4v11"/><path d="m7 10.5 5 5 5-5"/><path d="M5 20h14"/>'),
   cari: svg('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>'),
   salin: svg('<rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/>'),
   panah: svg('<path d="M5 12h14M13 6l6 6-6 6"/>'),
@@ -552,6 +603,13 @@ T.iuranEfektif = T.iuranMasuk - T.lebih;
 T.terkumpul = T.iuranMasuk + T.subsidiMasuk;
 T.subsidiSisa = Math.max(0, T.subsidi - T.subsidiMasuk);
 T.belumMasuk = T.sisa + T.subsidiSisa;
+T.tambahan = sum(P.map(function(p){ return { v: p.tambahan_rab || 0 }; }), "v");
+T.tambahanSisa = sum(P.map(function(p){ return { v: Math.min(p.tambahan_rab || 0, p.sisa) }; }), "v");
+T.tambahanNama = joinUniq(P.filter(function(p){ return p.tambahan_rab; }).map(function(p){ return shortName(p).split(" ").slice(-2, -1)[0] || shortName(p); }));
+RB.nilai = sum(RB.kontrak, "nilai");
+RB.kontrak.forEach(function(k){ k.dibayar = sum(k.bayar, "nominal"); k.sisa = k.nilai - k.dibayar; k.st = k.dibayar >= k.nilai ? "lunas" : k.dibayar ? "sebagian" : "belum"; });
+RB.dibayar = sum(RB.kontrak, "dibayar");
+RB.pph = sum(RB.kontrak, "pph23");
 T.langsung = IU.pembayaran.filter(function(p){ return p.langsung; });
 T.langsungSum = sum(T.langsung, "nominal");
 T.count = { lunas: 0, sebagian: 0, belum: 0 };
@@ -581,12 +639,13 @@ function rincian(p){
   if (p.iuran_pribadi) L.push(["Iuran pribadi " + p.posisi, p.iuran_pribadi]);
   if (p.staff && p.tarif_staff) L.push(["Tanggungan " + p.staff + " staff × " + rpk(p.tarif_staff), p.staff * p.tarif_staff]);
   if (p.jd_bawah && p.tarif_jd) L.push(["Tanggungan " + p.jd_bawah + " JD × " + rpk(p.tarif_jd), p.jd_bawah * p.tarif_jd]);
+  if (p.tambahan_rab) L.push(["Tambahan kenaikan RAB (target " + rpk(RB.target_lama) + " → " + rpk(IU.target) + ")", p.tambahan_rab]);
   return L;
 }
 
 /* ---------- tabs & routing ---------- */
-var TABS = [["ringkasan","Ringkasan"],["skema","Skema Iuran"],["pembayaran","Pembayaran"],["desain","Desain"],["renovasi","Renovasi"]];
-var SHORT = { skema: "Skema" };
+var TABS = [["ringkasan","Ringkasan"],["skema","Skema Iuran"],["pembayaran","Pembayaran"],["rab","RAB & Vendor"],["desain","Desain"],["renovasi","Renovasi"]];
+var SHORT = { skema: "Skema", pembayaran: "Bayar", rab: "RAB" };
 $("#tabs").innerHTML = TABS.map(function(t){
   return '<li><a href="#' + t[0] + '" id="t-' + t[0] + '" data-tab="' + t[0] + '">' + IC[t[0]] + '<span class="lbl" data-full="' + t[1] + '" data-short="' + (SHORT[t[0]] || t[1]) + '">' + t[1] + "</span></a></li>";
 }).join("");
@@ -699,9 +758,10 @@ function renderRingkasan(){
   var v = $("#v-ringkasan");
   var segs = [
     { name: "Terkumpul", sub: "iuran yang sudah dibayar" + (T.subsidiMasuk ? " + subsidi diterima" : ""), v: T.iuranEfektif + T.subsidiMasuk, c: "var(--paid)" },
-    { name: "Sisa iuran anggota", sub: "kewajiban yang belum dibayar", v: T.sisa, c: "var(--remain)" },
+    { name: "Sisa iuran anggota", sub: "kewajiban yang belum dibayar", v: T.sisa - T.tambahanSisa, c: "var(--remain)" },
+    { name: "Kenaikan RAB", sub: "ditanggung " + T.tambahanNama + (T.tambahanSisa < T.tambahan ? ", sisa yang belum dibayar" : ", belum dibayar"), v: T.tambahanSisa, c: "var(--s5)" },
     { name: "Subsidi kantor", sub: T.subsidiMasuk ? "sisa yang belum diterima" : "belum diterima", v: T.subsidiSisa, cls: "hatch" }
-  ];
+  ].filter(function(x){ return x.v > 0 || x.name !== "Kenaikan RAB"; });
   var grp = function(key, val){ var arr = P.filter(function(p){ return p[key] === val; }); return { n: arr.length, paid: sum(arr, "dibayar"), kew: sum(arr, "kewajiban") }; };
   var pos = [["Komitmen","Komitmen"],["DE","DE"],["JD","JD"]].map(function(x){ var g = grp("posisi", x[0]); g.key = x[0]; g.label = x[1]; return g; });
   var grps = ["G1","G2","-"].map(function(x){ var g = grp("grup", x); g.key = x; g.label = grupLabel(x); return g; }).filter(function(g){ return g.n; });
@@ -718,6 +778,7 @@ function renderRingkasan(){
     '<div class="eyebrow">Dana terkumpul</div>' +
     '<div class="hero-num">' + rp(T.terkumpul) + "</div>" +
     '<div class="hero-sub"><b>' + pct(T.terkumpul / T.target) + "</b> dari target <b>" + rp(T.target) + "</b></div>" +
+    (T.tambahan ? '<div class="inkind">' + IC.info + "<span>Target naik dari <b>" + rpk(RB.target_lama) + "</b> karena RAB bertambah: sewa kantor 2 tahun " + rpk(RB.sewa.nominal) + " + " + RB.kontrak.length + " kontrak vendor " + rpk(RB.nilai) + ". Selisih <b>" + rp(T.tambahan) + "</b> ditanggung " + esc(T.tambahanNama) + '. <a href="#rab" data-go="rab">Lihat RAB &amp; Vendor</a></span></div>' : "") +
     (T.langsungSum ? '<div class="inkind">' + IC.info + "<span>Termasuk <b>" + rp(T.langsungSum) + "</b> yang dibayar langsung oleh " + esc(joinUniq(T.langsung.map(function(x){ return x.nama; }))) + " untuk " + esc(joinUniq(T.langsung.map(function(x){ return x.langsung_untuk || "keperluan kantor"; }))) + ", bukan uang tunai di kas.</span></div>" : "") +
     stackBar(segs, "Komposisi target dana: " + segs.map(function(s){ return s.name + " " + rp(s.v); }).join(", ")) +
     '<div class="target-line num"><span>Rp0</span><span>Target ' + rpk(T.target) + "</span></div>" +
@@ -725,8 +786,8 @@ function renderRingkasan(){
   "</div>" +
 
   '<div class="tiles">' +
-    '<div class="tile"><div class="lbl">Target dana</div><div class="val num">' + rpk(T.target) + '</div><div class="note">Target pengumpulan dana kantor baru</div></div>' +
-    '<div class="tile"><div class="lbl">Sisa iuran anggota</div><div class="val num">' + rpk(T.sisa) + '</div><div class="note">dari kewajiban ' + rpk(T.kewajiban) + "</div></div>" +
+    '<button type="button" class="tile go" data-go="rab"><div class="lbl">Target dana</div><div class="val num">' + rpk(T.target) + '</div><div class="note">Sewa 2 tahun + ' + RB.kontrak.length + " kontrak vendor ›</div></button>" +
+    '<div class="tile"><div class="lbl">Sisa iuran anggota</div><div class="val num">' + rpk(T.sisa) + '</div><div class="note">dari kewajiban ' + rpk(T.kewajiban) + (T.tambahanSisa ? " · termasuk kenaikan RAB " + rpk(T.tambahanSisa) : "") + "</div></div>" +
     '<div class="tile"><div class="lbl">Subsidi kantor</div><div class="val num">' + rpk(T.subsidi) + '</div><div class="note">' + (T.subsidiMasuk >= T.subsidi ? "Sudah diterima" : T.subsidiMasuk ? "Diterima " + rpk(T.subsidiMasuk) : "Belum diterima") + "</div></div>" +
     '<div class="tile"><div class="lbl">Total belum masuk</div><div class="val num">' + rpk(T.belumMasuk) + '</div><div class="note">' + pct(T.belumMasuk / T.target) + " dari target</div></div>" +
   "</div>" +
@@ -747,6 +808,12 @@ function renderRingkasan(){
     '<div class="card"><div class="card-h"><h2>Per grup</h2><span class="aside">dibayar vs kewajiban</span></div><div class="meters">' +
       grps.map(function(g){ return meterRow(g.label, g.n + " orang", g.paid, g.kew, 'data-filter-grup="' + g.key + '"'); }).join("") +
     "</div></div>" +
+  "</div>" +
+
+  '<div class="card">' +
+    '<div class="card-h"><h2>Pembayaran ke vendor</h2><button class="link-btn" data-go="rab">RAB &amp; Vendor ' + IC.panah.replace('aria-hidden="true"', 'aria-hidden="true" width="16" height="16"') + "</button></div>" +
+    '<div class="meters">' + meterRow(RB.vendor, RB.kontrak.length + " kontrak", RB.dibayar, RB.nilai, 'data-go="rab"') + "</div>" +
+    (RB.nilai > RB.dibayar ? '<p class="k-sub" style="margin-top:6px">Belum dibayar: ' + esc(joinUniq(RB.kontrak.filter(function(k){ return k.sisa > 0; }).map(function(k){ return k.judul.split(" · ").pop() + " " + rpk(k.sisa); }))) + ".</p>" : "") +
   "</div>" +
 
   '<div class="card">' +
@@ -776,11 +843,12 @@ function renderSkema(){
   var kom = P.filter(function(p){ return p.posisi === "Komitmen"; }).sort(function(a, b){ return b.komitmen_budget - a.komitmen_budget; });
   var de = P.filter(function(p){ return p.posisi === "DE"; }), jd = P.filter(function(p){ return p.posisi === "JD"; });
   var src = [
-    { name: "Komitmen " + kom.length + " nama", sub: "termasuk tanggungan tim", v: sum(kom, "kewajiban"), c: "var(--s1)" },
+    { name: "Komitmen " + kom.length + " nama", sub: "termasuk tanggungan tim", v: sum(kom, "kewajiban") - T.tambahan, c: "var(--s1)" },
+    { name: "Kenaikan RAB", sub: "ditanggung " + T.tambahanNama, v: T.tambahan, c: "var(--s5)" },
     { name: "Iuran " + de.length + " DE", sub: "termasuk tanggungan tim", v: sum(de, "kewajiban"), c: "var(--s2)" },
     { name: "Iuran " + jd.length + " JD", sub: "termasuk tanggungan staff", v: sum(jd, "kewajiban"), c: "var(--s3)" },
     { name: "Subsidi kantor", sub: IU.subsidi_kantor.status, v: T.subsidi, c: "var(--s4)" }
-  ];
+  ].filter(function(x){ return x.v > 0; });
   function pick(f){ return P.filter(f).sort(function(a, b){ return b.kewajiban - a.kewajiban; })[0]; }
   function exLine(p){
     if (!p) return "";
@@ -800,7 +868,7 @@ function renderSkema(){
   v.innerHTML =
   '<div class="card">' +
     '<div class="card-h"><h2 id="t-skema-h">Dari mana dana ' + rpk(T.target) + "?</h2></div>" +
-    '<p class="lead" style="margin:-6px 0 0">Target dana kantor ditutup dari empat sumber berikut.</p>' +
+    '<p class="lead" style="margin:-6px 0 0">Target dana kantor ditutup dari ' + (["", "satu", "dua", "tiga", "empat", "lima", "enam"][src.length] || src.length) + " sumber berikut." + (T.tambahan ? " Target naik dari " + rpk(RB.target_lama) + " karena RAB bertambah; selisihnya ditanggung " + esc(T.tambahanNama) + "." : "") + "</p>" +
     stackBar(src, "Sumber dana: " + src.map(function(s){ return s.name + " " + rp(s.v); }).join(", ")) +
     legend(src, T.target) +
   "</div>" +
@@ -843,10 +911,10 @@ function renderSkema(){
   '<div class="card">' +
     '<div class="card-h"><h2>Komitmen budget</h2><span class="aside">' + kom.length + " nama</span></div>" +
     '<ul class="feed">' + kom.map(function(p){
-      return '<li><span class="who">' + esc(p.nama) + '</span><span class="amt num">' + rp(p.kewajiban) + '</span><span class="meta">' + esc(timText(p)) + " · komitmen " + rpk(p.komitmen_budget) + (p.tanggungan ? " + tanggungan " + rpk(p.tanggungan) : "") + (p.tarif_lama ? " · tarif tanggungan " + rpk(p.tarif_staff) + "/staff" : "") + "</span></li>";
+      return '<li><span class="who">' + esc(p.nama) + '</span><span class="amt num">' + rp(p.kewajiban) + '</span><span class="meta">' + esc(timText(p)) + " · komitmen " + rpk(p.komitmen_budget) + (p.tanggungan ? " + tanggungan " + rpk(p.tanggungan) : "") + (p.tambahan_rab ? " + kenaikan RAB " + rpk(p.tambahan_rab) : "") + (p.tarif_lama ? " · tarif tanggungan " + rpk(p.tarif_staff) + "/staff" : "") + "</span></li>";
     }).join("") + "</ul>" +
     '<div class="total-row num"><span>Total</span><span>' + rp(sum(kom, "kewajiban")) + "</span></div>" +
-    '<div style="font-size:13px;color:var(--muted);margin-top:4px">Komitmen ' + rp(sum(kom, "komitmen_budget")) + " + tanggungan tim " + rp(sum(kom, "tanggungan")) + "</div>" +
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">Komitmen ' + rp(sum(kom, "komitmen_budget")) + " + tanggungan tim " + rp(sum(kom, "tanggungan")) + (T.tambahan ? " + kenaikan RAB " + rp(T.tambahan) : "") + "</div>" +
   "</div>" +
 
   '<div class="card">' +
@@ -858,6 +926,7 @@ function renderSkema(){
       (lamaNames ? "<li>" + esc(lamaNames) + " memakai tarif tanggungan " + rpk(IU.tarif.tarif_lama_aldi_fuad_fandu_kurnia.per_staff) + " per staff dan " + rpk(IU.tarif.tarif_lama_aldi_fuad_fandu_kurnia.per_jd) + " per JD. Selisihnya (Rp500 rb per staff/JD) dimasukkan ke komitmen budget Zainal.</li>" : "") +
       (luarNames ? "<li>" + esc(luarNames) + " berada di luar struktur kantor (tanpa tim), sehingga kewajibannya hanya komitmen budget.</li>" : "") +
       "<li>Pembayaran Zainal berupa pembayaran langsung sewa kantor + RAB sipil.</li>" +
+      (T.tambahan ? "<li>Target naik dari " + rp(RB.target_lama) + " menjadi " + rp(IU.target) + " karena RAB bertambah (sewa kantor 2 tahun + " + RB.kontrak.length + " kontrak vendor, rinciannya di tab RAB &amp; Vendor). Selisih <b>" + rp(T.tambahan) + "</b> ditanggung " + esc(T.tambahanNama) + " dan dicatat sebagai tambahan kewajibannya.</li>" : "") +
       "<li>Subsidi kantor " + rp(T.subsidi) + " " + esc(IU.subsidi_kantor.status) + ".</li>" +
     "</ol>" +
   "</div>";
@@ -1187,6 +1256,86 @@ function renderRenovasi(){
     KP.map(function(x){ return '<li><span class="who" style="font-weight:600">' + esc(x.isi) + '</span><span class="amt" style="font-weight:600;color:var(--muted);font-size:12.5px">' + tgl(x.tanggal) + "</span>" + (x.ket ? '<span class="meta">' + esc(x.ket) + "</span>" : "") + "</li>"; }).join("") + "</ul></div>" : "");
 }
 
+/* =========================================================
+   VIEW: RAB & VENDOR
+   ========================================================= */
+var DOCGAL = {}, TFGAL = [];
+function sizeText(kb){ return kb >= 1024 ? dec(kb / 1024, 1) + " MB" : kb + " KB"; }
+function docItem(d, k){
+  var n = d.hal.length;
+  return '<div class="doc">' +
+    '<button type="button" class="doc-open" data-lb="doc:' + esc(d.id) + '" data-i="0" aria-label="' + esc("Lihat " + d.judul + ", " + n + " halaman") + '">' +
+      '<img src="img/rab/' + d.hal[0].f + '-640.webp" alt="" loading="lazy" decoding="async">' +
+      '<span class="tx"><b>' + esc(d.judul) + "</b><small>" + n + " halaman · ketuk untuk lihat</small></span>" +
+    "</button>" +
+    '<a class="doc-pdf" href="' + esc(d.pdf) + '" target="_blank" rel="noopener" aria-label="' + esc("Buka PDF " + d.judul + " (" + sizeText(d.kb) + ")") + '">' + IC.pdf + "PDF · " + sizeText(d.kb) + "</a>" +
+  "</div>";
+}
+function renderRab(){
+  var v = $("#v-rab"), K = RB.kontrak;
+  DOCGAL = {}; TFGAL = [];
+  var COL = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)", "var(--s5)", "var(--paid)"];
+  var total = RB.sewa.nominal + RB.nilai;
+  var segs = [{ name: RB.sewa.judul, sub: "di luar kontrak vendor", v: RB.sewa.nominal, cls: "hatch" }].concat(K.map(function(k, i){
+    return { name: k.judul, sub: (k.st === "lunas" ? "lunas ke vendor" : k.st === "sebagian" ? "dibayar " + rpk(k.dibayar) : "belum dibayar"), v: k.nilai, c: COL[i % COL.length] };
+  }));
+  K.forEach(function(k){
+    k.dok.forEach(function(d){
+      DOCGAL[d.id] = d.hal.map(function(h, i){ return { dir: "img/rab/", f: h.f, title: d.judul, sub: k.judul + " · halaman " + (i + 1) + " dari " + d.hal.length }; });
+    });
+    k.bayar.forEach(function(b){
+      if (b.bukti) { b._tf = TFGAL.length; TFGAL.push({ dir: "img/rab/", f: b.bukti.f, title: "Bukti transfer · " + k.judul, sub: tgl(b.tanggal) + " · " + b.termin + " · " + rp(b.nominal) + " · " + b.dari }); }
+    });
+  });
+  var nTf = TFGAL.length, nHal = Object.keys(DOCGAL).reduce(function(s, id){ return s + DOCGAL[id].length; }, 0), nDok = Object.keys(DOCGAL).length;
+
+  v.innerHTML =
+  '<div class="card fund">' +
+    '<div class="eyebrow">Total biaya kantor baru</div>' +
+    '<h2 class="sr" id="t-rab-h">RAB &amp; Vendor</h2>' +
+    '<div class="hero-num">' + rp(total) + "</div>" +
+    '<div class="hero-sub">' + esc(RB.sewa.judul) + " <b>" + rpk(RB.sewa.nominal) + "</b> + " + K.length + " kontrak dengan " + esc(RB.vendor) + " <b>" + rpk(RB.nilai) + "</b></div>" +
+    (total === IU.target ? '<div class="inkind">' + IC.info + "<span>Angka ini menjadi <b>target dana</b> kantor (sebelumnya " + rpk(RB.target_lama) + "). Kenaikan <b>" + rp(total - RB.target_lama) + "</b> ditanggung " + esc(T.tambahanNama) + ".</span></div>" : "") +
+    stackBar(segs, "Komposisi biaya: " + segs.map(function(s){ return s.name + " " + rp(s.v); }).join(", ")) +
+    legend(segs, total) +
+  "</div>" +
+
+  '<div class="card">' +
+    '<div class="card-h"><h2>Pembayaran ke vendor</h2><span class="aside">per ' + tgl(RB.per_tanggal) + "</span></div>" +
+    '<div class="k-nums" style="margin-top:0"><div><small>Nilai kontrak</small><b class="num">' + rp(RB.nilai) + '</b></div><div><small>Sudah dibayar</small><b class="num">' + rp(RB.dibayar) + '</b></div><div><small>Sisa</small><b class="num">' + rp(RB.nilai - RB.dibayar) + "</b></div></div>" +
+    '<div class="meters" style="margin-top:10px">' + K.map(function(k){ return meterRow(k.judul, k.st === "lunas" ? "lunas" : k.st === "sebagian" ? "sebagian" : "belum dibayar", k.dibayar, k.nilai, 'data-kontrak="' + esc(k.id) + '"'); }).join("") + "</div>" +
+  "</div>" +
+
+  K.map(function(k, i){
+    return '<div class="card" id="kontrak-' + esc(k.id) + '">' +
+      '<div class="k-head"><div><div class="k-no">Kontrak ' + (i + 1) + " dari " + K.length + "</div><h2>" + esc(k.judul) + "</h2></div>" + chip(k.st) + "</div>" +
+      '<p class="k-sub">' + esc(k.lingkup) + "</p>" +
+      '<div class="k-nums"><div><small>Nilai kontrak</small><b class="num">' + rp(k.nilai) + '</b></div><div><small>Dibayar</small><b class="num">' + rp(k.dibayar) + '</b></div><div><small>Sisa</small><b class="num">' + rp(k.sisa) + "</b></div></div>" +
+      '<div class="k-meta"><span>Dokumen <b>' + tgl(k.tanggal) + "</b></span>" + (k.waktu ? "<span>Waktu pelaksanaan <b>" + esc(k.waktu) + "</b></span>" : "") + (k.pph23 ? "<span>PPh 23 (2%) <b>" + rp(k.pph23) + "</b></span>" : "") + "</div>" +
+      '<div class="k-sec">Dokumen RAB, SPK &amp; kwitansi</div>' +
+      '<div class="docs">' + k.dok.map(function(d){ return docItem(d, k); }).join("") + "</div>" +
+      '<div class="k-sec">Pembayaran &amp; bukti transfer</div>' +
+      (k.bayar.length ? '<ul class="pays">' + k.bayar.map(function(b){
+        return "<li>" +
+          (b.bukti ? '<button type="button" class="tfb" data-lb="tf" data-i="' + b._tf + '" aria-label="' + esc("Lihat bukti transfer " + rp(b.nominal) + ", " + tgl(b.tanggal)) + '"><img src="img/rab/' + b.bukti.f + '-640.webp" alt="" loading="lazy" decoding="async"></button>' : '<span class="tfb"></span>') +
+          '<span class="t">' + esc(b.termin) + '</span><span class="amt num">' + rp(b.nominal) + "</span>" +
+          '<span class="meta">' + tglPanjang(b.tanggal) + (b.tgl_kwitansi ? " (tanggal kwitansi)" : "") + " · dari " + esc(b.dari) + "</span>" +
+        "</li>";
+      }).join("") + '<li class="tot"><span>Total dibayar</span><span class="num">' + rp(k.dibayar) + "</span></li></ul>"
+      : '<div class="k-wait"><b>Belum ada pembayaran.</b> ' + esc(k.jadwal || "") + "</div>") +
+    "</div>";
+  }).join("") +
+
+  '<div class="card">' +
+    '<div class="card-h"><h2>Belum termasuk</h2></div>' +
+    '<ol class="notes">' +
+      "<li>PPh 23 (2%) atas nilai kontrak, total <b>" + rp(RB.pph) + "</b>: " + esc(RB.pph23_catatan) + ".</li>" +
+      (RB.belum_dihitung.length ? "<li>Pekerjaan yang RAB-nya belum dihitung vendor: " + esc(RB.belum_dihitung.join("; ")) + ".</li>" : "") +
+    "</ol>" +
+    '<p class="k-sub" style="margin-top:12px;color:var(--muted)">' + esc(RB.sumber) + " " + nDok + " dokumen (" + nHal + " halaman) dan " + nTf + " bukti transfer.</p>" +
+  "</div>";
+}
+
 /* ---------- lightbox ---------- */
 var LB = { list: null, i: 0, last: null, tok: 0, pushed: false };
 var lb = $("#lb"), lbImg = $("#lbImg");
@@ -1213,7 +1362,10 @@ function lbClose(fromPop){
 }
 function lbStep(d){ LB.i = (LB.i + d + LB.list.length) % LB.list.length; lbShow(); }
 document.addEventListener("click", function(e){
-  var t = e.target.closest("[data-lb]"); if (t) { lbOpen(t.dataset.lb === "desain" ? GAL : RGAL, +t.dataset.i); }
+  var t = e.target.closest("[data-lb]");
+  if (t) { var g = t.dataset.lb, L = g === "desain" ? GAL : g === "renovasi" ? RGAL : g === "tf" ? TFGAL : DOCGAL[g.slice(4)]; if (L && L.length) lbOpen(L, +t.dataset.i); return; }
+  var km = e.target.closest("[data-kontrak]");
+  if (km) { var el = document.getElementById("kontrak-" + km.dataset.kontrak); if (el) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
 });
 $("#lbClose").addEventListener("click", function(){ lbClose(); });
 $$("#lb [data-step]").forEach(function(b){ b.addEventListener("click", function(){ lbStep(+b.dataset.step); }); });
@@ -1246,7 +1398,7 @@ $("#lbStage").addEventListener("touchend", function(e){
 }, { passive: true });
 
 /* ---------- boot ---------- */
-var VIEWS = { ringkasan: renderRingkasan, skema: renderSkema, pembayaran: renderPembayaran, desain: renderDesain, renovasi: renderRenovasi };
+var VIEWS = { ringkasan: renderRingkasan, skema: renderSkema, pembayaran: renderPembayaran, rab: renderRab, desain: renderDesain, renovasi: renderRenovasi };
 setTabsH();
 $("#asof").textContent = "Data per " + tglPanjang(IU.posisi_data);
 $("#footAsof").textContent = "Posisi data " + tglPanjang(IU.posisi_data);
