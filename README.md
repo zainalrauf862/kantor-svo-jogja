@@ -55,11 +55,16 @@ Status (Lunas / Sebagian / Belum bayar), total dibayar, dan sisa **dihitung otom
    di `kontrak[]`. **`target` di iuran.json harus = `sewa.nominal` + total `nilai` kontrak**, dan
    `target − target_lama` harus = (`subsidi_kantor.nominal − nominal_lama`) + total `tambahan_rab` anggota
    (kenaikan RAB: sebagian ditutup subsidi 50% sewa, sisanya ditanggung Zainal, 8 Des 2026).
-   **Aturan pemilik (8 Des 2026):** total bayar langsung Zainal = total transfer ke vendor − iuran anggota lain.
+   **Aturan pemilik (8 Des 2026):** bayar langsung Zainal KE VENDOR = total transfer ke vendor − iuran anggota lain
+   (ditambah sewa yang ia bayar, lihat di bawah).
    Kalau ada transfer vendor / iuran baru, hitung ulang dan tambahkan baris selisih untuk Zainal
    (`"langsung": true, "langsung_untuk": "pembayaran ke vendor HWG"`). build.py memberi PERHATIAN kalau
-   total iuran ≠ total transfer ke vendor.
+   total iuran ≠ transfer ke vendor + bayar sewa.
    PPh 23 (2%) dicatat per kontrak (`pph23`) tapi di luar target.
+   **Sewa kantor** — pembayaran sewa dari anggota dicatat di `sewa.bayar` (`{"tanggal", "termin", "nominal", "dari",
+   "tgl_dicatat"?}`) DAN sebagai baris pembayaran di iuran.json (`"langsung": true, "langsung_untuk": "sewa kantor"`).
+   Bagian subsidi manajemen (50%) tidak dicatat di `sewa.bayar`, tapi lewat `subsidi_kantor.diterima`.
+   8 Des 2026: Zainal bayar 50% sewa Rp600 jt.
 5. Jalankan `python3 build.py` (GAGAL kalau nama salah ketik, tanggal bukan YYYY-MM-DD, baris ganda,
    bayar > kewajiban, atau angka tidak konsisten).
 6. Commit & push ke `main` → GitHub Pages memperbarui dalam ±1 menit (cache browser ±10 menit).

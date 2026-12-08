@@ -70,7 +70,7 @@
    "komitmen_budget": 627000000,
    "tambahan_rab": 1057718606,
    "kewajiban": 1722218606,
-   "catatan": "Pembayaran Zainal = total transfer ke vendor HWG dikurangi iuran yang sudah dibayar anggota lain (per 8 Des 2026)."
+   "catatan": "Pembayaran Zainal = total transfer ke vendor HWG dikurangi iuran yang sudah dibayar anggota lain (per 8 Des 2026), ditambah bayar sewa kantor Rp600.000.000 (50% sewa; 50% lainnya subsidi manajemen)."
   },
   {
    "nama": "Kurnia Arridho (Rio)",
@@ -865,9 +865,17 @@
    "tanggal": "2026-12-08",
    "nama": "Ahmad Zainal Rauf",
    "nominal": 253026879,
-   "keterangan": "Tambahan bayar langsung ke vendor HWG: total Zainal Rp869.026.879 = transfer ke vendor Rp1.345.276.879 − iuran anggota lain Rp476.250.000",
+   "keterangan": "Tambahan bayar langsung ke vendor HWG: total Zainal ke vendor Rp869.026.879 = transfer ke vendor Rp1.345.276.879 − iuran anggota lain Rp476.250.000",
    "langsung": true,
    "langsung_untuk": "pembayaran ke vendor HWG"
+  },
+  {
+   "tanggal": "2026-12-08",
+   "nama": "Ahmad Zainal Rauf",
+   "nominal": 600000000,
+   "keterangan": "Bayar sewa kantor 2 tahun: 50% dari Rp1.200.000.000 (50% lainnya subsidi manajemen)",
+   "langsung": true,
+   "langsung_untuk": "sewa kantor"
   }
  ],
  "_arsip_md_23okt2026": {

@@ -113,6 +113,23 @@ if iu["target"] - rb["target_lama"] != subsidi_naik + tambahan:
     err.append(f"Kenaikan target ({iu['target'] - rb['target_lama']}) harus = kenaikan subsidi ({subsidi_naik}) + total tambahan_rab anggota ({tambahan}).")
 if "persen_sewa" in sk and (not nonneg_int(sk["persen_sewa"]) or sk["nominal"] * 100 != rb["sewa"]["nominal"] * sk["persen_sewa"]):
     err.append(f"subsidi_kantor.nominal ({sk['nominal']}) harus = {sk['persen_sewa']}% x sewa ({rb['sewa']['nominal']}).")
+# pembayaran sewa (dari dana anggota); bagian subsidi (persen_sewa) tidak boleh ikut dicatat di sini
+sewa_paid, prev_b = 0, ""
+sewa_bayar = rb["sewa"].get("bayar", [])
+if not isinstance(sewa_bayar, list):
+    err.append("rab.json: sewa.bayar harus daftar [ ... ].")
+    sewa_bayar = []
+for b in sewa_bayar:
+    if not isinstance(b, dict):
+        err.append(f"rab.json: pembayaran sewa tidak valid: {b}")
+    elif not okdate(b.get("tanggal")) or not nonneg_int(b.get("nominal")) or b["nominal"] <= 0 or b["tanggal"] < prev_b:
+        err.append(f"rab.json: pembayaran sewa tidak valid / tidak urut: {b}")
+    else:
+        prev_b = b["tanggal"]
+        sewa_paid += b["nominal"]
+sewa_subsidi = sk["nominal"] if "persen_sewa" in sk and nonneg_int(sk["nominal"]) else 0
+if nonneg_int(rb["sewa"].get("nominal")) and sewa_paid + sewa_subsidi > rb["sewa"]["nominal"]:
+    err.append(f"rab.json: bayar sewa ({sewa_paid})" + (f" + subsidi sewa ({sewa_subsidi})" if sewa_subsidi else "") + f" melebihi nilai sewa ({rb['sewa']['nominal']}).")
 ids = set()
 for k in rb["kontrak"]:
     if k["id"] in ids:
@@ -232,8 +249,9 @@ print(f"  status           : {st}")
 print(f"  biaya (target)   : sewa {rp(rb['sewa']['nominal'])} + kontrak vendor {rp(rb_nilai)}  (kenaikan dari target lama: subsidi naik {rp(subsidi_naik)} + ditanggung anggota {rp(tambahan)})")
 print(f"  subsidi kantor   : {rp(sk['nominal'])}" + (f"  ({sk['dasar']})" if sk.get("dasar") else ""))
 print(f"  bayar ke vendor  : {rp(rb_paid)} dari {rp(rb_nilai)}  (sisa {rp(rb_nilai - rb_paid)})")
-if masuk != rb_paid:
-    print(f"  PERHATIAN        : total iuran tercatat {rp(masuk)} != total transfer ke vendor {rp(rb_paid)} (selisih {rp(rb_paid - masuk)}).")
-    print("                     Aturan 8 Des 2026: bayar langsung Zainal = transfer ke vendor - iuran anggota lain; tambah/sesuaikan baris Zainal bila perlu.")
+print(f"  bayar sewa       : {rp(sewa_paid)} dari {rp(rb['sewa']['nominal'])}  (+ subsidi {rp(sk['nominal'])} {sk['status']})")
+if masuk != rb_paid + sewa_paid:
+    print(f"  PERHATIAN        : total iuran tercatat {rp(masuk)} != transfer ke vendor {rp(rb_paid)} + bayar sewa {rp(sewa_paid)} (selisih {rp(rb_paid + sewa_paid - masuk)}).")
+    print("                     Aturan 8 Des 2026: bayar langsung Zainal = transfer ke vendor - iuran anggota lain (+ sewa yang ia bayar); tambah/sesuaikan baris Zainal bila perlu.")
 print(f"  render desain    : {sum(len(a['gambar']) for a in ds['area'])} gambar, {sum(1 for a in ds['area'] if a['gambar'])} area")
 print(f"  entri renovasi   : {len(rv['entri'])} ({sum(len(e.get('foto', [])) for e in rv['entri'])} foto)")

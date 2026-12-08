@@ -5,7 +5,16 @@
   "target_lama": 1900000000,
   "sewa": {
     "judul": "Sewa kantor 2 tahun",
-    "nominal": 1200000000
+    "nominal": 1200000000,
+    "bayar": [
+      {
+        "tanggal": "2026-12-08",
+        "termin": "50% sewa (bagian di luar subsidi)",
+        "nominal": 600000000,
+        "dari": "Ahmad Zainal Rauf (dibayar langsung)",
+        "tgl_dicatat": true
+      }
+    ]
   },
   "pph23_catatan": "ditanggung SVO dan dibayar terpisah dari transfer ke vendor",
   "belum_dihitung": [
