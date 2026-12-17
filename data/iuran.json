@@ -1,5 +1,5 @@
 {
- "posisi_data": "2026-12-08",
+ "posisi_data": "2026-12-17",
  "target": 3282718606,
  "subsidi_kantor": {
   "nominal": 600000000,
@@ -382,7 +382,7 @@
    "kewajiban": 19000000
   },
   {
-   "nama": "Rifai",
+   "nama": "Muhammad Rifai",
    "panggilan": null,
    "posisi": "DE",
    "grup": "G2",
@@ -876,6 +876,24 @@
    "keterangan": "Bayar sewa kantor 2 tahun: 50% dari Rp1.200.000.000 (50% lainnya subsidi manajemen)",
    "langsung": true,
    "langsung_untuk": "sewa kantor"
+  },
+  {
+   "tanggal": "2026-12-14",
+   "nama": "Azzam",
+   "nominal": 9000000,
+   "keterangan": ""
+  },
+  {
+   "tanggal": "2026-12-15",
+   "nama": "Ridwan Arifin",
+   "nominal": 10000000,
+   "keterangan": ""
+  },
+  {
+   "tanggal": "2026-12-16",
+   "nama": "Muhammad Rifai",
+   "nominal": 8750000,
+   "keterangan": ""
   }
  ],
  "_arsip_md_23okt2026": {

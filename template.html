@@ -1302,6 +1302,8 @@ function renderRab(){
       if (b.bukti) { b._tf = TFGAL.length; TFGAL.push({ dir: "img/rab/", f: b.bukti.f, title: "Bukti transfer · " + k.judul, sub: tgl(b.tanggal) + " · " + b.termin + " · " + rp(b.nominal) + " · " + b.dari }); }
     });
   });
+  /* pembayaran langsung untuk vendor = langsung − sewa yang dibayar; sisanya dari iuran anggota lain; selebihnya belum dipakai */
+  var zVendor = T.langsungSum - RB.sewa.dibayar, lainVendor = RB.dibayar - zVendor, kasSisa = T.iuranMasuk - RB.dibayar - RB.sewa.dibayar;
   var nTf = TFGAL.length, nHal = Object.keys(DOCGAL).reduce(function(s, id){ return s + DOCGAL[id].length; }, 0), nDok = Object.keys(DOCGAL).length;
 
   v.innerHTML =
@@ -1332,7 +1334,7 @@ function renderRab(){
   '<div class="card">' +
     '<div class="card-h"><h2>Pembayaran ke vendor</h2><span class="aside">per ' + tgl(RB.per_tanggal) + "</span></div>" +
     '<div class="k-nums" style="margin-top:0"><div><small>Nilai kontrak</small><b class="num">' + rp(RB.nilai) + '</b></div><div><small>Sudah dibayar</small><b class="num">' + rp(RB.dibayar) + '</b></div><div><small>Sisa</small><b class="num">' + rp(RB.nilai - RB.dibayar) + "</b></div></div>" +
-    (T.iuranMasuk === RB.dibayar + RB.sewa.dibayar && T.langsungSum - RB.sewa.dibayar > 0 ? '<div class="inkind">' + IC.info + "<span>Dana yang sudah ditransfer ke vendor berasal dari <b>iuran anggota lain " + rp(T.iuranMasuk - T.langsungSum) + "</b> dan <b>pembayaran langsung " + esc(joinUniq(T.langsung.map(function(x){ return x.nama; }))) + " " + rp(T.langsungSum - RB.sewa.dibayar) + "</b>.</span></div>" : "") +
+    (zVendor > 0 && lainVendor >= 0 && kasSisa >= 0 ? '<div class="inkind">' + IC.info + "<span>Dana yang sudah ditransfer ke vendor berasal dari <b>iuran anggota lain " + rp(lainVendor) + "</b> dan <b>pembayaran langsung " + esc(joinUniq(T.langsung.map(function(x){ return x.nama; }))) + " " + rp(zVendor) + "</b>." + (kasSisa > 0 ? " Iuran lain " + rp(kasSisa) + " belum dipakai untuk pembayaran ke vendor maupun sewa." : "") + "</span></div>" : "") +
     '<div class="meters" style="margin-top:10px">' + K.map(function(k){ return meterRow(k.judul, k.st === "lunas" ? "lunas" : k.st === "sebagian" ? "sebagian" : "belum dibayar", k.dibayar, k.nilai, 'data-kontrak="' + esc(k.id) + '"'); }).join("") + "</div>" +
   "</div>" +
 

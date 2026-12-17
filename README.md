@@ -59,7 +59,8 @@ Status (Lunas / Sebagian / Belum bayar), total dibayar, dan sisa **dihitung otom
    (ditambah sewa yang ia bayar, lihat di bawah).
    Kalau ada transfer vendor / iuran baru, hitung ulang dan tambahkan baris selisih untuk Zainal
    (`"langsung": true, "langsung_untuk": "pembayaran ke vendor HWG"`). build.py memberi PERHATIAN kalau
-   total iuran ≠ transfer ke vendor + bayar sewa.
+   total iuran < transfer ke vendor + bayar sewa; kalau lebih, selisihnya dicetak sebagai "iuran belum dipakai"
+   (iuran baru yang belum dipakai bayar vendor/sewa tidak mengubah angka Zainal, kecuali pemilik minta).
    PPh 23 (2%) dicatat per kontrak (`pph23`) tapi di luar target.
    **Sewa kantor** — pembayaran sewa dari anggota dicatat di `sewa.bayar` (`{"tanggal", "termin", "nominal", "dari",
    "tgl_dicatat"?}`) DAN sebagai baris pembayaran di iuran.json (`"langsung": true, "langsung_untuk": "sewa kantor"`).

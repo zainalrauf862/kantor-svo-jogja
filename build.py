@@ -250,8 +250,10 @@ print(f"  biaya (target)   : sewa {rp(rb['sewa']['nominal'])} + kontrak vendor {
 print(f"  subsidi kantor   : {rp(sk['nominal'])}" + (f"  ({sk['dasar']})" if sk.get("dasar") else ""))
 print(f"  bayar ke vendor  : {rp(rb_paid)} dari {rp(rb_nilai)}  (sisa {rp(rb_nilai - rb_paid)})")
 print(f"  bayar sewa       : {rp(sewa_paid)} dari {rp(rb['sewa']['nominal'])}  (+ subsidi {rp(sk['nominal'])} {sk['status']})")
-if masuk != rb_paid + sewa_paid:
-    print(f"  PERHATIAN        : total iuran tercatat {rp(masuk)} != transfer ke vendor {rp(rb_paid)} + bayar sewa {rp(sewa_paid)} (selisih {rp(rb_paid + sewa_paid - masuk)}).")
+if masuk > rb_paid + sewa_paid:
+    print(f"  iuran belum dipakai: {rp(masuk - rb_paid - sewa_paid)}  (iuran masuk {rp(masuk)} - transfer ke vendor - bayar sewa)")
+elif masuk < rb_paid + sewa_paid:
+    print(f"  PERHATIAN        : total iuran tercatat {rp(masuk)} < transfer ke vendor {rp(rb_paid)} + bayar sewa {rp(sewa_paid)} (kurang {rp(rb_paid + sewa_paid - masuk)}).")
     print("                     Aturan 8 Des 2026: bayar langsung Zainal = transfer ke vendor - iuran anggota lain (+ sewa yang ia bayar); tambah/sesuaikan baris Zainal bila perlu.")
 print(f"  render desain    : {sum(len(a['gambar']) for a in ds['area'])} gambar, {sum(1 for a in ds['area'] if a['gambar'])} area")
 print(f"  entri renovasi   : {len(rv['entri'])} ({sum(len(e.get('foto', [])) for e in rv['entri'])} foto)")
