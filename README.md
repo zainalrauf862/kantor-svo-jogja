@@ -59,6 +59,8 @@ Status (Lunas / Sebagian / Belum bayar), total dibayar, dan sisa **dihitung otom
    **Aturan pemilik (24 Des 2026): Zainal menalangi dulu.** Baris `"talangan": true` (tepat satu, atas nama
    Zainal) = transfer ke vendor − iuran anggota lain; sewa Rp600 jt tetap baris terpisah. Tiap ada iuran anggota lain atau transfer vendor
    baru, nominal baris itu wajib disesuaikan; build.py GAGAL dan menyebutkan angka yang benar kalau belum.
+   Tahap 4 dipisah jadi dua baris atas permintaan pemilik (24 Des 2026): `t4` Fasad Bawah + Percepatan Rp120.614.879 dan
+   `t4-coffee` Coffee Shop Rp200.000.000. SPK dan bukti transfer Termin 2 dipakai bersama (80 jt + 70,02 jt).
    PPh 23 (2%) dicatat per kontrak (`pph23`) tapi di luar target.
    **Sewa kantor** — pembayaran sewa dari anggota dicatat di `sewa.bayar` (`{"tanggal", "termin", "nominal", "dari",
    "tgl_dicatat"?}`) DAN sebagai baris pembayaran di iuran.json (`"langsung": true, "langsung_untuk": "sewa kantor"`).

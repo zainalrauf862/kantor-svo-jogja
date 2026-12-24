@@ -436,11 +436,122 @@
     },
     {
       "id": "t4",
-      "judul": "Tahap 4 · Fasad Bawah & Coffee Shop + Percepatan",
-      "lingkup": "Renovasi fasad bawah dan penunjang coffee shop (Rp270.020.000) + biaya percepatan pekerjaan (Rp50.594.879)",
+      "judul": "Tahap 4 · Fasad Bawah + Percepatan",
+      "lingkup": "Renovasi fasad bawah dan biaya percepatan pekerjaan. Satu SPK dengan Coffee Shop, total SPK Rp320.614.879",
       "tanggal": "2026-12-04",
-      "nilai": 320614879,
-      "pph23": 6412298,
+      "nilai": 120614879,
+      "pph23": 2412298,
+      "waktu": "150 hari kalender",
+      "dok": [
+        {
+          "id": "t4-spk",
+          "judul": "SPK & RAB Konstruksi Tahap 4",
+          "jenis": "RAB/SPK",
+          "pdf": "dok/tahap4-spk-rab-fasad-bawah-percepatan.pdf",
+          "kb": 8928,
+          "hal": [
+            {
+              "f": "t4-spk-p01",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p02",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p03",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p04",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p05",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p06",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p07",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p08",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p09",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p10",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p11",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p12",
+              "w": 1600,
+              "h": 2257
+            },
+            {
+              "f": "t4-spk-p13",
+              "w": 1600,
+              "h": 2257
+            }
+          ]
+        }
+      ],
+      "bayar": [
+        {
+          "tanggal": "2026-12-07",
+          "termin": "Termin 2 (bagian fasad, dari transfer Rp150.020.000)",
+          "nominal": 70020000,
+          "dari": "Zaratech Global Digi (Mandiri)",
+          "bukti": {
+            "f": "tf-t4-b",
+            "ket": "Bukti transfer Mandiri Rp150.020.000",
+            "w": 845,
+            "h": 693
+          }
+        },
+        {
+          "tanggal": "2026-12-07",
+          "termin": "Percepatan",
+          "nominal": 50594879,
+          "dari": "Zaratech Global Digi (Mandiri)",
+          "bukti": {
+            "f": "tf-t4-c",
+            "ket": "Bukti transfer Mandiri Rp50.594.879",
+            "w": 965,
+            "h": 696
+          }
+        }
+      ]
+    },
+    {
+      "id": "t4-coffee",
+      "judul": "Tahap 4 · Coffee Shop",
+      "lingkup": "Pekerjaan coffee shop, dipisah dari Fasad Bawah. Satu SPK dengan Fasad Bawah + Percepatan, total SPK Rp320.614.879",
+      "tanggal": "2026-12-04",
+      "nilai": 200000000,
+      "pph23": 4000000,
       "waktu": "150 hari kalender",
       "dok": [
         {
@@ -533,26 +644,14 @@
         },
         {
           "tanggal": "2026-12-07",
-          "termin": "Termin 2",
-          "nominal": 150020000,
+          "termin": "Termin 2 (bagian coffee shop, dari transfer Rp150.020.000)",
+          "nominal": 80000000,
           "dari": "Zaratech Global Digi (Mandiri)",
           "bukti": {
             "f": "tf-t4-b",
             "ket": "Bukti transfer Mandiri Rp150.020.000",
             "w": 845,
             "h": 693
-          }
-        },
-        {
-          "tanggal": "2026-12-07",
-          "termin": "Percepatan",
-          "nominal": 50594879,
-          "dari": "Zaratech Global Digi (Mandiri)",
-          "bukti": {
-            "f": "tf-t4-c",
-            "ket": "Bukti transfer Mandiri Rp50.594.879",
-            "w": 965,
-            "h": 696
           }
         }
       ]
