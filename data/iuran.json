@@ -1,6 +1,6 @@
 {
  "posisi_data": "2026-12-24",
- "target": 3175518606,
+ "target": 3281755366,
  "kenaikan_grup": {
   "grup": "G2",
   "persen": 50,
@@ -75,8 +75,8 @@
    "tanggungan": 37500000,
    "komitmen_budget": 627000000,
    "tambahan_rab": 665718606,
-   "tambahan_belanja": 92800000,
-   "kewajiban": 1423018606,
+   "tambahan_belanja": 199036760,
+   "kewajiban": 1529255366,
    "catatan": "Zainal menalangi pembayaran ke vendor HWG, sewa kantor, dan pembelian di luar vendor. Iuran anggota lain yang masuk mengganti talangannya: dibayar Zainal = transfer ke vendor untuk kantor (di luar Coffeeshop) + sewa yang ia bayar + pembelian di luar vendor yang sudah dibayar − iuran anggota lain (24 Des 2026)."
   },
   {
@@ -900,6 +900,14 @@
    "nama": "Azzam",
    "nominal": 9000000,
    "keterangan": ""
+  },
+  {
+   "tanggal": "2026-12-14",
+   "nama": "Ahmad Zainal Rauf",
+   "nominal": 53118380,
+   "keterangan": "DP 50% videotron (pembelian di luar vendor), sementara ditalangi",
+   "langsung": true,
+   "langsung_untuk": "pembelian di luar vendor"
   },
   {
    "tanggal": "2026-12-15",

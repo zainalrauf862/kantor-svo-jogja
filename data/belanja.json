@@ -49,6 +49,66 @@
           }
         }
       ]
+    },
+    {
+      "id": "videotron",
+      "judul": "Videotron (layar LED)",
+      "penjual": "Orios · Joshua Bernie",
+      "rincian": "LED indoor P2.5, ukuran 4,16 × 2,56 m (10,65 m²) Rp86.261.760 · instalasi Rp15.975.000 · video processor Rp4.000.000",
+      "nilai": 106236760,
+      "tanggal": "2026-12-14",
+      "invoice": "202612015",
+      "ketentuan": "DP 50%, 20% di awal pengerjaan, 30% setelah selesai",
+      "foto": [
+        {
+          "f": "beli-videotron-foto-1",
+          "w": 1446,
+          "h": 684,
+          "ket": "Contoh produk dari brosur penjual"
+        }
+      ],
+      "dok": [
+        {
+          "id": "beli-videotron-inv",
+          "judul": "Invoice 202612015",
+          "pdf": "dok/beli-videotron-invoice-202612015.pdf",
+          "kb": 265,
+          "hal": [
+            {
+              "f": "beli-videotron-inv-p01",
+              "w": 1500,
+              "h": 2024
+            }
+          ]
+        },
+        {
+          "id": "beli-videotron-pnw",
+          "judul": "Penawaran harga",
+          "pdf": "dok/beli-videotron-penawaran.pdf",
+          "kb": 324,
+          "hal": [
+            {
+              "f": "beli-videotron-pnw-p01",
+              "w": 1500,
+              "h": 1875
+            }
+          ]
+        }
+      ],
+      "bayar": [
+        {
+          "tanggal": "2026-12-14",
+          "termin": "DP 50%",
+          "nominal": 53118380,
+          "dari": "Zaratech Global Digi (Mandiri)",
+          "bukti": {
+            "f": "tf-beli-videotron-a",
+            "w": 921,
+            "h": 1606,
+            "ket": "Bukti transfer DP 50%"
+          }
+        }
+      ]
     }
   ]
 }
