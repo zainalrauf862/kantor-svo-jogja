@@ -1,5 +1,5 @@
 {
- "posisi_data": "2026-12-17",
+ "posisi_data": "2026-12-24",
  "target": 3282718606,
  "subsidi_kantor": {
   "nominal": 600000000,
@@ -893,6 +893,30 @@
    "tanggal": "2026-12-16",
    "nama": "Muhammad Rifai",
    "nominal": 8750000,
+   "keterangan": ""
+  },
+  {
+   "tanggal": "2026-12-19",
+   "nama": "Oldy Ray (Ray)",
+   "nominal": 10000000,
+   "keterangan": ""
+  },
+  {
+   "tanggal": "2026-12-21",
+   "nama": "Aqli Qorib Alfarisy",
+   "nominal": 15000000,
+   "keterangan": ""
+  },
+  {
+   "tanggal": "2026-12-23",
+   "nama": "Firdaus (Daus)",
+   "nominal": 12500000,
+   "keterangan": ""
+  },
+  {
+   "tanggal": "2026-12-23",
+   "nama": "Muhamamad Taufiq Nurhidayat (Dayat)",
+   "nominal": 10000000,
    "keterangan": ""
   }
  ],
