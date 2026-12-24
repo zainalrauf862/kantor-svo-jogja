@@ -113,7 +113,8 @@ for a in iu["anggota"]:
     st["Lunas" if d >= a["kewajiban"] else "Sebagian" if d else "Belum bayar"] += 1
 
 # ---------- cek RAB & pembayaran vendor ----------
-rb_nilai = sum(k["nilai"] for k in rb["kontrak"])
+# "di_luar_target": true (Coffeeshop) = tampil di web, tapi tidak masuk target dana kantor maupun talangan
+rb_nilai = sum(k["nilai"] for k in rb["kontrak"] if not k.get("di_luar_target"))
 rb_paid = 0
 if not okdate(rb.get("per_tanggal")):
     err.append("rab.json: per_tanggal harus YYYY-MM-DD.")
@@ -166,7 +167,8 @@ for k in rb["kontrak"]:
                 if not os.path.exists(D("img", "rab", f"{b['bukti']['f']}-{w}.webp")):
                     err.append(f"Bukti transfer hilang: img/rab/{b['bukti']['f']}-{w}.webp")
     kp = sum(b["nominal"] for b in k["bayar"])
-    rb_paid += kp
+    if not k.get("di_luar_target"):
+        rb_paid += kp
     if kp > k["nilai"]:
         err.append(f"rab.json: pembayaran {k['id']} ({kp}) melebihi nilai kontrak ({k['nilai']}).")
     for dk in k["dok"]:
@@ -275,6 +277,9 @@ print(f"  status           : {st}")
 print(f"  biaya (target)   : sewa {rp(rb['sewa']['nominal'])} + kontrak vendor {rp(rb_nilai)}" + f"  (kenaikan RAB dari target lama: subsidi naik {rp(subsidi_naik)} + iuran grup naik {rp(naik_grup)} + ditanggung anggota {rp(tambahan)})")
 print(f"  subsidi kantor   : {rp(sk['nominal'])}" + (f"  ({sk['dasar']})" if sk.get("dasar") else ""))
 print(f"  bayar ke vendor  : {rp(rb_paid)} dari {rp(rb_nilai)}  (sisa {rp(rb_nilai - rb_paid)})")
+for k in rb["kontrak"]:
+    if k.get("di_luar_target"):
+        print(f"  di luar target   : {k['judul']} {rp(k['nilai'])}, dibayar {rp(sum(b['nominal'] for b in k['bayar']))}")
 print(f"  bayar sewa       : {rp(sewa_paid)} dari {rp(rb['sewa']['nominal'])}  (+ subsidi {rp(sk['nominal'])} {sk['status']})")
 if masuk > rb_paid + sewa_paid:
     print(f"  iuran belum dipakai: {rp(masuk - rb_paid - sewa_paid)}  (iuran masuk {rp(masuk)} - transfer ke vendor - bayar sewa)")

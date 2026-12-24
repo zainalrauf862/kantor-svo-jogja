@@ -1,6 +1,6 @@
 {
  "posisi_data": "2026-12-24",
- "target": 3282718606,
+ "target": 3082718606,
  "kenaikan_grup": {
   "grup": "G2",
   "persen": 50,
@@ -74,9 +74,9 @@
    "tarif_jd": 1500000,
    "tanggungan": 37500000,
    "komitmen_budget": 627000000,
-   "tambahan_rab": 865718606,
-   "kewajiban": 1530218606,
-   "catatan": "Zainal menalangi pembayaran ke vendor HWG dan sewa kantor. Iuran anggota lain yang masuk mengganti talangannya: dibayar Zainal = transfer ke vendor + sewa yang ia bayar − iuran anggota lain (24 Des 2026)."
+   "tambahan_rab": 665718606,
+   "kewajiban": 1330218606,
+   "catatan": "Zainal menalangi pembayaran ke vendor HWG dan sewa kantor. Iuran anggota lain yang masuk mengganti talangannya: dibayar Zainal = transfer ke vendor untuk kantor (di luar Coffeeshop) + sewa yang ia bayar − iuran anggota lain (24 Des 2026)."
   },
   {
    "nama": "Kurnia Arridho (Rio)",
@@ -880,8 +880,8 @@
   {
    "tanggal": "2026-12-08",
    "nama": "Ahmad Zainal Rauf",
-   "nominal": 793776879,
-   "keterangan": "Talangan ke vendor HWG = total transfer ke vendor − iuran anggota lain yang sudah masuk",
+   "nominal": 593776879,
+   "keterangan": "Talangan ke vendor HWG = total transfer ke vendor untuk kantor (di luar Coffeeshop) − iuran anggota lain yang sudah masuk",
    "talangan": true,
    "langsung": true,
    "langsung_untuk": "pembayaran ke vendor HWG"

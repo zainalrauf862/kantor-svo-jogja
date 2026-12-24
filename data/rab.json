@@ -437,7 +437,7 @@
     {
       "id": "t4",
       "judul": "Tahap 4 · Fasad Bawah + Percepatan",
-      "lingkup": "Renovasi fasad bawah dan biaya percepatan pekerjaan. Satu SPK dengan Coffee Shop, total SPK Rp320.614.879",
+      "lingkup": "Renovasi fasad bawah dan biaya percepatan pekerjaan. Satu SPK dengan Coffeeshop, total SPK Rp320.614.879",
       "tanggal": "2026-12-04",
       "nilai": 120614879,
       "pph23": 2412298,
@@ -547,8 +547,9 @@
     },
     {
       "id": "t4-coffee",
-      "judul": "Tahap 4 · Coffee Shop",
-      "lingkup": "Pekerjaan coffee shop, dipisah dari Fasad Bawah. Satu SPK dengan Fasad Bawah + Percepatan, total SPK Rp320.614.879",
+      "judul": "Coffeeshop",
+      "di_luar_target": true,
+      "lingkup": "Dicatat terpisah, tidak termasuk target dana kantor. Satu SPK dengan Tahap 4 · Fasad Bawah + Percepatan, total SPK Rp320.614.879",
       "tanggal": "2026-12-04",
       "nilai": 200000000,
       "pph23": 4000000,
@@ -644,7 +645,7 @@
         },
         {
           "tanggal": "2026-12-07",
-          "termin": "Termin 2 (bagian coffee shop, dari transfer Rp150.020.000)",
+          "termin": "Termin 2 (bagian Coffeeshop, dari transfer Rp150.020.000)",
           "nominal": 80000000,
           "dari": "Zaratech Global Digi (Mandiri)",
           "bukti": {
