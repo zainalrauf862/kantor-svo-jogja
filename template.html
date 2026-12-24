@@ -358,6 +358,7 @@ button.meter:hover{background:var(--surface-2)}
 @media (min-width:700px){.gal.solo{grid-template-columns:repeat(3,1fr)}.gal.solo .thumb{grid-column:span 2}}
 .thumb{border:0;padding:0;background:var(--sunk);border-radius:10px;overflow:hidden;aspect-ratio:3/2;position:relative}
 .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.thumb.tegak img{object-fit:contain}
 .thumb:hover img{transform:scale(1.04)}
 .thumb .badge{position:absolute;left:8px;bottom:8px;background:rgba(14,13,12,.62);color:#fff;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;backdrop-filter:blur(4px)}
 .gal.big{grid-template-columns:1fr}
@@ -870,7 +871,7 @@ function renderRingkasan(){
   '<div class="card">' +
     '<div class="card-h"><h2>Pembayaran ke vendor' + (BL.item.length ? " &amp; pembelian lain" : "") + '</h2><button class="link-btn" data-go="rab">RAB Vendor ' + IC.panah.replace('aria-hidden="true"', 'aria-hidden="true" width="16" height="16"') + "</button></div>" +
     '<div class="meters">' + meterRow(RB.vendor, RB.kontrak.length + " pekerjaan", RB.dibayar, RB.nilai, 'data-go="rab"') + (BL.item.length ? meterRow("Pembelian di luar vendor", BL.item.length + " pembelian", BL.dibayar, BL.nilai, 'data-go="belanja"') : "") + "</div>" +
-    (RB.nilai > RB.dibayar || BL.nilai > BL.dibayar ? '<p class="k-sub" style="margin-top:6px">Belum dibayar: ' + esc(joinUniq(RB.kontrak.filter(function(k){ return k.sisa > 0; }).map(function(k){ return (k.dibayar ? "sisa " : "") + k.judul.split(" · ").pop() + " " + rpk(k.sisa); }).concat(BL.item.filter(function(k){ return k.sisa > 0; }).map(function(k){ return (k.dibayar ? "sisa " : "") + k.judul.toLowerCase() + " " + rpk(k.sisa); })))) + ".</p>" : "") +
+    (RB.nilai > RB.dibayar || BL.nilai > BL.dibayar ? '<p class="k-sub" style="margin-top:6px">Belum dibayar: ' + esc(joinUniq(RB.kontrak.filter(function(k){ return k.sisa > 0; }).map(function(k){ return (k.dibayar ? "sisa " : "") + k.judul.split(" · ").pop() + " " + rpk(k.sisa); }).concat(BL.item.filter(function(k){ return k.sisa > 0; }).map(function(k){ return (k.dibayar ? "sisa " : "") + k.judul.charAt(0).toLowerCase() + k.judul.slice(1) + " " + rpk(k.sisa); })))) + ".</p>" : "") +
   "</div>" +
 
   '<div class="card">' +
@@ -1342,8 +1343,8 @@ function docItem(d, k, gal){
 }
 function paysHtml(k, gal){
   return (k.bayar.length ? '<ul class="pays">' + k.bayar.map(function(b){
-        return "<li>" +
-          (b.bukti ? '<button type="button" class="tfb" data-lb="' + gal + '" data-i="' + b._tf + '" aria-label="' + esc("Lihat bukti transfer " + rp(b.nominal) + ", " + tgl(b.tanggal)) + '"><img src="img/rab/' + b.bukti.f + '-640.webp" alt="" loading="lazy" decoding="async"></button>' : '<span class="tfb"></span>') +
+        return (b.bukti ? "<li>" : '<li class="nb">') +
+          (b.bukti ? '<button type="button" class="tfb" data-lb="' + gal + '" data-i="' + b._tf + '" aria-label="' + esc("Lihat bukti transfer " + rp(b.nominal) + ", " + tgl(b.tanggal)) + '"><img src="img/rab/' + b.bukti.f + '-640.webp" alt="" loading="lazy" decoding="async"></button>' : "") +
           '<span class="t">' + esc(b.termin) + '</span><span class="amt num">' + rp(b.nominal) + "</span>" +
           '<span class="meta">' + tglPanjang(b.tanggal) + (b.tgl_kwitansi ? " (tanggal kwitansi)" : "") + " · dari " + esc(b.dari) + "</span>" +
         "</li>";
@@ -1458,7 +1459,7 @@ function renderBelanja(){
       '<div class="k-head"><div><div class="k-no">' + esc(k.penjual) + "</div><h2>" + esc(k.judul) + "</h2></div>" + chip(k.st) + "</div>" +
       '<p class="k-sub">' + esc([k.harga ? k.jumlah + " " + k.satuan + " × " + rp(k.harga) : "", k.rincian || ""].filter(Boolean).join(" · ")) + "</p>" +
       (F.length ? '<div class="gal' + (F.length === 1 ? " solo" : "") + '" style="margin-top:12px">' + F.map(function(f, i){
-        return '<button type="button" class="thumb" data-lb="b:foto:' + esc(k.id) + '" data-i="' + i + '" aria-label="' + esc("Buka foto: " + f.ket) + '"><img src="img/rab/' + f.f + '-640.webp" srcset="' + srcset("img/rab/", f.f) + '" sizes="(min-width:700px) 700px, 100vw" alt="' + esc(f.ket) + '" loading="lazy" decoding="async"></button>';
+        return '<button type="button" class="thumb' + (f.h > f.w ? " tegak" : "") + '" data-lb="b:foto:' + esc(k.id) + '" data-i="' + i + '" aria-label="' + esc("Buka foto: " + f.ket) + '"><img src="img/rab/' + f.f + '-640.webp" srcset="' + srcset("img/rab/", f.f) + '" sizes="(min-width:700px) 700px, 100vw" alt="' + esc(f.ket) + '" loading="lazy" decoding="async"></button>';
       }).join("") + "</div>" : "") +
       nums(k.nilai, k.dibayar) +
       '<div class="k-meta"><span>Tanggal <b>' + tgl(k.tanggal) + "</b></span>" + (k.invoice ? "<span>Invoice <b>" + esc(k.invoice) + "</b></span>" : "") + (k.ketentuan ? "<span>Pembayaran <b>" + esc(k.ketentuan) + "</b></span>" : "") + "</div>" +

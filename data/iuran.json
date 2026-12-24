@@ -1,6 +1,6 @@
 {
  "posisi_data": "2026-12-24",
- "target": 3281755366,
+ "target": 3312232407,
  "kenaikan_grup": {
   "grup": "G2",
   "persen": 50,
@@ -75,8 +75,8 @@
    "tanggungan": 37500000,
    "komitmen_budget": 627000000,
    "tambahan_rab": 665718606,
-   "tambahan_belanja": 199036760,
-   "kewajiban": 1529255366,
+   "tambahan_belanja": 229513801,
+   "kewajiban": 1559732407,
    "catatan": "Zainal membayar dulu kebutuhan kantor (vendor HWG, sewa, dan pembelian di luar vendor), dan semuanya masuk kewajibannya. Yang melebihi kewajiban dasarnya dicatat sebagai tambahan pembayaran untuk kantor dan berkurang saat iuran anggota lain masuk. Dibayar Zainal = transfer ke vendor untuk kantor (di luar Coffeeshop) + sewa yang ia bayar + pembelian di luar vendor yang sudah dibayar − iuran anggota lain (24 Des 2026)."
   },
   {
@@ -896,6 +896,14 @@
    "langsung_untuk": "sewa kantor"
   },
   {
+   "tanggal": "2026-12-10",
+   "nama": "Ahmad Zainal Rauf",
+   "nominal": 5212041,
+   "keterangan": "Kompor, cooker hood, sink, dan stop kran (pembelian di luar vendor)",
+   "langsung": true,
+   "langsung_untuk": "pembelian di luar vendor"
+  },
+  {
    "tanggal": "2026-12-14",
    "nama": "Azzam",
    "nominal": 9000000,
@@ -914,6 +922,14 @@
    "nama": "Ahmad Zainal Rauf",
    "nominal": 46400000,
    "keterangan": "DP 50% meja kerja (pembelian di luar vendor)",
+   "langsung": true,
+   "langsung_untuk": "pembelian di luar vendor"
+  },
+  {
+   "tanggal": "2026-12-15",
+   "nama": "Ahmad Zainal Rauf",
+   "nominal": 7515000,
+   "keterangan": "Infocus Epson EB-W53 (pembelian di luar vendor)",
    "langsung": true,
    "langsung_untuk": "pembelian di luar vendor"
   },
@@ -938,6 +954,14 @@
    "langsung_untuk": "pembayaran ke vendor HWG"
   },
   {
+   "tanggal": "2026-12-18",
+   "nama": "Ahmad Zainal Rauf",
+   "nominal": 1000000,
+   "keterangan": "Proyektor, transfer ke-1 (pembelian di luar vendor)",
+   "langsung": true,
+   "langsung_untuk": "pembelian di luar vendor"
+  },
+  {
    "tanggal": "2026-12-19",
    "nama": "Oldy Ray (Ray)",
    "nominal": 10000000,
@@ -948,6 +972,22 @@
    "nama": "Aqli Qorib Alfarisy",
    "nominal": 15000000,
    "keterangan": ""
+  },
+  {
+   "tanggal": "2026-12-22",
+   "nama": "Ahmad Zainal Rauf",
+   "nominal": 2250000,
+   "keterangan": "Proyektor, transfer ke-2 (pembelian di luar vendor)",
+   "langsung": true,
+   "langsung_untuk": "pembelian di luar vendor"
+  },
+  {
+   "tanggal": "2026-12-23",
+   "nama": "Ahmad Zainal Rauf",
+   "nominal": 14500000,
+   "keterangan": "Kulkas dan dispenser (pembelian di luar vendor)",
+   "langsung": true,
+   "langsung_untuk": "pembelian di luar vendor"
   },
   {
    "tanggal": "2026-12-23",

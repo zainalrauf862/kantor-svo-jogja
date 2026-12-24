@@ -109,6 +109,208 @@
           }
         }
       ]
+    },
+    {
+      "id": "kulkas-dispenser",
+      "judul": "Kulkas & dispenser",
+      "penjual": "UFO Elektronika",
+      "rincian": "Kulkas Electrolux EQE4901B-A Rp12.150.000 (setelah cashback Rp1.000.000) · dispenser Modena DD1314BABK Rp2.350.000",
+      "nilai": 14500000,
+      "tanggal": "2026-12-23",
+      "invoice": "INV.JGJ2612/04021",
+      "foto": [
+        {
+          "f": "beli-kulkas-foto-1",
+          "w": 485,
+          "h": 990,
+          "ket": "Kulkas Electrolux 4 pintu"
+        },
+        {
+          "f": "beli-dispenser-foto-1",
+          "w": 362,
+          "h": 897,
+          "ket": "Dispenser Modena galon bawah"
+        }
+      ],
+      "dok": [
+        {
+          "id": "beli-kulkas-dispenser-nota",
+          "judul": "Nota UFO Elektronika",
+          "pdf": "dok/beli-kulkas-dispenser-nota.pdf",
+          "kb": 326,
+          "hal": [
+            {
+              "f": "beli-kulkas-dispenser-nota-p01",
+              "w": 1000,
+              "h": 3300
+            }
+          ]
+        }
+      ],
+      "bayar": [
+        {
+          "tanggal": "2026-12-23",
+          "termin": "Lunas (cap LUNAS di nota)",
+          "nominal": 14500000,
+          "dari": "Ahmad Zainal Rauf"
+        }
+      ]
+    },
+    {
+      "id": "kompor-cooker-hood",
+      "judul": "Kompor & cooker hood",
+      "penjual": "Qhomemart Yogyakarta",
+      "rincian": "Kompor tanam 2 tungku Rp2.257.500 · cooker hood Rp1.267.500 · potongan voucher Rp100.000",
+      "nilai": 3425000,
+      "tanggal": "2026-11-24",
+      "invoice": "SO261124/027",
+      "foto": [],
+      "dok": [
+        {
+          "id": "beli-kompor-cooker-hood-nota",
+          "judul": "Nota kompor & cooker hood",
+          "pdf": "dok/beli-kompor-cooker-hood-nota.pdf",
+          "kb": 256,
+          "hal": [
+            {
+              "f": "beli-kompor-cooker-hood-nota-p01",
+              "w": 565,
+              "h": 1600
+            }
+          ]
+        }
+      ],
+      "bayar": [
+        {
+          "tanggal": "2026-12-10",
+          "termin": "Lunas, bagian dari satu transfer Rp5.212.041 (dengan sink & stop kran)",
+          "nominal": 3425000,
+          "dari": "Ahmad Zainal Rauf (Mandiri), ditransfer ke Cynthia",
+          "bukti": {
+            "f": "tf-beli-dapur-a",
+            "w": 1206,
+            "h": 1485,
+            "ket": "Bukti transfer kompor, cooker hood, sink & stop kran"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sink-stop-kran",
+      "judul": "Sink & stop kran",
+      "penjual": "Qhomemart Yogyakarta",
+      "rincian": "Sink stainless steel Rp1.686.750 · stop kran ½ inci Rp100.291",
+      "nilai": 1787041,
+      "tanggal": "2026-11-24",
+      "invoice": "SO261124/327",
+      "foto": [],
+      "dok": [
+        {
+          "id": "beli-sink-stop-kran-nota",
+          "judul": "Nota sink & stop kran",
+          "pdf": "dok/beli-sink-stop-kran-nota.pdf",
+          "kb": 177,
+          "hal": [
+            {
+              "f": "beli-sink-stop-kran-nota-p01",
+              "w": 524,
+              "h": 1600
+            }
+          ]
+        }
+      ],
+      "bayar": [
+        {
+          "tanggal": "2026-12-10",
+          "termin": "Lunas, bagian dari satu transfer Rp5.212.041 (dengan kompor & cooker hood)",
+          "nominal": 1787041,
+          "dari": "Ahmad Zainal Rauf (Mandiri), ditransfer ke Cynthia",
+          "bukti": {
+            "f": "tf-beli-dapur-a",
+            "w": 1206,
+            "h": 1485,
+            "ket": "Bukti transfer kompor, cooker hood, sink & stop kran"
+          }
+        }
+      ]
+    },
+    {
+      "id": "infocus-epson",
+      "judul": "Infocus Epson",
+      "penjual": "ELS.ID · CV Sukses Sejati Computama",
+      "rincian": "Proyektor Epson EB-W53",
+      "jumlah": 1,
+      "satuan": "unit",
+      "harga": 7515000,
+      "nilai": 7515000,
+      "tanggal": "2026-12-15",
+      "invoice": "JL-YGY-261215-0073",
+      "foto": [],
+      "dok": [
+        {
+          "id": "beli-infocus-epson-faktur",
+          "judul": "Faktur infocus Epson",
+          "pdf": "dok/beli-infocus-epson-faktur.pdf",
+          "kb": 151,
+          "hal": [
+            {
+              "f": "beli-infocus-epson-faktur-p01",
+              "w": 1465,
+              "h": 800
+            }
+          ]
+        }
+      ],
+      "bayar": [
+        {
+          "tanggal": "2026-12-15",
+          "termin": "Lunas",
+          "nominal": 7515000,
+          "dari": "Ahmad Zainal Rauf (Mandiri)",
+          "bukti": {
+            "f": "tf-beli-epson-a",
+            "w": 1206,
+            "h": 1485,
+            "ket": "Bukti transfer infocus Epson"
+          }
+        }
+      ]
+    },
+    {
+      "id": "proyektor",
+      "judul": "Proyektor",
+      "penjual": "ELS.ID · CV Sukses Sejati Computama",
+      "rincian": "Pembelian terpisah dari infocus Epson, dibayar dalam 2 transfer · nota belum ada",
+      "nilai": 3250000,
+      "tanggal": "2026-12-18",
+      "foto": [],
+      "dok": [],
+      "bayar": [
+        {
+          "tanggal": "2026-12-18",
+          "termin": "Transfer ke-1",
+          "nominal": 1000000,
+          "dari": "Ahmad Zainal Rauf (Mandiri)",
+          "bukti": {
+            "f": "tf-beli-proyektor-a",
+            "w": 1206,
+            "h": 1485,
+            "ket": "Bukti transfer ke-1"
+          }
+        },
+        {
+          "tanggal": "2026-12-22",
+          "termin": "Transfer ke-2",
+          "nominal": 2250000,
+          "dari": "Ahmad Zainal Rauf (Mandiri)",
+          "bukti": {
+            "f": "tf-beli-proyektor-b",
+            "w": 1206,
+            "h": 1485,
+            "ket": "Bukti transfer ke-2"
+          }
+        }
+      ]
     }
   ]
 }
