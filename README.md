@@ -37,6 +37,7 @@ Status (Lunas / Sebagian / Belum bayar), total dibayar, dan sisa **dihitung otom
    berbeda ("Pembayaran ke-1"/"ke-2"). Bayar lebih dari kewajiban → tambah `"lebih_ok": true`.
    Pembayaran berupa barang/jasa langsung (bukan uang ke kas) → `"langsung": true, "langsung_untuk": "..."`
    (muncul sebagai catatan di bawah angka terkumpul).
+   **Setiap pembayaran anggota lain juga mengurangi nominal baris `"talangan": true` milik Zainal** (lihat no. 4).
 2. **Subsidi kantor diterima** — isi `subsidi_kantor.diterima` (angka, ≤ nominal) dan `status` berupa frasa
    huruf kecil yang pas di kalimat "Subsidi kantor RpX <status>.", mis. "sudah diterima".
    Sejak 8 Des 2026 subsidi = 50% sewa kantor (`persen_sewa: 50`, dicek build.py); `nominal_lama` (Rp275 jt)
@@ -52,15 +53,12 @@ Status (Lunas / Sebagian / Belum bayar), total dibayar, dan sisa **dihitung otom
      atas permintaan pemilik 8 Des 2026, dipasang apa adanya tanpa sensor).
 4. **RAB / pembayaran vendor** — `data/rab.json`: pembayaran baru ke vendor → tambah baris di `kontrak[].bayar`
    (urut tanggal) `{"tanggal", "termin", "nominal", "dari", "bukti": {"f", "ket", "w", "h"}}`; kontrak baru → tambah
-   di `kontrak[]`. **`target` di iuran.json harus = `sewa.nominal` + total `nilai` kontrak + total `kenaikan_grup` anggota
-   (dana cadangan)**, dan `(sewa + kontrak) − target_lama` harus = (`subsidi_kantor.nominal − nominal_lama`) + total `tambahan_rab` anggota
-   (kenaikan RAB: sebagian ditutup subsidi 50% sewa, sisanya ditanggung Zainal, 8 Des 2026).
-   **Aturan pemilik (8 Des 2026):** bayar langsung Zainal KE VENDOR = total transfer ke vendor − iuran anggota lain
-   (ditambah sewa yang ia bayar, lihat di bawah).
-   Kalau ada transfer vendor / iuran baru, hitung ulang dan tambahkan baris selisih untuk Zainal
-   (`"langsung": true, "langsung_untuk": "pembayaran ke vendor HWG"`). build.py memberi PERHATIAN kalau
-   total iuran < transfer ke vendor + bayar sewa; kalau lebih, selisihnya dicetak sebagai "iuran belum dipakai"
-   (iuran baru yang belum dipakai bayar vendor/sewa tidak mengubah angka Zainal, kecuali pemilik minta).
+   di `kontrak[]`. **`target` di iuran.json harus = `sewa.nominal` + total `nilai` kontrak**, dan `(sewa + kontrak) − target_lama` harus = (`subsidi_kantor.nominal − nominal_lama`) + total `tambahan_rab` anggota
+   + total `kenaikan_grup` anggota
+   (kenaikan RAB: ditutup subsidi 50% sewa dan kenaikan iuran G2, sisanya ditanggung Zainal).
+   **Aturan pemilik (24 Des 2026): Zainal menalangi dulu.** Baris `"talangan": true` (tepat satu, atas nama
+   Zainal) = transfer ke vendor − iuran anggota lain; sewa Rp600 jt tetap baris terpisah. Tiap ada iuran anggota lain atau transfer vendor
+   baru, nominal baris itu wajib disesuaikan; build.py GAGAL dan menyebutkan angka yang benar kalau belum.
    PPh 23 (2%) dicatat per kontrak (`pph23`) tapi di luar target.
    **Sewa kantor** — pembayaran sewa dari anggota dicatat di `sewa.bayar` (`{"tanggal", "termin", "nominal", "dari",
    "tgl_dicatat"?}`) DAN sebagai baris pembayaran di iuran.json (`"langsung": true, "langsung_untuk": "sewa kantor"`).
@@ -78,5 +76,5 @@ total kewajiban + subsidi harus sama dengan `target`.
 
 **Kenaikan iuran G2 50% (keputusan pemilik, 24 Des 2026):** aturannya di `kenaikan_grup` (iuran.json: grup, persen, tanggal, untuk);
 nominal per orang di `anggota[].kenaikan_grup` = 50% × (pribadi + tanggungan + komitmen). Kurnia Arridho (Rio) digenapkan
-jadi Rp200 jt (`"kenaikan_genap": true`). Total Rp192 jt = dana cadangan di atas RAB: `target` ikut naik, tanggungan Zainal tetap.
+jadi Rp200 jt (`"kenaikan_genap": true`). Total Rp192 jt mengurangi `tambahan_rab` Zainal; `target` tetap = sewa + kontrak vendor.
 Anggota G2 baru wajib diberi `kenaikan_grup` juga (dicek build.py).
