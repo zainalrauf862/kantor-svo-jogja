@@ -150,9 +150,15 @@
       "bayar": [
         {
           "tanggal": "2026-12-23",
-          "termin": "Lunas (cap LUNAS di nota)",
+          "termin": "Lunas",
           "nominal": 14500000,
-          "dari": "Ahmad Zainal Rauf"
+          "dari": "Ahmad Zainal Rauf (Mandiri)",
+          "bukti": {
+            "f": "tf-beli-kulkas-a",
+            "w": 1206,
+            "h": 1485,
+            "ket": "Bukti transfer kulkas & dispenser"
+          }
         }
       ]
     },
@@ -308,6 +314,30 @@
             "w": 1206,
             "h": 1485,
             "ket": "Bukti transfer ke-2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sajadah-musholla",
+      "judul": "Sajadah musholla",
+      "penjual": "Ahmad Roihan Prabowo",
+      "rincian": "Sajadah musholla sepanjang 15 meter · nota belum ada",
+      "nilai": 5250000,
+      "tanggal": "2026-12-23",
+      "foto": [],
+      "dok": [],
+      "bayar": [
+        {
+          "tanggal": "2026-12-23",
+          "termin": "Lunas",
+          "nominal": 5250000,
+          "dari": "Ahmad Zainal Rauf (Mandiri)",
+          "bukti": {
+            "f": "tf-beli-sajadah-a",
+            "w": 1206,
+            "h": 1485,
+            "ket": "Bukti transfer sajadah musholla"
           }
         }
       ]

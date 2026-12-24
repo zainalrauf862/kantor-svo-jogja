@@ -1,6 +1,6 @@
 {
  "posisi_data": "2026-12-24",
- "target": 3312232407,
+ "target": 3317482407,
  "kenaikan_grup": {
   "grup": "G2",
   "persen": 50,
@@ -75,8 +75,8 @@
    "tanggungan": 37500000,
    "komitmen_budget": 627000000,
    "tambahan_rab": 665718606,
-   "tambahan_belanja": 229513801,
-   "kewajiban": 1559732407,
+   "tambahan_belanja": 234763801,
+   "kewajiban": 1564982407,
    "catatan": "Zainal membayar dulu kebutuhan kantor (vendor HWG, sewa, dan pembelian di luar vendor), dan semuanya masuk kewajibannya. Yang melebihi kewajiban dasarnya dicatat sebagai tambahan pembayaran untuk kantor dan berkurang saat iuran anggota lain masuk. Dibayar Zainal = transfer ke vendor untuk kantor (di luar Coffeeshop) + sewa yang ia bayar + pembelian di luar vendor yang sudah dibayar − iuran anggota lain (24 Des 2026)."
   },
   {
@@ -986,6 +986,14 @@
    "nama": "Ahmad Zainal Rauf",
    "nominal": 14500000,
    "keterangan": "Kulkas dan dispenser (pembelian di luar vendor)",
+   "langsung": true,
+   "langsung_untuk": "pembelian di luar vendor"
+  },
+  {
+   "tanggal": "2026-12-23",
+   "nama": "Ahmad Zainal Rauf",
+   "nominal": 5250000,
+   "keterangan": "Sajadah musholla (pembelian di luar vendor)",
    "langsung": true,
    "langsung_untuk": "pembelian di luar vendor"
   },
