@@ -1,6 +1,12 @@
 {
  "posisi_data": "2026-12-24",
- "target": 3282718606,
+ "target": 3474718606,
+ "kenaikan_grup": {
+  "grup": "G2",
+  "persen": 50,
+  "tanggal": "2026-12-24",
+  "untuk": "dana cadangan"
+ },
  "subsidi_kantor": {
   "nominal": 600000000,
   "diterima": 0,
@@ -86,7 +92,9 @@
    "tarif_jd": 1000000,
    "tanggungan": 11000000,
    "komitmen_budget": 110000000,
-   "kewajiban": 121000000,
+   "kenaikan_genap": true,
+   "kenaikan_grup": 79000000,
+   "kewajiban": 200000000,
    "tarif_lama": true
   },
   {
@@ -153,7 +161,8 @@
    "tarif_jd": 0,
    "tanggungan": 7500000,
    "komitmen_budget": 0,
-   "kewajiban": 22500000
+   "kenaikan_grup": 11250000,
+   "kewajiban": 33750000
   },
   {
    "nama": "Muhamamad Taufiq Nurhidayat (Dayat)",
@@ -267,7 +276,8 @@
    "tarif_jd": 0,
    "tanggungan": 10000000,
    "komitmen_budget": 0,
-   "kewajiban": 25000000
+   "kenaikan_grup": 12500000,
+   "kewajiban": 37500000
   },
   {
    "nama": "Muhammad Muslihuddin (Musli)",
@@ -299,7 +309,8 @@
    "tarif_jd": 1500000,
    "tanggungan": 6500000,
    "komitmen_budget": 0,
-   "kewajiban": 21500000
+   "kenaikan_grup": 10750000,
+   "kewajiban": 32250000
   },
   {
    "nama": "M. Uways A.",
@@ -315,7 +326,8 @@
    "tarif_jd": 1500000,
    "tanggungan": 5500000,
    "komitmen_budget": 0,
-   "kewajiban": 20500000
+   "kenaikan_grup": 10250000,
+   "kewajiban": 30750000
   },
   {
    "nama": "Fatimah Almira Firdausi (Mira)",
@@ -363,7 +375,8 @@
    "tarif_jd": 0,
    "tanggungan": 5000000,
    "komitmen_budget": 0,
-   "kewajiban": 20000000
+   "kenaikan_grup": 10000000,
+   "kewajiban": 30000000
   },
   {
    "nama": "Aqli Qorib Alfarisy",
@@ -395,7 +408,8 @@
    "tarif_jd": 0,
    "tanggungan": 2500000,
    "komitmen_budget": 0,
-   "kewajiban": 17500000
+   "kenaikan_grup": 8750000,
+   "kewajiban": 26250000
   },
   {
    "nama": "Oldy Ray (Ray)",
@@ -411,7 +425,8 @@
    "tarif_jd": 0,
    "tanggungan": 2500000,
    "komitmen_budget": 0,
-   "kewajiban": 17500000
+   "kenaikan_grup": 8750000,
+   "kewajiban": 26250000
   },
   {
    "nama": "Ade Wahidin",
@@ -427,7 +442,8 @@
    "tarif_jd": 0,
    "tanggungan": 2500000,
    "komitmen_budget": 0,
-   "kewajiban": 17500000
+   "kenaikan_grup": 8750000,
+   "kewajiban": 26250000
   },
   {
    "nama": "Azzam",
@@ -443,7 +459,8 @@
    "tarif_jd": 0,
    "tanggungan": 2500000,
    "komitmen_budget": 0,
-   "kewajiban": 17500000
+   "kenaikan_grup": 8750000,
+   "kewajiban": 26250000
   },
   {
    "nama": "Ridwan Arifin",
@@ -459,7 +476,8 @@
    "tarif_jd": 0,
    "tanggungan": 0,
    "komitmen_budget": 0,
-   "kewajiban": 15000000
+   "kenaikan_grup": 7500000,
+   "kewajiban": 22500000
   },
   {
    "nama": "Sandy Prabowo",
@@ -507,7 +525,8 @@
    "tarif_jd": 0,
    "tanggungan": 1500000,
    "komitmen_budget": 0,
-   "kewajiban": 6500000
+   "kenaikan_grup": 3250000,
+   "kewajiban": 9750000
   },
   {
    "nama": "Muhammad Timoti",
@@ -635,7 +654,8 @@
    "tarif_jd": 0,
    "tanggungan": 0,
    "komitmen_budget": 0,
-   "kewajiban": 5000000
+   "kenaikan_grup": 2500000,
+   "kewajiban": 7500000
   },
   {
    "nama": "Galan",
@@ -651,7 +671,8 @@
    "tarif_jd": 0,
    "tanggungan": 0,
    "komitmen_budget": 0,
-   "kewajiban": 5000000
+   "kenaikan_grup": 2500000,
+   "kewajiban": 7500000
   },
   {
    "nama": "Hasyim",
@@ -667,7 +688,8 @@
    "tarif_jd": 0,
    "tanggungan": 0,
    "komitmen_budget": 0,
-   "kewajiban": 5000000
+   "kenaikan_grup": 2500000,
+   "kewajiban": 7500000
   },
   {
    "nama": "Nopa Setiyoko B.",
@@ -683,7 +705,8 @@
    "tarif_jd": 0,
    "tanggungan": 0,
    "komitmen_budget": 0,
-   "kewajiban": 5000000
+   "kenaikan_grup": 2500000,
+   "kewajiban": 7500000
   },
   {
    "nama": "Yoga Zepriyanto",
@@ -699,7 +722,8 @@
    "tarif_jd": 0,
    "tanggungan": 0,
    "komitmen_budget": 0,
-   "kewajiban": 5000000
+   "kenaikan_grup": 2500000,
+   "kewajiban": 7500000
   }
  ],
  "pembayaran": [

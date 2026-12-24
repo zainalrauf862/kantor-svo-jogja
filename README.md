@@ -52,8 +52,8 @@ Status (Lunas / Sebagian / Belum bayar), total dibayar, dan sisa **dihitung otom
      atas permintaan pemilik 8 Des 2026, dipasang apa adanya tanpa sensor).
 4. **RAB / pembayaran vendor** — `data/rab.json`: pembayaran baru ke vendor → tambah baris di `kontrak[].bayar`
    (urut tanggal) `{"tanggal", "termin", "nominal", "dari", "bukti": {"f", "ket", "w", "h"}}`; kontrak baru → tambah
-   di `kontrak[]`. **`target` di iuran.json harus = `sewa.nominal` + total `nilai` kontrak**, dan
-   `target − target_lama` harus = (`subsidi_kantor.nominal − nominal_lama`) + total `tambahan_rab` anggota
+   di `kontrak[]`. **`target` di iuran.json harus = `sewa.nominal` + total `nilai` kontrak + total `kenaikan_grup` anggota
+   (dana cadangan)**, dan `(sewa + kontrak) − target_lama` harus = (`subsidi_kantor.nominal − nominal_lama`) + total `tambahan_rab` anggota
    (kenaikan RAB: sebagian ditutup subsidi 50% sewa, sisanya ditanggung Zainal, 8 Des 2026).
    **Aturan pemilik (8 Des 2026):** bayar langsung Zainal KE VENDOR = total transfer ke vendor − iuran anggota lain
    (ditambah sewa yang ia bayar, lihat di bawah).
@@ -72,6 +72,11 @@ Status (Lunas / Sebagian / Belum bayar), total dibayar, dan sisa **dihitung otom
 
 Kalau ada perubahan kewajiban/anggota (simulasi baru), ubah `anggota` di `data/iuran.json`
 (`posisi` persis Komitmen/DE/JD, `grup` G1/G2/-, field opsional: `panggilan`, `tarif_lama`, `luar_struktur`, `catatan`):
-`kewajiban = iuran_pribadi + tanggungan + komitmen_budget + tambahan_rab` (`tambahan_rab` opsional) dan
+`kewajiban = iuran_pribadi + tanggungan + komitmen_budget + tambahan_rab + kenaikan_grup` (dua terakhir opsional) dan
 `tanggungan = staff × tarif_staff + jd_bawah × tarif_jd` — `build.py` mengecek keduanya, dan
 total kewajiban + subsidi harus sama dengan `target`.
+
+**Kenaikan iuran G2 50% (keputusan pemilik, 24 Des 2026):** aturannya di `kenaikan_grup` (iuran.json: grup, persen, tanggal, untuk);
+nominal per orang di `anggota[].kenaikan_grup` = 50% × (pribadi + tanggungan + komitmen). Kurnia Arridho (Rio) digenapkan
+jadi Rp200 jt (`"kenaikan_genap": true`). Total Rp192 jt = dana cadangan di atas RAB: `target` ikut naik, tanggungan Zainal tetap.
+Anggota G2 baru wajib diberi `kenaikan_grup` juga (dicek build.py).

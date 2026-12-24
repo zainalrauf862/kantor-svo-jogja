@@ -63,13 +63,17 @@ if not nonneg_int(sk.get("diterima", 0)) or sk.get("diterima", 0) > sk["nominal"
 if not nonneg_int(sk["nominal"]) or not nonneg_int(sk.get("nominal_lama", 0)):
     err.append("subsidi_kantor.nominal / nominal_lama harus angka >= 0.")
 
+kg = iu.get("kenaikan_grup") or {}
+if kg and (kg.get("grup") not in ("G1", "G2") or not nonneg_int(kg.get("persen")) or not okdate(kg.get("tanggal")) or not kg.get("untuk")):
+    print("GAGAL — kenaikan_grup harus berisi grup G1/G2, persen, tanggal YYYY-MM-DD, dan untuk.")
+    sys.exit(1)
 NUM = ("staff", "jd_bawah", "de_bawah", "iuran_pribadi", "tarif_staff", "tarif_jd", "tanggungan", "komitmen_budget", "kewajiban")
 for a in iu["anggota"]:
     if a["posisi"] not in ("Komitmen", "DE", "JD"):
         err.append(f"{a['nama']}: posisi harus Komitmen / DE / JD.")
     if a["grup"] not in ("G1", "G2", "-"):
         err.append(f"{a['nama']}: grup harus G1 / G2 / -.")
-    bad = [k for k in NUM if not nonneg_int(a.get(k))] + (["tambahan_rab"] if not nonneg_int(a.get("tambahan_rab", 0)) else [])
+    bad = [k for k in NUM if not nonneg_int(a.get(k))] + [k for k in ("tambahan_rab", "kenaikan_grup") if not nonneg_int(a.get(k, 0))]
     if bad:
         err.append(f"{a['nama']}: field harus angka bulat >= 0: {bad}")
         continue
@@ -78,9 +82,17 @@ for a in iu["anggota"]:
     t = a["staff"] * a["tarif_staff"] + a["jd_bawah"] * a["tarif_jd"]
     if t != a["tanggungan"]:
         err.append(f"{a['nama']}: tanggungan {a['tanggungan']} != staff×tarif + JD×tarif ({t})")
-    k = a["iuran_pribadi"] + a["tanggungan"] + a["komitmen_budget"] + a.get("tambahan_rab", 0)
+    dasar = a["iuran_pribadi"] + a["tanggungan"] + a["komitmen_budget"]
+    k = dasar + a.get("tambahan_rab", 0) + a.get("kenaikan_grup", 0)
     if k != a["kewajiban"]:
-        err.append(f"{a['nama']}: kewajiban {a['kewajiban']} != pribadi + tanggungan + komitmen + tambahan_rab ({k})")
+        err.append(f"{a['nama']}: kewajiban {a['kewajiban']} != pribadi + tanggungan + komitmen + tambahan_rab + kenaikan_grup ({k})")
+    # kenaikan iuran satu grup (24 Des 2026: G2 naik 50%); "kenaikan_genap": true = nominalnya digenapkan manual
+    naik = a.get("kenaikan_grup", 0)
+    if a["grup"] != kg.get("grup"):
+        if naik:
+            err.append(f"{a['nama']}: kenaikan_grup hanya untuk grup {kg.get('grup')}.")
+    elif naik * 100 != dasar * kg["persen"] and not (a.get("kenaikan_genap") and naik * 100 > dasar * kg["persen"]):
+        err.append(f"{a['nama']}: kenaikan_grup {naik} != {kg['persen']}% x {dasar}.")
     if paid.get(a["nama"], 0) > a["kewajiban"]:
         if any(p.get("lebih_ok") for p in iu["pembayaran"] if p["nama"] == a["nama"]):
             print(f"  catatan: {a['nama']} membayar lebih dari kewajiban (lebih_ok).")
@@ -103,14 +115,16 @@ rb_nilai = sum(k["nilai"] for k in rb["kontrak"])
 rb_paid = 0
 if not okdate(rb.get("per_tanggal")):
     err.append("rab.json: per_tanggal harus YYYY-MM-DD.")
-if rb["sewa"]["nominal"] + rb_nilai != iu["target"]:
-    err.append(f"Target ({iu['target']}) harus = sewa ({rb['sewa']['nominal']}) + total nilai kontrak vendor ({rb_nilai}).")
+cadangan = sum(a.get("kenaikan_grup", 0) for a in iu["anggota"])  # kenaikan iuran grup = dana cadangan di atas RAB
+rab_total = rb["sewa"]["nominal"] + rb_nilai
+if rab_total + cadangan != iu["target"]:
+    err.append(f"Target ({iu['target']}) harus = sewa ({rb['sewa']['nominal']}) + total nilai kontrak vendor ({rb_nilai}) + dana cadangan dari kenaikan iuran grup ({cadangan}).")
 tambahan = sum(a.get("tambahan_rab", 0) for a in iu["anggota"])
-# kenaikan target = kenaikan subsidi kantor (mis. jadi 50% sewa) + total tambahan_rab anggota (ditanggung Zainal)
+# kenaikan RAB = kenaikan subsidi kantor (mis. jadi 50% sewa) + total tambahan_rab anggota (ditanggung Zainal)
 sk_lama = sk.get("nominal_lama", sk["nominal"])
 subsidi_naik = sk["nominal"] - sk_lama if nonneg_int(sk["nominal"]) and nonneg_int(sk_lama) else 0
-if iu["target"] - rb["target_lama"] != subsidi_naik + tambahan:
-    err.append(f"Kenaikan target ({iu['target'] - rb['target_lama']}) harus = kenaikan subsidi ({subsidi_naik}) + total tambahan_rab anggota ({tambahan}).")
+if rab_total - rb["target_lama"] != subsidi_naik + tambahan:
+    err.append(f"Kenaikan RAB ({rab_total - rb['target_lama']}) harus = kenaikan subsidi ({subsidi_naik}) + total tambahan_rab anggota ({tambahan}).")
 if "persen_sewa" in sk and (not nonneg_int(sk["persen_sewa"]) or sk["nominal"] * 100 != rb["sewa"]["nominal"] * sk["persen_sewa"]):
     err.append(f"subsidi_kantor.nominal ({sk['nominal']}) harus = {sk['persen_sewa']}% x sewa ({rb['sewa']['nominal']}).")
 # pembayaran sewa (dari dana anggota); bagian subsidi (persen_sewa) tidak boleh ikut dicatat di sini
@@ -246,7 +260,7 @@ print(f"  sudah masuk      : {rp(terkumpul)}  ({terkumpul / iu['target'] * 100:.
 print(f"  sisa kewajiban   : {rp(sisa)}")
 print(f"  belum masuk      : {rp(iu['target'] - terkumpul)}")
 print(f"  status           : {st}")
-print(f"  biaya (target)   : sewa {rp(rb['sewa']['nominal'])} + kontrak vendor {rp(rb_nilai)}  (kenaikan dari target lama: subsidi naik {rp(subsidi_naik)} + ditanggung anggota {rp(tambahan)})")
+print(f"  biaya (target)   : sewa {rp(rb['sewa']['nominal'])} + kontrak vendor {rp(rb_nilai)}" + (f" + cadangan {rp(cadangan)} (kenaikan iuran {kg['grup']} {kg['persen']}%)" if cadangan else "") + f"  (kenaikan RAB dari target lama: subsidi naik {rp(subsidi_naik)} + ditanggung anggota {rp(tambahan)})")
 print(f"  subsidi kantor   : {rp(sk['nominal'])}" + (f"  ({sk['dasar']})" if sk.get("dasar") else ""))
 print(f"  bayar ke vendor  : {rp(rb_paid)} dari {rp(rb_nilai)}  (sisa {rp(rb_nilai - rb_paid)})")
 print(f"  bayar sewa       : {rp(sewa_paid)} dari {rp(rb['sewa']['nominal'])}  (+ subsidi {rp(sk['nominal'])} {sk['status']})")
