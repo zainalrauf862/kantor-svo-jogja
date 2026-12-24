@@ -62,9 +62,8 @@ Status (Lunas / Sebagian / Belum bayar), total dibayar, dan sisa **dihitung otom
    nominal baris itu wajib diturunkan. Transfer vendor baru yang ditalangi Zainal = baris Zainal sendiri (`"langsung": true, "langsung_untuk":
    "pembayaran ke vendor HWG"`, contoh 17 Des 2026 Rp300 jt), baris talangan tidak berubah; build.py GAGAL dan menyebutkan angka yang benar kalau belum.
    **Pembelian di luar vendor** (`data/belanja.json`, sejak 24 Des 2026): barang baru = tambah `item[]`, naikkan `target`.
-   JANGAN menambah kewajiban Zainal: **ditanggung bersama semua anggota, sementara ditalangi Zainal** (pemilik, 24 Des 2026). Selama
-   pembagian per orang belum ditentukan, build.py menghitungnya sebagai "bersama"; setelah dibagi, isi `tambahan_belanja` (dan naikkan
-   `kewajiban`) tiap anggota. Tiap pembayaran (DP/pelunasan) dicatat di `item[].bayar`
+   **Ditalangi Zainal: naikkan `tambahan_belanja` + `kewajiban` Zainal sebesar nilainya; iuran anggota lain TIDAK naik** (pemilik, 24 Des 2026).
+   Tiap pembayaran (DP/pelunasan) dicatat di `item[].bayar`
    DAN sebagai baris Zainal di `pembayaran` (`"langsung": true, "langsung_untuk": "pembelian di luar vendor"`, urut tanggal).
    Gambar (foto, halaman invoice, bukti TF) di `img/rab/` berawalan `beli-` / `tf-beli-`; foto dipotong supaya wajah orang tidak tampil.
    SPK Tahap 4 (Rp320.614.879) dipisah atas permintaan pemilik (24 Des 2026): `t4` Fasad Bawah + Percepatan Rp120.614.879 dan

@@ -118,8 +118,8 @@ if not okdate(rb.get("per_tanggal")):
     err.append("rab.json: per_tanggal harus YYYY-MM-DD.")
 naik_grup = sum(a.get("kenaikan_grup", 0) for a in iu["anggota"])  # kenaikan iuran grup (G2) = mengurangi bagian RAB yang ditanggung Zainal
 rab_total = rb["sewa"]["nominal"] + rb_nilai
-# pembelian di luar vendor (belanja.json) = menambah target dana, ditanggung bersama semua anggota;
-# bagian yang sudah dibagi per orang = tambahan_belanja, sisanya "bersama" (belum dibagi)
+# pembelian di luar vendor (belanja.json) = menambah target dana, ditalangi Zainal dan masuk kewajibannya
+# (tambahan_belanja); iuran anggota lain tidak naik. Bagian tanpa tambahan_belanja = "bersama" (belum ada penanggungnya)
 bl_nilai = bl_paid = 0
 bl_ids = set()
 for it in bl["item"]:
@@ -318,7 +318,7 @@ for k in rb["kontrak"]:
     if k.get("di_luar_target"):
         print(f"  di luar target   : {k['judul']} {rp(k['nilai'])}, dibayar {rp(sum(b['nominal'] for b in k['bayar']))}")
 print(f"  bayar sewa       : {rp(sewa_paid)} dari {rp(rb['sewa']['nominal'])}  (+ subsidi {rp(sk['nominal'])} {sk['status']})")
-print(f"  di luar vendor   : {len(bl['item'])} pembelian, {rp(bl_paid)} dari {rp(bl_nilai)}  (sisa {rp(bl_nilai - bl_paid)}; ditanggung bersama, belum dibagi per orang {rp(bl_bersama)})")
+print(f"  di luar vendor   : {len(bl['item'])} pembelian, {rp(bl_paid)} dari {rp(bl_nilai)}  (sisa {rp(bl_nilai - bl_paid)}; masuk kewajiban anggota {rp(tambahan_bl)}, belum ada penanggungnya {rp(bl_bersama)})")
 if masuk > rb_paid + sewa_paid + bl_paid:
     print(f"  iuran belum dipakai: {rp(masuk - rb_paid - sewa_paid - bl_paid)}  (iuran masuk {rp(masuk)} - transfer ke vendor - bayar sewa - pembelian)")
 elif masuk < rb_paid + sewa_paid + bl_paid:
