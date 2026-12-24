@@ -95,7 +95,7 @@ for a in iu["anggota"]:
         err.append(f"{a['nama']}: kenaikan_grup {naik} != {kg['persen']}% x {dasar}.")
     if paid.get(a["nama"], 0) > a["kewajiban"]:
         if any(p.get("talangan") for p in iu["pembayaran"] if p["nama"] == a["nama"]):
-            print(f"  catatan: talangan {a['nama']} melebihi kewajibannya sebesar {paid[a['nama']] - a['kewajiban']} (menunggu iuran anggota lain).")
+            print(f"  catatan: kewajiban {a['nama']} di web = {paid[a['nama']]} (dasar {a['kewajiban']} + tambahan pembayaran {paid[a['nama']] - a['kewajiban']}).")
         elif any(p.get("lebih_ok") for p in iu["pembayaran"] if p["nama"] == a["nama"]):
             print(f"  catatan: {a['nama']} membayar lebih dari kewajiban (lebih_ok).")
         else:

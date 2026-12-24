@@ -61,6 +61,8 @@ Status (Lunas / Sebagian / Belum bayar), total dibayar, dan sisa **dihitung otom
    Zainal) = transfer ke vendor s/d 8 Des 2026 (di luar yang `di_luar_target`) − iuran anggota lain; sewa Rp600 jt tetap baris terpisah. Tiap ada iuran anggota lain,
    nominal baris itu wajib diturunkan. Transfer vendor baru yang ditalangi Zainal = baris Zainal sendiri (`"langsung": true, "langsung_untuk":
    "pembayaran ke vendor HWG"`, contoh 17 Des 2026 Rp300 jt), baris talangan tidak berubah; build.py GAGAL dan menyebutkan angka yang benar kalau belum.
+   **Kata "talangan" untuk Zainal tidak ditampilkan di web** (pemilik, 24 Des 2026): kalau pembayarannya melebihi `kewajiban` di data, selisihnya
+   otomatis digabung ke kewajibannya di web ("Tambahan pembayaran untuk kantor") dan turun lagi saat iuran anggota lain masuk. `kewajiban` di data tetap angka dasar.
    **Pembelian di luar vendor** (`data/belanja.json`, sejak 24 Des 2026): barang baru = tambah `item[]`, naikkan `target`.
    **Ditalangi Zainal: naikkan `tambahan_belanja` + `kewajiban` Zainal sebesar nilainya; iuran anggota lain TIDAK naik** (pemilik, 24 Des 2026).
    Tiap pembayaran (DP/pelunasan) dicatat di `item[].bayar`

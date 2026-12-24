@@ -77,7 +77,7 @@
    "tambahan_rab": 665718606,
    "tambahan_belanja": 199036760,
    "kewajiban": 1529255366,
-   "catatan": "Zainal menalangi pembayaran ke vendor HWG, sewa kantor, dan pembelian di luar vendor. Iuran anggota lain yang masuk mengganti talangannya: dibayar Zainal = transfer ke vendor untuk kantor (di luar Coffeeshop) + sewa yang ia bayar + pembelian di luar vendor yang sudah dibayar − iuran anggota lain (24 Des 2026)."
+   "catatan": "Zainal membayar dulu kebutuhan kantor (vendor HWG, sewa, dan pembelian di luar vendor), dan semuanya masuk kewajibannya. Yang melebihi kewajiban dasarnya dicatat sebagai tambahan pembayaran untuk kantor dan berkurang saat iuran anggota lain masuk. Dibayar Zainal = transfer ke vendor untuk kantor (di luar Coffeeshop) + sewa yang ia bayar + pembelian di luar vendor yang sudah dibayar − iuran anggota lain (24 Des 2026)."
   },
   {
    "nama": "Kurnia Arridho (Rio)",
@@ -882,7 +882,7 @@
    "tanggal": "2026-12-08",
    "nama": "Ahmad Zainal Rauf",
    "nominal": 593776879,
-   "keterangan": "Talangan ke vendor HWG = total transfer ke vendor untuk kantor s/d 8 Des 2026 (di luar Coffeeshop) − iuran anggota lain yang sudah masuk",
+   "keterangan": "Bagian Zainal untuk vendor HWG = total transfer ke vendor untuk kantor s/d 8 Des 2026 (di luar Coffeeshop) − iuran anggota lain yang sudah masuk",
    "talangan": true,
    "langsung": true,
    "langsung_untuk": "pembayaran ke vendor HWG"
@@ -905,7 +905,7 @@
    "tanggal": "2026-12-14",
    "nama": "Ahmad Zainal Rauf",
    "nominal": 53118380,
-   "keterangan": "DP 50% videotron (pembelian di luar vendor), sementara ditalangi",
+   "keterangan": "DP 50% videotron (pembelian di luar vendor)",
    "langsung": true,
    "langsung_untuk": "pembelian di luar vendor"
   },
@@ -913,7 +913,7 @@
    "tanggal": "2026-12-15",
    "nama": "Ahmad Zainal Rauf",
    "nominal": 46400000,
-   "keterangan": "DP 50% meja kerja (pembelian di luar vendor), sementara ditalangi",
+   "keterangan": "DP 50% meja kerja (pembelian di luar vendor)",
    "langsung": true,
    "langsung_untuk": "pembelian di luar vendor"
   },
@@ -933,7 +933,7 @@
    "tanggal": "2026-12-17",
    "nama": "Ahmad Zainal Rauf",
    "nominal": 300000000,
-   "keterangan": "Talangan pembayaran ke-1 Produksi Interior ke vendor HWG",
+   "keterangan": "Pembayaran ke-1 Produksi Interior ke vendor HWG",
    "langsung": true,
    "langsung_untuk": "pembayaran ke vendor HWG"
   },
