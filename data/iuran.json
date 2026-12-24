@@ -1,6 +1,6 @@
 {
  "posisi_data": "2026-12-24",
- "target": 3082718606,
+ "target": 3175518606,
  "kenaikan_grup": {
   "grup": "G2",
   "persen": 50,
@@ -75,8 +75,9 @@
    "tanggungan": 37500000,
    "komitmen_budget": 627000000,
    "tambahan_rab": 665718606,
-   "kewajiban": 1330218606,
-   "catatan": "Zainal menalangi pembayaran ke vendor HWG dan sewa kantor. Iuran anggota lain yang masuk mengganti talangannya: dibayar Zainal = transfer ke vendor untuk kantor (di luar Coffeeshop) + sewa yang ia bayar − iuran anggota lain (24 Des 2026)."
+   "tambahan_belanja": 92800000,
+   "kewajiban": 1423018606,
+   "catatan": "Zainal menalangi pembayaran ke vendor HWG, sewa kantor, dan pembelian di luar vendor. Iuran anggota lain yang masuk mengganti talangannya: dibayar Zainal = transfer ke vendor untuk kantor (di luar Coffeeshop) + sewa yang ia bayar + pembelian di luar vendor − iuran anggota lain (24 Des 2026)."
   },
   {
    "nama": "Kurnia Arridho (Rio)",
@@ -899,6 +900,14 @@
    "nama": "Azzam",
    "nominal": 9000000,
    "keterangan": ""
+  },
+  {
+   "tanggal": "2026-12-15",
+   "nama": "Ahmad Zainal Rauf",
+   "nominal": 46400000,
+   "keterangan": "DP 50% meja kerja (pembelian di luar vendor), sementara ditalangi",
+   "langsung": true,
+   "langsung_untuk": "pembelian di luar vendor"
   },
   {
    "tanggal": "2026-12-15",

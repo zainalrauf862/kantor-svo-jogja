@@ -1,14 +1,14 @@
 # Dashboard Kantor Baru SVO Yogyakarta
 
 Situs statis (GitHub Pages) berisi: ringkasan dana, skema iuran DE/JD, status pembayaran per orang,
-RAB & pembayaran ke vendor (dokumen SPK/RAB, kwitansi, bukti transfer), galeri desain (Render Interior III),
+RAB & pembayaran ke vendor (dokumen SPK/RAB, kwitansi, bukti transfer), pembelian di luar vendor, galeri desain (Render Interior III),
 dan progres renovasi.
 
 - Live: https://zainalrauf862.github.io/kantor-svo-jogja/  (publik tanpa password; tidak diindeks mesin pencari lewat meta `noindex` — robots.txt di subfolder Pages tidak dibaca crawler)
 - Sumber awal data: "Dashboard Dana Kantor SVO Yogyakarta - 23 Oktober 2026.md",
   "Render Interior III - SVO Yogyakarta 19 Okt 2026.pdf", dan ekspor chat WA grup "PROJECT INTERIOR SVO"
   (kontraktor PT HWG Arsitek) untuk timeline renovasi: ekspor ke-1 s/d laporan 22 Okt 2026,
-  ekspor ke-2 (23 Okt – 27 Nov 2026) s/d laporan 27 Nov 2026. Tab RAB & Vendor: dokumen yang dikirim ulang
+  ekspor ke-2 (23 Okt – 27 Nov 2026) s/d laporan 27 Nov 2026. Tab RAB Vendor: dokumen yang dikirim ulang
   Mas Heru (HWG) di chat pribadi 8 Des 2026 (ekspor "WhatsApp Chat - Heru wibowo HWG.zip").
 
 ## Struktur
@@ -20,7 +20,8 @@ dan progres renovasi.
 | `data/desain.json` | Daftar area & gambar render |
 | `data/renovasi.json` | Timeline progres (terbaru di atas) + foto |
 | `data/rab.json` | Biaya kantor: sewa + kontrak vendor (`kontrak[]`: nilai, dokumen `dok[]`, pembayaran `bayar[]` + bukti TF) |
-| `dok/` | PDF asli RAB/SPK, kwitansi, invoice (ditautkan dari tab RAB & Vendor) |
+| `data/belanja.json` | Pembelian di luar vendor (tab Belanja Lain): `item[]` = barang, penjual, nilai, `foto[]`, `dok[]` (invoice), `bayar[]` + bukti TF |
+| `dok/` | PDF asli RAB/SPK, kwitansi, invoice (ditautkan dari tab RAB Vendor) |
 | `build.py` | Cek konsistensi angka, lalu tulis `index.html` (data ditanam di dalamnya) |
 | `alat/foto_progres.py` | Tambah entri progres + ubah foto ke WebP 640/1600 px |
 | `alat/rab_dokumen.py` | Contoh skrip: salin PDF ke `dok/`, render tiap halaman PDF + bukti TF ke `img/rab/` |
@@ -49,16 +50,20 @@ Status (Lunas / Sebagian / Belum bayar), total dibayar, dan sisa **dihitung otom
      `~/.venv-svo/bin/python alat/foto_progres.py 2026-10-30 "Judul" foto1.jpg "foto2.jpg=Keterangan" --isi "..." --tahap "Sipil"`
    - Saring foto dari grup kontraktor: JANGAN pasang foto orang tunawisma/ODGJ di gerbang, wajah pekerja close-up,
      plat nomor, label harga, bukti transfer, screenshot chat, atau proyek klien lain. Info harga RAB / fee
-     tidak ditampilkan di tab Renovasi (RAB, SPK, kwitansi & bukti TF ke vendor ada di tab RAB & Vendor —
+     tidak ditampilkan di tab Renovasi (RAB, SPK, kwitansi & bukti TF ke vendor ada di tab RAB Vendor —
      atas permintaan pemilik 8 Des 2026, dipasang apa adanya tanpa sensor).
 4. **RAB / pembayaran vendor** — `data/rab.json`: pembayaran baru ke vendor → tambah baris di `kontrak[].bayar`
    (urut tanggal) `{"tanggal", "termin", "nominal", "dari", "bukti": {"f", "ket", "w", "h"}}`; kontrak baru → tambah
-   di `kontrak[]`. **`target` di iuran.json harus = `sewa.nominal` + total `nilai` kontrak**, dan `(sewa + kontrak) − target_lama` harus = (`subsidi_kantor.nominal − nominal_lama`) + total `tambahan_rab` anggota
+   di `kontrak[]`. **`target` di iuran.json harus = `sewa.nominal` + total `nilai` kontrak + total `nilai` di belanja.json**, dan `(sewa + kontrak) − target_lama` harus = (`subsidi_kantor.nominal − nominal_lama`) + total `tambahan_rab` anggota
    + total `kenaikan_grup` anggota
    (kenaikan RAB: ditutup subsidi 50% sewa dan kenaikan iuran G2, sisanya ditanggung Zainal).
    **Aturan pemilik (24 Des 2026): Zainal menalangi dulu.** Baris `"talangan": true` (tepat satu, atas nama
    Zainal) = transfer ke vendor (di luar yang `di_luar_target`) − iuran anggota lain; sewa Rp600 jt tetap baris terpisah. Tiap ada iuran anggota lain atau transfer vendor
    baru, nominal baris itu wajib disesuaikan; build.py GAGAL dan menyebutkan angka yang benar kalau belum.
+   **Pembelian di luar vendor** (`data/belanja.json`, sejak 24 Des 2026): barang baru = tambah `item[]`, naikkan `target`, dan
+   tambah `tambahan_belanja` + `kewajiban` Zainal sebesar nilainya. Tiap pembayaran (DP/pelunasan) dicatat di `item[].bayar`
+   DAN sebagai baris Zainal di `pembayaran` (`"langsung": true, "langsung_untuk": "pembelian di luar vendor"`, urut tanggal).
+   Gambar (foto, halaman invoice, bukti TF) di `img/rab/` berawalan `beli-` / `tf-beli-`; foto dipotong supaya wajah orang tidak tampil.
    SPK Tahap 4 (Rp320.614.879) dipisah atas permintaan pemilik (24 Des 2026): `t4` Fasad Bawah + Percepatan Rp120.614.879 dan
    `t4-coffee` Coffeeshop Rp200.000.000. Coffeeshop diberi `"di_luar_target": true`: tetap tampil di tab RAB, tapi TIDAK dihitung
    di target dana kantor, total bayar vendor, PPh 23, maupun talangan Zainal. SPK dan bukti transfer Termin 2 dipakai bersama.
@@ -73,7 +78,7 @@ Status (Lunas / Sebagian / Belum bayar), total dibayar, dan sisa **dihitung otom
 
 Kalau ada perubahan kewajiban/anggota (simulasi baru), ubah `anggota` di `data/iuran.json`
 (`posisi` persis Komitmen/DE/JD, `grup` G1/G2/-, field opsional: `panggilan`, `tarif_lama`, `luar_struktur`, `catatan`):
-`kewajiban = iuran_pribadi + tanggungan + komitmen_budget + tambahan_rab + kenaikan_grup` (dua terakhir opsional) dan
+`kewajiban = iuran_pribadi + tanggungan + komitmen_budget + tambahan_rab + tambahan_belanja + kenaikan_grup` (tiga terakhir opsional) dan
 `tanggungan = staff × tarif_staff + jd_bawah × tarif_jd` — `build.py` mengecek keduanya, dan
 total kewajiban + subsidi harus sama dengan `target`.
 

@@ -1,0 +1,54 @@
+{
+  "item": [
+    {
+      "id": "meja-kerja",
+      "judul": "Meja kerja",
+      "penjual": "Omah Meja Custom Industrial",
+      "rincian": "Ukuran 240 × 100 × 75 cm",
+      "jumlah": 29,
+      "satuan": "unit",
+      "harga": 3200000,
+      "nilai": 92800000,
+      "tanggal": "2026-12-15",
+      "invoice": "INV-143",
+      "ketentuan": "DP 50%, sisanya setelah kirim",
+      "foto": [
+        {
+          "f": "beli-meja-foto-1",
+          "w": 1086,
+          "h": 724,
+          "ket": "Meja kerja dari Omah Meja Custom Industrial"
+        }
+      ],
+      "dok": [
+        {
+          "id": "beli-meja-inv",
+          "judul": "Invoice INV-143",
+          "pdf": "dok/beli-meja-kerja-invoice-inv-143.pdf",
+          "kb": 377,
+          "hal": [
+            {
+              "f": "beli-meja-inv-p01",
+              "w": 1600,
+              "h": 2263
+            }
+          ]
+        }
+      ],
+      "bayar": [
+        {
+          "tanggal": "2026-12-15",
+          "termin": "DP 50%",
+          "nominal": 46400000,
+          "dari": "Zaratech Global Digi (Mandiri)",
+          "bukti": {
+            "f": "tf-beli-meja-a",
+            "w": 921,
+            "h": 1835,
+            "ket": "Bukti transfer DP 50%"
+          }
+        }
+      ]
+    }
+  ]
+}

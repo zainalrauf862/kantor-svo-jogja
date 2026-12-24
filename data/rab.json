@@ -660,7 +660,7 @@
     {
       "id": "interior",
       "judul": "Produksi Interior",
-      "lingkup": "Produksi interior (meja kerja, vinyl, pintu, rumah lampu, kabinet, backdrop, kitchen set, dll.)",
+      "lingkup": "Produksi interior tanpa meja kerja (vinyl, pintu, rumah lampu, kabinet, backdrop, kitchen set, dll.)",
       "tanggal": "2026-11-23",
       "nilai": 737441727,
       "pph23": 14748835,
