@@ -505,7 +505,7 @@ footer .wrap{display:grid;gap:4px}
 
 <footer><div class="wrap">
   <div><b>Dashboard Kantor Baru SVO Yogyakarta</b> · <span id="footAsof"></span></div>
-  <div>Angka iuran mengacu pada simulasi iuran final yang sudah disetujui; subsidi kantor dan RAB diperbarui 8 Desember 2026; target dana, iuran grup G2 (naik 50%), dan tanggungan Zainal diperbarui 24 Desember 2026. Tanggal pembayaran = tanggal dicatat.</div>
+  <div>Angka iuran mengacu pada simulasi iuran final yang sudah disetujui; subsidi kantor diperbarui 8 Desember 2026; target dana, iuran grup G2 (naik 50%), pembelian di luar vendor, dan tanggungan Zainal diperbarui 24 Desember 2026. Tanggal pembayaran = tanggal dicatat, atau tanggal transfer kalau ada buktinya.</div>
   <div>Render interior, laporan progres, RAB/SPK &amp; kwitansi: PT HWG Arsitek Indonesia.</div>
 </div></footer>
 
@@ -618,7 +618,7 @@ T.subsidiSisa = Math.max(0, T.subsidi - T.subsidiMasuk);
 T.talanganLebih = sum(P.filter(function(p){ return p.pays.some(function(x){ return x.talangan; }); }), "lebih");
 T.belumMasuk = T.sisa + T.subsidiSisa - T.talanganLebih;
 T.tambahan = sum(P.map(function(p){ return { v: p.tambahan_rab || 0 }; }), "v");
-T.tambahanSisa = sum(P.map(function(p){ return { v: Math.min((p.tambahan_rab || 0) + (p.tambahan_belanja || 0), p.sisa) }; }), "v");
+T.tambahanSisa = sum(P.map(function(p){ return { v: Math.min(p.tambahan_rab || 0, p.sisa) }; }), "v");
 T.tambahanNama = joinUniq(P.filter(function(p){ return p.tambahan_rab; }).map(function(p){ return shortName(p).split(" ").slice(-2, -1)[0] || shortName(p); }));
 T.subsidiNaik = IU.subsidi_kantor.nominal_lama != null ? T.subsidi - IU.subsidi_kantor.nominal_lama : 0;
 T.subsidiPct = IU.subsidi_kantor.persen_sewa ? IU.subsidi_kantor.persen_sewa + "% sewa" : "";
@@ -647,13 +647,17 @@ T.sewaZainal = sum(RB.sewa.bayar.filter(function(b){ return /zainal/i.test(b.dar
 RB.pph = sum(RB.kontrak, "pph23");
 T.langsung = IU.pembayaran.filter(function(p){ return p.langsung; });
 T.langsungSum = sum(T.langsung, "nominal");
-/* pembelian di luar vendor (belanja.json): menambah target, ditanggung lewat tambahan_belanja */
+/* pembelian di luar vendor (belanja.json): menambah target, ditanggung bersama semua anggota, sementara ditalangi Zainal */
 BL.item.forEach(function(k){ k.dibayar = sum(k.bayar, "nominal"); k.sisa = k.nilai - k.dibayar; k.st = k.dibayar >= k.nilai ? "lunas" : k.dibayar ? "sebagian" : "belum"; });
 BL.nilai = sum(BL.item, "nilai"); BL.dibayar = sum(BL.item, "dibayar");
 T.tambahanBeli = sum(P.map(function(p){ return { v: p.tambahan_belanja || 0 }; }), "v");
-T.beliNama = joinUniq(P.filter(function(p){ return p.tambahan_belanja; }).map(function(p){ return shortName(p).split(" ").slice(-2, -1)[0] || shortName(p); }));
-T.beliTalangan = sum(T.langsung.filter(function(x){ return x.langsung_untuk === "pembelian di luar vendor"; }), "nominal");
-var NAIK = "Kenaikan RAB" + (T.tambahanBeli ? " & pembelian" : "");
+T.beliBayar = T.langsung.filter(function(x){ return x.langsung_untuk === "pembelian di luar vendor"; });
+T.beliTalangan = sum(T.beliBayar, "nominal");
+T.beliNama = joinUniq(T.beliBayar.map(function(x){ var n = shortName(P.filter(function(p){ return p.nama === x.nama; })[0]); return n.split(" ").slice(-2, -1)[0] || n; }));
+T.beliBersama = BL.nilai - T.tambahanBeli; /* belum dibagi per orang */
+T.belumMasuk += T.beliBersama;
+T.beliTutup = Math.min(T.beliBersama, T.beliTalangan, T.talanganLebih); /* bagian bersama yang sudah tertutup talangan */
+var BERSAMA = "ditanggung bersama semua anggota" + (T.beliBersama > 0 ? " (pembagian per orang belum ditentukan)" : "");
 T.count = { lunas: 0, sebagian: 0, belum: 0 };
 P.forEach(function(p){ T.count[p.st]++; });
 function byDefault(a, b){ return ORDER[a.st] - ORDER[b.st] || b.kewajiban - a.kewajiban || a.id - b.id; }
@@ -687,7 +691,7 @@ function rincian(p){
   if (p.jd_bawah && p.tarif_jd) L.push(["Tanggungan " + p.jd_bawah + " JD × " + rpk(p.tarif_jd), p.jd_bawah * p.tarif_jd]);
   if (p.tambahan_rab) L.push(["Tambahan kenaikan RAB (" + rpk(RB.target_lama) + " → " + rpk(T.rab) + setelahNaik() + ")", p.tambahan_rab]);
   if (p.tambahan_belanja) L.push(["Pembelian di luar vendor", p.tambahan_belanja]);
-  if (p.kenaikan_grup) L.push(["Kenaikan iuran " + KG.grup + (p.kenaikan_genap ? " (total digenapkan jadi " + rpk(p.kewajiban) + ")" : " " + KG.persen + "%"), p.kenaikan_grup]);
+  if (p.kenaikan_grup) L.push(["Kenaikan iuran " + KG.grup + (p.kenaikan_genap ? " (total digenapkan jadi " + rpk(p.kewajiban - (p.tambahan_belanja || 0)) + ")" : " " + KG.persen + "%"), p.kenaikan_grup]);
   return L;
 }
 
@@ -805,12 +809,13 @@ function meterRow(name, sub, paid, total, attrs){
 function renderRingkasan(){
   var v = $("#v-ringkasan");
   var segs = [
-    { name: "Terkumpul", sub: "iuran yang sudah dibayar" + (T.subsidiMasuk ? " + subsidi diterima" : ""), v: T.iuranEfektif + T.talanganLebih + T.subsidiMasuk, c: "var(--paid)" },
-    { name: "Sisa iuran anggota", sub: "kewajiban yang belum dibayar" + (T.talanganLebih ? ", di luar yang sudah ditalangi" : ""), v: Math.max(0, T.sisa - T.tambahanSisa - T.talanganLebih), c: "var(--remain)" },
-    { name: NAIK, sub: "ditanggung " + T.tambahanNama + (T.tambahanSisa < T.tambahan + T.tambahanBeli ? ", sisa yang belum dibayar" : ", belum dibayar"), v: T.tambahanSisa, c: "var(--s5)" },
+    { name: "Terkumpul", sub: (T.talanganLebih ? "iuran dan talangan" : "iuran") + " yang sudah dibayar" + (T.subsidiMasuk ? " + subsidi diterima" : ""), v: T.iuranEfektif + T.talanganLebih + T.subsidiMasuk, c: "var(--paid)" },
+    { name: "Sisa iuran anggota", sub: "kewajiban yang belum dibayar" + (T.talanganLebih ? ", di luar yang sudah ditalangi" : ""), v: Math.max(0, T.sisa - T.tambahanSisa - (T.talanganLebih - T.beliTutup)), c: "var(--remain)" },
+    { name: "Kenaikan RAB", sub: "ditanggung " + T.tambahanNama + (T.tambahanSisa < T.tambahan ? ", sisa yang belum dibayar" : ", belum dibayar"), v: T.tambahanSisa, c: "var(--s5)" },
+    { name: "Pembelian di luar vendor", sub: "ditanggung bersama, " + (T.beliTutup ? "bagian yang " : "") + "belum terkumpul", v: T.beliBersama - T.beliTutup, c: "var(--s6)" },
     { name: "Subsidi kantor", sub: (T.subsidiPct ? T.subsidiPct + ", " : "") + (T.subsidiMasuk ? "sisa yang belum diterima" : "belum diterima"), v: T.subsidiSisa, cls: "hatch" }
-  ].filter(function(x){ return x.v > 0 || x.name !== NAIK; });
-  var grp = function(key, val){ var arr = P.filter(function(p){ return p[key] === val; }); return { n: arr.length, paid: sum(arr, "dibayar"), kew: sum(arr, "kewajiban") }; };
+  ].filter(function(x){ return x.v > 0 || ["Kenaikan RAB", "Pembelian di luar vendor"].indexOf(x.name) < 0; });
+  var grp = function(key, val){ var arr = P.filter(function(p){ return p[key] === val; }); return { n: arr.length, paid: sum(arr, "dibayar") - (T.talanganLebih ? sum(arr, "lebih") : 0), kew: sum(arr, "kewajiban") }; };
   var pos = [["Komitmen","Komitmen"],["DE","DE"],["JD","JD"]].map(function(x){ var g = grp("posisi", x[0]); g.key = x[0]; g.label = x[1]; return g; });
   var grps = ["G1","G2","-"].map(function(x){ var g = grp("grup", x); g.key = x; g.label = grupLabel(x); return g; }).filter(function(g){ return g.n; });
   var recent = IU.pembayaran.slice().reverse().slice(0, 5);
@@ -826,8 +831,8 @@ function renderRingkasan(){
     '<div class="eyebrow">Dana terkumpul</div>' +
     '<div class="hero-num">' + rp(T.terkumpul) + "</div>" +
     '<div class="hero-sub"><b>' + pct(T.terkumpul / T.target) + "</b> dari target <b>" + rp(T.target) + "</b></div>" +
-    (T.tambahan ? '<div class="inkind">' + IC.info + "<span>Target naik dari <b>" + rpk(RB.target_lama) + "</b> karena RAB bertambah: sewa kantor 2 tahun " + rpk(RB.sewa.nominal) + " + " + RB.kontrak.length + " pekerjaan vendor " + rpk(RB.nilai) + ". " + kenaikanHtml("Selisih") + (BL.nilai ? " Ditambah pembelian di luar vendor <b>" + rp(BL.nilai) + "</b> yang juga ditanggung " + esc(T.beliNama) + "." : "") + ' <a href="#rab" data-go="rab">Lihat RAB Vendor</a>' + (BL.nilai ? ' · <a href="#belanja" data-go="belanja">Lihat Belanja Lain</a>' : "") + "</span></div>" : "") +
-    (T.langsungSum ? '<div class="inkind">' + IC.info + "<span>Termasuk <b>" + rp(T.langsungSum) + "</b> yang ditalangi " + esc(joinUniq(T.langsung.map(function(x){ return x.nama; }))) + " untuk " + esc(joinUniq(T.langsung.map(function(x){ return x.langsung_untuk || "keperluan kantor"; }))) + ". Iuran anggota lain yang masuk mengurangi talangan ini.</span></div>" : "") +
+    (T.tambahan ? '<div class="inkind">' + IC.info + "<span>Target naik dari <b>" + rpk(RB.target_lama) + "</b> karena RAB bertambah: sewa kantor 2 tahun " + rpk(RB.sewa.nominal) + " + " + RB.kontrak.length + " pekerjaan vendor " + rpk(RB.nilai) + ". " + kenaikanHtml("Selisih") + (BL.nilai ? " Ditambah pembelian di luar vendor <b>" + rp(BL.nilai) + "</b> yang " + BERSAMA + "." : "") + ' <a href="#rab" data-go="rab">Lihat RAB Vendor</a>' + (BL.nilai ? ' · <a href="#belanja" data-go="belanja">Lihat Belanja Lain</a>' : "") + "</span></div>" : "") +
+    (T.langsungSum ? '<div class="inkind">' + IC.info + "<span>Termasuk <b>" + rp(T.langsungSum) + "</b> yang " + (T.talanganLebih ? "dibayar " : "ditalangi ") + esc(joinUniq(T.langsung.map(function(x){ return x.nama; }))) + " untuk " + esc(joinUniq(T.langsung.map(function(x){ return x.langsung_untuk || "keperluan kantor"; }))) + (T.talanganLebih ? ": kewajibannya sendiri " + rp(T.langsungSum - T.talanganLebih) + " + talangan <b>" + rp(T.talanganLebih) + "</b>" : "") + ". Iuran anggota lain yang masuk mengurangi talangan ini.</span></div>" : "") +
     stackBar(segs, "Komposisi target dana: " + segs.map(function(s){ return s.name + " " + rp(s.v); }).join(", ")) +
     '<div class="target-line num"><span>Rp0</span><span>Target ' + rpk(T.target) + "</span></div>" +
     legend(segs, T.target) +
@@ -835,9 +840,9 @@ function renderRingkasan(){
 
   '<div class="tiles">' +
     '<button type="button" class="tile go" data-go="rab"><div class="lbl">Target dana</div><div class="val num">' + rpk(T.target) + '</div><div class="note">Sewa 2 tahun + ' + RB.kontrak.length + " pekerjaan vendor" + (BL.item.length ? " + " + BL.item.length + " pembelian lain" : "") + " ›</div></button>" +
-    '<div class="tile"><div class="lbl">Sisa kewajiban anggota</div><div class="val num">' + rpk(T.sisa) + '</div><div class="note">dari kewajiban ' + rpk(T.kewajiban) + (T.tambahanSisa ? " · termasuk " + NAIK.replace("K", "k").replace("&", "dan") + " " + rpk(T.tambahanSisa) : "") + "</div></div>" +
+    '<div class="tile"><div class="lbl">Sisa kewajiban anggota</div><div class="val num">' + rpk(T.sisa) + '</div><div class="note">dari kewajiban ' + rpk(T.kewajiban) + (T.tambahanSisa ? " · termasuk kenaikan RAB " + rpk(T.tambahanSisa) : "") + "</div></div>" +
     '<div class="tile"><div class="lbl">Subsidi kantor</div><div class="val num">' + rpk(T.subsidi) + '</div><div class="note">' + (T.subsidiPct ? T.subsidiPct + " · " : "") + (T.subsidiMasuk >= T.subsidi ? "sudah diterima" : T.subsidiMasuk ? "diterima " + rpk(T.subsidiMasuk) : "belum diterima") + "</div></div>" +
-    '<div class="tile"><div class="lbl">Total belum masuk</div><div class="val num">' + rpk(T.belumMasuk) + '</div><div class="note">' + pct(T.belumMasuk / T.target) + " dari target</div></div>" +
+    '<div class="tile"><div class="lbl">Total belum masuk</div><div class="val num">' + rpk(T.belumMasuk) + '</div><div class="note">' + pct(T.belumMasuk / T.target) + " dari target" + (T.talanganLebih ? " · sudah dikurangi talangan " + rpk(T.talanganLebih) + (T.beliBersama ? ", termasuk pembelian bersama " + rpk(T.beliBersama) : "") : "") + "</div></div>" +
   "</div>" +
 
   '<div class="card">' +
@@ -850,10 +855,10 @@ function renderRingkasan(){
   "</div>" +
 
   '<div class="grid2">' +
-    '<div class="card"><div class="card-h"><h2>Per posisi</h2><span class="aside">dibayar vs kewajiban</span></div><div class="meters">' +
+    '<div class="card"><div class="card-h"><h2>Per posisi</h2><span class="aside">dibayar vs kewajiban' + (T.talanganLebih ? ", di luar talangan" : "") + '</span></div><div class="meters">' +
       pos.map(function(g){ return meterRow(g.label, g.n + " orang", g.paid, g.kew, 'data-filter-pos="' + g.key + '"'); }).join("") +
     "</div></div>" +
-    '<div class="card"><div class="card-h"><h2>Per grup</h2><span class="aside">dibayar vs kewajiban</span></div><div class="meters">' +
+    '<div class="card"><div class="card-h"><h2>Per grup</h2><span class="aside">dibayar vs kewajiban' + (T.talanganLebih ? ", di luar talangan" : "") + '</span></div><div class="meters">' +
       grps.map(function(g){ return meterRow(g.label, g.n + " orang", g.paid, g.kew, 'data-filter-grup="' + g.key + '"'); }).join("") +
     "</div></div>" +
   "</div>" +
@@ -861,7 +866,7 @@ function renderRingkasan(){
   '<div class="card">' +
     '<div class="card-h"><h2>Pembayaran ke vendor' + (BL.item.length ? " &amp; pembelian lain" : "") + '</h2><button class="link-btn" data-go="rab">RAB Vendor ' + IC.panah.replace('aria-hidden="true"', 'aria-hidden="true" width="16" height="16"') + "</button></div>" +
     '<div class="meters">' + meterRow(RB.vendor, RB.kontrak.length + " pekerjaan", RB.dibayar, RB.nilai, 'data-go="rab"') + (BL.item.length ? meterRow("Pembelian di luar vendor", BL.item.length + " pembelian", BL.dibayar, BL.nilai, 'data-go="belanja"') : "") + "</div>" +
-    (RB.nilai > RB.dibayar || BL.nilai > BL.dibayar ? '<p class="k-sub" style="margin-top:6px">Belum dibayar: ' + esc(joinUniq(RB.kontrak.filter(function(k){ return k.sisa > 0; }).map(function(k){ return k.judul.split(" · ").pop() + " " + rpk(k.sisa); }).concat(BL.item.filter(function(k){ return k.sisa > 0; }).map(function(k){ return (k.dibayar ? "sisa " : "") + k.judul.toLowerCase() + " " + rpk(k.sisa); })))) + ".</p>" : "") +
+    (RB.nilai > RB.dibayar || BL.nilai > BL.dibayar ? '<p class="k-sub" style="margin-top:6px">Belum dibayar: ' + esc(joinUniq(RB.kontrak.filter(function(k){ return k.sisa > 0; }).map(function(k){ return (k.dibayar ? "sisa " : "") + k.judul.split(" · ").pop() + " " + rpk(k.sisa); }).concat(BL.item.filter(function(k){ return k.sisa > 0; }).map(function(k){ return (k.dibayar ? "sisa " : "") + k.judul.toLowerCase() + " " + rpk(k.sisa); })))) + ".</p>" : "") +
   "</div>" +
 
   '<div class="card">' +
@@ -892,9 +897,9 @@ function renderSkema(){
   var de = P.filter(function(p){ return p.posisi === "DE"; }), jd = P.filter(function(p){ return p.posisi === "JD"; });
   function subNaik(arr, s){ return s + (arr.some(function(p){ return p.kenaikan_grup; }) ? " & kenaikan " + KG.grup : ""); }
   var src = [
-    { name: "Komitmen " + kom.length + " nama", sub: subNaik(kom, "termasuk tanggungan tim"), v: sum(kom, "kewajiban") - T.tambahan - T.tambahanBeli, c: "var(--s1)" },
+    { name: "Komitmen " + kom.length + " nama", sub: subNaik(kom, "termasuk tanggungan tim"), v: sum(kom, "kewajiban") - T.tambahan, c: "var(--s1)" },
     { name: "Kenaikan RAB", sub: "ditanggung " + T.tambahanNama + setelahNaik(), v: T.tambahan, c: "var(--s5)" },
-    { name: "Pembelian di luar vendor", sub: "ditanggung " + T.beliNama, v: T.tambahanBeli, c: "var(--s6)" },
+    { name: "Pembelian di luar vendor", sub: "ditanggung bersama, belum dibagi per orang", v: T.beliBersama, c: "var(--s6)" },
     { name: "Iuran " + de.length + " DE", sub: subNaik(de, "termasuk tanggungan tim"), v: sum(de, "kewajiban"), c: "var(--s2)" },
     { name: "Iuran " + jd.length + " JD", sub: subNaik(jd, "termasuk tanggungan staff"), v: sum(jd, "kewajiban"), c: "var(--s3)" },
     { name: "Subsidi kantor", sub: (T.subsidiPct ? T.subsidiPct + " dari manajemen · " : "") + IU.subsidi_kantor.status, v: T.subsidi, c: "var(--s4)" }
@@ -921,7 +926,7 @@ function renderSkema(){
   v.innerHTML =
   '<div class="card">' +
     '<div class="card-h"><h2 id="t-skema-h">Dari mana dana ' + rpk(T.target) + "?</h2></div>" +
-    '<p class="lead" style="margin:-6px 0 0">Target dana kantor ditutup dari ' + (["", "satu", "dua", "tiga", "empat", "lima", "enam"][src.length] || src.length) + " sumber berikut." + (T.tambahan ? " Target naik dari " + rpk(RB.target_lama) + " karena RAB bertambah" + (BL.nilai ? " dan ada pembelian di luar vendor" : "") + "; selisihnya ditutup " + joinUniq([T.subsidiNaik > 0 ? "kenaikan subsidi manajemen" : "", T.naikGrup > 0 ? "kenaikan iuran grup " + KG.grup : "", "tanggungan " + esc(T.tambahanNama)].filter(Boolean)) + "." : "") + "</p>" +
+    '<p class="lead" style="margin:-6px 0 0">Target dana kantor ditutup dari ' + (["", "satu", "dua", "tiga", "empat", "lima", "enam"][src.length] || src.length) + " sumber berikut." + (T.tambahan ? " Target naik dari " + rpk(RB.target_lama) + " karena RAB bertambah" + (BL.nilai ? " dan ada pembelian di luar vendor" : "") + "; selisihnya ditutup " + joinUniq([T.subsidiNaik > 0 ? "kenaikan subsidi manajemen" : "", T.naikGrup > 0 ? "kenaikan iuran grup " + KG.grup : "", "tanggungan " + esc(T.tambahanNama)].filter(Boolean)) + (BL.nilai ? ", sedangkan pembelian di luar vendor ditanggung bersama" : "") + "." : "") + "</p>" +
     stackBar(src, "Sumber dana: " + src.map(function(s){ return s.name + " " + rp(s.v); }).join(", ")) +
     legend(src, T.target) +
   "</div>" +
@@ -944,7 +949,7 @@ function renderSkema(){
       '<div class="f-row" style="border-color:var(--s2)"><div class="t">DE</div><div class="eq">' + rpk(tr.iuran_pribadi_de) + " + (staff langsung × " + rpk(tr.tanggungan_staff_oleh_de) + ") + (JD langsung × " + rpk(tr.tanggungan_jd_oleh_de) + ')</div><div class="ex">' + exs(exDE, exDE2) + "</div></div>" +
       '<div class="f-row" style="border-color:var(--s3)"><div class="t">JD</div><div class="eq">' + rpk(tr.iuran_pribadi_jd) + " + (staff langsung × " + rpk(tr.tanggungan_staff_oleh_jd) + ')</div><div class="ex">' + exs(exJD, exJD2) + "</div></div>" +
       '<div class="f-row" style="border-color:var(--s1)"><div class="t">' + kom.length + ' nama komitmen</div><div class="eq">Komitmen budget + tanggungan tim langsung (tanpa iuran pribadi DE)</div><div class="ex">' + exs(exKom) + "</div></div>" +
-      (KG ? '<div class="f-row" style="border-color:var(--s4)"><div class="t">Grup ' + KG.grup + '</div><div class="eq">Hasil hitungan di atas + ' + KG.persen + '%</div><div class="ex">' + exs(exNaik, exNaikJD) + (genap.length ? "<br>" + esc(joinNames(genap.map(shortName))) + ": digenapkan jadi <b>" + rpk(genap[0].kewajiban) + "</b>" : "") + "</div></div>" : "") +
+      (KG ? '<div class="f-row" style="border-color:var(--s4)"><div class="t">Grup ' + KG.grup + '</div><div class="eq">Hasil hitungan di atas + ' + KG.persen + '%</div><div class="ex">' + exs(exNaik, exNaikJD) + (genap.length ? "<br>" + esc(joinNames(genap.map(shortName))) + ": digenapkan jadi <b>" + rpk(genap[0].kewajiban - (genap[0].tambahan_belanja || 0)) + "</b>" : "") + "</div></div>" : "") +
     "</div>" +
   "</div>" +
 
@@ -969,7 +974,7 @@ function renderSkema(){
       return '<li><span class="who">' + esc(p.nama) + '</span><span class="amt num">' + rp(p.kewajiban) + '</span><span class="meta">' + esc(timText(p)) + " · komitmen " + rpk(p.komitmen_budget) + (p.tanggungan ? " + tanggungan " + rpk(p.tanggungan) : "") + (p.tambahan_rab ? " + kenaikan RAB " + rpk(p.tambahan_rab) : "") + (p.tambahan_belanja ? " + pembelian di luar vendor " + rpk(p.tambahan_belanja) : "") + (p.kenaikan_grup ? " + kenaikan " + KG.grup + " " + rpk(p.kenaikan_grup) : "") + (p.tarif_lama ? " · tarif tanggungan " + rpk(p.tarif_staff) + "/staff" : "") + "</span></li>";
     }).join("") + "</ul>" +
     '<div class="total-row num"><span>Total</span><span>' + rp(sum(kom, "kewajiban")) + "</span></div>" +
-    '<div style="font-size:13px;color:var(--muted);margin-top:4px">Komitmen ' + rp(sum(kom, "komitmen_budget")) + " + tanggungan tim " + rp(sum(kom, "tanggungan")) + (T.tambahan ? " + kenaikan RAB " + rp(T.tambahan) : "") + (T.tambahanBeli ? " + pembelian di luar vendor " + rp(T.tambahanBeli) : "") + (kom.some(function(p){ return p.kenaikan_grup; }) ? " + kenaikan " + KG.grup + " " + rp(sum(kom.map(function(p){ return { v: p.kenaikan_grup || 0 }; }), "v")) : "") + "</div>" +
+    '<div style="font-size:13px;color:var(--muted);margin-top:4px">Komitmen ' + rp(sum(kom, "komitmen_budget")) + " + tanggungan tim " + rp(sum(kom, "tanggungan")) + (T.tambahan ? " + kenaikan RAB " + rp(T.tambahan) : "") + (kom.some(function(p){ return p.tambahan_belanja; }) ? " + pembelian di luar vendor " + rp(sum(kom.map(function(p){ return { v: p.tambahan_belanja || 0 }; }), "v")) : "") + (kom.some(function(p){ return p.kenaikan_grup; }) ? " + kenaikan " + KG.grup + " " + rp(sum(kom.map(function(p){ return { v: p.kenaikan_grup || 0 }; }), "v")) : "") + "</div>" +
   "</div>" +
 
   '<div class="card">' +
@@ -977,13 +982,13 @@ function renderSkema(){
     '<ol class="notes">' +
       "<li><b>Tim langsung</b> = anggota yang berada tepat di bawah orang tersebut. Tim milik DE/JD di bawahnya tidak ikut dihitung.</li>" +
       "<li>DE yang berada di bawah seseorang <b>membayar iurannya sendiri</b>, jadi tidak menambah tanggungan atasannya.</li>" +
-      "<li>" + kom.length + " nama komitmen tidak membayar iuran pribadi DE, hanya komitmen budget + tanggungan tim langsungnya" + (T.tambahan || KG ? " (di luar " + joinUniq([T.tambahan ? "kenaikan RAB" : "", T.tambahanBeli ? "pembelian di luar vendor" : "", KG ? "kenaikan iuran grup " + KG.grup : ""].filter(Boolean)) + ")" : "") + ".</li>" +
+      "<li>" + kom.length + " nama komitmen tidak membayar iuran pribadi DE, hanya komitmen budget + tanggungan tim langsungnya" + (T.tambahan || KG ? " (di luar " + joinUniq([T.tambahan ? "kenaikan RAB" : "", BL.nilai ? "pembelian di luar vendor" : "", KG ? "kenaikan iuran grup " + KG.grup : ""].filter(Boolean)) + ")" : "") + ".</li>" +
       (lamaNames ? "<li>" + esc(lamaNames) + " memakai tarif tanggungan " + rpk(IU.tarif.tarif_lama_aldi_fuad_fandu_kurnia.per_staff) + " per staff dan " + rpk(IU.tarif.tarif_lama_aldi_fuad_fandu_kurnia.per_jd) + " per JD. Selisihnya (Rp500 rb per staff/JD) dimasukkan ke komitmen budget Zainal.</li>" : "") +
-      (luarNames ? "<li>" + esc(luarNames) + " berada di luar struktur kantor (tanpa tim), sehingga kewajibannya hanya komitmen budget.</li>" : "") +
-      "<li>Zainal menalangi dulu pembayaran ke vendor HWG" + (T.sewaZainal ? (T.beliTalangan ? ", sewa kantor" : " dan sewa kantor") : "") + (T.beliTalangan ? " dan pembelian di luar vendor" : "") + ". Setiap iuran anggota lain yang masuk mengurangi talangannya, jadi angka dibayar Zainal " + rp(T.langsungSum) + " = transfer ke vendor untuk kantor " + rp(RB.dibayar) + (T.sewaZainal ? " + sewa " + rp(T.sewaZainal) : "") + (BL.dibayar ? " + pembelian di luar vendor " + rp(BL.dibayar) : "") + " − iuran anggota lain " + rp(T.iuranMasuk - T.langsungSum) + (T.sewaZainal ? ". Sewa yang dibayar Zainal " + rp(T.sewaZainal) + (T.subsidiPct && T.sewaZainal + T.subsidi === RB.sewa.nominal ? " (" + (100 - IU.subsidi_kantor.persen_sewa) + "% sewa; " + IU.subsidi_kantor.persen_sewa + "% lainnya subsidi manajemen)" : "") : "") + ".</li>" +
+      (luarNames ? "<li>" + esc(luarNames) + " berada di luar struktur kantor (tanpa tim), sehingga kewajibannya hanya komitmen budget" + (BL.nilai ? " (di luar pembelian bersama)" : "") + ".</li>" : "") +
+      "<li>Zainal menalangi dulu pembayaran ke vendor HWG" + (T.sewaZainal ? (T.beliTalangan ? ", sewa kantor" : " dan sewa kantor") : "") + (T.beliTalangan ? " dan pembelian di luar vendor" : "") + ". Setiap iuran anggota lain yang masuk mengurangi talangannya, jadi angka dibayar Zainal " + rp(T.langsungSum) + " = transfer ke vendor untuk kantor " + rp(RB.dibayar) + (T.sewaZainal ? " + sewa " + rp(T.sewaZainal) : "") + (BL.dibayar ? " + pembelian di luar vendor yang sudah dibayar " + rp(BL.dibayar) : "") + " − iuran anggota lain " + rp(T.iuranMasuk - T.langsungSum) + (T.sewaZainal ? ". Sewa yang dibayar Zainal " + rp(T.sewaZainal) + (T.subsidiPct && T.sewaZainal + T.subsidi === RB.sewa.nominal ? " (" + (100 - IU.subsidi_kantor.persen_sewa) + "% sewa; " + IU.subsidi_kantor.persen_sewa + "% lainnya subsidi manajemen)" : "") : "") + "." + (T.talanganLebih ? " Total yang dibayar Zainal melebihi kewajibannya sendiri; kelebihannya " + rp(T.talanganLebih) + " adalah talangan yang belum terganti." : "") + "</li>" +
       (T.tambahan ? "<li>Kebutuhan dana naik dari " + rp(RB.target_lama) + " menjadi " + rp(T.rab) + " karena RAB bertambah (sewa kantor 2 tahun + " + RB.kontrak.length + " pekerjaan vendor, rinciannya di tab RAB Vendor). " + kenaikanHtml("Selisih") + " Bagian " + esc(T.tambahanNama) + " dicatat sebagai tambahan kewajibannya.</li>" : "") +
-      (BL.nilai ? "<li>Pembelian di luar vendor " + rp(BL.nilai) + " (rinciannya di tab Belanja Lain) menambah target dana menjadi " + rp(T.target) + ". Tambahan ini dicatat sebagai kewajiban " + esc(T.beliNama) + ".</li>" : "") +
-      (T.naikGrup ? "<li>Per " + tgl(KG.tanggal) + ", iuran seluruh anggota grup " + KG.grup + " naik " + KG.persen + "% dari total kewajibannya" + (genap.length ? " (" + esc(joinNames(genap.map(shortName))) + " digenapkan jadi " + rp(genap[0].kewajiban) + ")" : "") + ". Tambahannya " + rp(T.naikGrup) + " " + esc(KG.untuk) + "; target dana tidak berubah.</li>" : "") +
+      (BL.nilai ? "<li>Pembelian di luar vendor " + rp(BL.nilai) + " (rinciannya di tab Belanja Lain) menambah target dana menjadi " + rp(T.target) + ". Tambahan ini " + BERSAMA + (T.beliTalangan ? "; yang sudah dibayar " + rp(T.beliTalangan) + " sementara ditalangi " + esc(T.beliNama) : "") + ".</li>" : "") +
+      (T.naikGrup ? "<li>Per " + tgl(KG.tanggal) + ", iuran seluruh anggota grup " + KG.grup + " naik " + KG.persen + "% dari total kewajibannya" + (genap.length ? " (" + esc(joinNames(genap.map(shortName))) + " digenapkan jadi " + rp(genap[0].kewajiban - (genap[0].tambahan_belanja || 0)) + ")" : "") + ". Tambahannya " + rp(T.naikGrup) + " " + esc(KG.untuk) + "; target dana tidak berubah.</li>" : "") +
       "<li>Subsidi kantor " + rp(T.subsidi) + (IU.subsidi_kantor.dasar ? " (" + esc(IU.subsidi_kantor.dasar) + ")" : "") + " " + esc(IU.subsidi_kantor.status) + ".</li>" +
     "</ol>" +
   "</div>";
@@ -1149,7 +1154,7 @@ function drawPeople(){
   $("#people").innerHTML = arr.length ? arr.map(personRow).join("") : '<li class="empty">Tidak ada nama yang cocok. Coba kata lain atau ubah filter.</li>';
   var all = arr.length === P.length;
   $("#listFoot").innerHTML = "<span>" + (all ? "Semua " + P.length + " orang" : "Menampilkan <b>" + arr.length + "</b> dari " + P.length + " orang") + "</span>" +
-    '<span class="num">Kewajiban <b>' + rpk(sum(arr, "kewajiban")) + "</b> · Dibayar <b>" + rpk(sum(arr, "dibayar")) + "</b> · Sisa <b>" + rpk(sum(arr, "sisa")) + "</b></span>";
+    '<span class="num">Kewajiban <b>' + rpk(sum(arr, "kewajiban")) + "</b> · Dibayar <b>" + rpk(sum(arr, "dibayar")) + "</b> · Sisa <b>" + rpk(sum(arr, "sisa")) + "</b>" + (T.talanganLebih && sum(arr, "lebih") ? " · Ditalangi <b>" + rpk(sum(arr, "lebih")) + "</b>" : "") + "</span>";
 }
 function rekapWA(){
   var url = location.href.split("#")[0];
@@ -1159,9 +1164,9 @@ function rekapWA(){
   out.push("Posisi data: " + tglPanjang(IU.posisi_data));
   out.push("");
   out.push("Terkumpul: " + rp(T.terkumpul) + " (" + pct(T.terkumpul / T.target) + ")");
-  if (T.langsungSum) out.push("(termasuk " + rp(T.langsungSum) + " talangan " + joinUniq(T.langsung.map(function(x){ return x.nama; })) + " untuk " + joinUniq(T.langsung.map(function(x){ return x.langsung_untuk || "keperluan kantor"; })) + ")");
+  if (T.langsungSum) out.push("(termasuk " + rp(T.langsungSum) + (T.talanganLebih ? " yang dibayar " : " talangan ") + joinUniq(T.langsung.map(function(x){ return x.nama; })) + " untuk " + joinUniq(T.langsung.map(function(x){ return x.langsung_untuk || "keperluan kantor"; })) + (T.talanganLebih ? "; " + rp(T.talanganLebih) + " di antaranya talangan" : "") + ")");
   out.push("Target: " + rp(T.target));
-  out.push("Belum masuk: " + rp(T.belumMasuk) + (T.subsidiSisa ? " (termasuk subsidi kantor " + rp(T.subsidiSisa) + " yang belum diterima)" : ""));
+  out.push("Belum masuk: " + rp(T.belumMasuk) + (T.subsidiSisa ? " (termasuk subsidi kantor " + rp(T.subsidiSisa) + " yang belum diterima" + (T.beliBersama ? " dan pembelian bersama " + rp(T.beliBersama) : "") + (T.talanganLebih ? ", sudah dikurangi talangan " + rp(T.talanganLebih) : "") + ")" : ""));
   out.push("");
   out.push("✅ *Lunas (" + T.count.lunas + ")*");
   g("lunas").forEach(function(p, i){ out.push((i + 1) + ". " + p.nama); });
@@ -1402,7 +1407,7 @@ function renderRab(){
   '<div class="card">' +
     '<div class="card-h"><h2>Pembayaran ke vendor</h2><span class="aside">per ' + tgl(RB.per_tanggal) + "</span></div>" +
     '<div class="k-nums" style="margin-top:0"><div><small>Nilai kontrak</small><b class="num">' + rp(RB.nilai) + '</b></div><div><small>Sudah dibayar</small><b class="num">' + rp(RB.dibayar) + '</b></div><div><small>Sisa</small><b class="num">' + rp(RB.nilai - RB.dibayar) + "</b></div></div>" +
-    (zVendor > 0 && lainVendor >= 0 && kasSisa >= 0 ? '<div class="inkind">' + IC.info + "<span>Dari " + rp(RB.dibayar) + " yang sudah ditransfer ke vendor untuk kantor, <b>" + rp(lainVendor) + "</b> sudah tertutup iuran anggota lain dan <b>" + rp(zVendor) + "</b> masih ditalangi " + esc(joinUniq(T.langsung.map(function(x){ return x.nama; }))) + " (per " + tgl(IU.posisi_data) + ")." + (kasSisa > 0 ? " Iuran lain " + rp(kasSisa) + " belum dipakai untuk pembayaran ke vendor maupun sewa." : "") + "</span></div>" : "") +
+    (zVendor > 0 && lainVendor >= 0 && kasSisa >= 0 ? '<div class="inkind">' + IC.info + "<span>Dari " + rp(RB.dibayar) + " yang sudah ditransfer ke vendor untuk kantor, <b>" + rp(lainVendor) + "</b> dari iuran anggota lain dan <b>" + rp(zVendor) + "</b> dibayar " + esc(joinUniq(T.langsung.map(function(x){ return x.nama; }))) + " (per " + tgl(IU.posisi_data) + ")." + (kasSisa > 0 ? " Iuran lain " + rp(kasSisa) + " belum dipakai untuk pembayaran ke vendor maupun sewa." : "") + "</span></div>" : "") +
     '<div class="meters" style="margin-top:10px">' + K.map(function(k){ return meterRow(k.judul, k.st === "lunas" ? "lunas" : k.st === "sebagian" ? "sebagian" : "belum dibayar", k.dibayar, k.nilai, 'data-kontrak="' + esc(k.id) + '"'); }).join("") +
       RB.luar.map(function(k){ return meterRow(k.judul, (k.st === "lunas" ? "lunas" : k.st === "sebagian" ? "sebagian" : "belum dibayar") + " · di luar target", k.dibayar, k.nilai, 'data-kontrak="' + esc(k.id) + '"'); }).join("") + "</div>" +
   "</div>" +
@@ -1440,7 +1445,7 @@ function renderBelanja(){
     '<div class="hero-num">' + rp(BL.nilai) + "</div>" +
     '<div class="hero-sub"><b>' + B.length + " pembelian</b> langsung ke penjual lain, di luar kontrak " + esc(RB.vendor) + "</div>" +
     nums(BL.nilai, BL.dibayar) +
-    (BL.nilai ? '<div class="inkind">' + IC.info + "<span>Nilai ini menambah <b>target dana</b> kantor menjadi <b>" + rp(T.target) + "</b>" + (T.tambahanBeli ? " dan dicatat sebagai tambahan kewajiban " + esc(T.beliNama) : "") + "." + (T.beliTalangan ? " Yang sudah dibayar, <b>" + rp(T.beliTalangan) + "</b>, sementara ditalangi " + esc(T.beliNama) + "." : "") + "</span></div>" : "") +
+    (BL.nilai ? '<div class="inkind">' + IC.info + "<span>Nilai ini menambah <b>target dana</b> kantor menjadi <b>" + rp(T.target) + "</b>" + " dan " + BERSAMA + "." + (T.beliTalangan ? " Yang sudah dibayar, <b>" + rp(T.beliTalangan) + "</b>, sementara ditalangi " + esc(T.beliNama) + "." : "") + "</span></div>" : "") +
     (B.length > 1 ? '<div class="meters" style="margin-top:10px">' + B.map(function(k){ return meterRow(k.judul, k.penjual, k.dibayar, k.nilai, 'data-kontrak="' + esc(k.id) + '"'); }).join("") + "</div>" : "") +
   "</div>" +
   B.map(function(k){

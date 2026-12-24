@@ -1,7 +1,7 @@
 {
-  "per_tanggal": "2026-12-08",
+  "per_tanggal": "2026-12-17",
   "vendor": "PT HWG Arsitek Indonesia",
-  "sumber": "Dokumen RAB/SPK, kwitansi/invoice, dan bukti transfer yang dikirim ulang Mas Heru (PT HWG Arsitek Indonesia) lewat chat WhatsApp, 8 Desember 2026.",
+  "sumber": "Dokumen RAB/SPK, kwitansi/invoice, dan bukti transfer yang dikirim ulang Mas Heru (PT HWG Arsitek Indonesia) lewat chat WhatsApp, 8 Desember 2026; bukti transfer 17 Desember 2026 dari Zainal.",
   "target_lama": 1900000000,
   "sewa": {
     "judul": "Sewa kantor 2 tahun",
@@ -732,7 +732,20 @@
           ]
         }
       ],
-      "bayar": []
+      "bayar": [
+        {
+          "tanggal": "2026-12-17",
+          "termin": "Pembayaran ke-1",
+          "nominal": 300000000,
+          "dari": "Zaratech Global Digi (Mandiri)",
+          "bukti": {
+            "f": "tf-int-a",
+            "ket": "Bukti transfer Mandiri Rp300.000.000",
+            "w": 1070,
+            "h": 578
+          }
+        }
+      ]
     }
   ]
 }

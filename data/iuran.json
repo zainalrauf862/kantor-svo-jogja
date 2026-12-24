@@ -75,9 +75,8 @@
    "tanggungan": 37500000,
    "komitmen_budget": 627000000,
    "tambahan_rab": 665718606,
-   "tambahan_belanja": 92800000,
-   "kewajiban": 1423018606,
-   "catatan": "Zainal menalangi pembayaran ke vendor HWG, sewa kantor, dan pembelian di luar vendor. Iuran anggota lain yang masuk mengganti talangannya: dibayar Zainal = transfer ke vendor untuk kantor (di luar Coffeeshop) + sewa yang ia bayar + pembelian di luar vendor − iuran anggota lain (24 Des 2026)."
+   "kewajiban": 1330218606,
+   "catatan": "Zainal menalangi pembayaran ke vendor HWG, sewa kantor, dan pembelian di luar vendor. Iuran anggota lain yang masuk mengganti talangannya: dibayar Zainal = transfer ke vendor untuk kantor (di luar Coffeeshop) + sewa yang ia bayar + pembelian di luar vendor yang sudah dibayar − iuran anggota lain (24 Des 2026)."
   },
   {
    "nama": "Kurnia Arridho (Rio)",
@@ -882,7 +881,7 @@
    "tanggal": "2026-12-08",
    "nama": "Ahmad Zainal Rauf",
    "nominal": 593776879,
-   "keterangan": "Talangan ke vendor HWG = total transfer ke vendor untuk kantor (di luar Coffeeshop) − iuran anggota lain yang sudah masuk",
+   "keterangan": "Talangan ke vendor HWG = total transfer ke vendor untuk kantor s/d 8 Des 2026 (di luar Coffeeshop) − iuran anggota lain yang sudah masuk",
    "talangan": true,
    "langsung": true,
    "langsung_untuk": "pembayaran ke vendor HWG"
@@ -920,6 +919,14 @@
    "nama": "Muhammad Rifai",
    "nominal": 8750000,
    "keterangan": ""
+  },
+  {
+   "tanggal": "2026-12-17",
+   "nama": "Ahmad Zainal Rauf",
+   "nominal": 300000000,
+   "keterangan": "Talangan pembayaran ke-1 Produksi Interior ke vendor HWG",
+   "langsung": true,
+   "langsung_untuk": "pembayaran ke vendor HWG"
   },
   {
    "tanggal": "2026-12-19",

@@ -102,8 +102,6 @@ for a in iu["anggota"]:
             err.append(f"{a['nama']}: total bayar {paid[a['nama']]} > kewajiban {a['kewajiban']}. Cek baris ganda; kalau memang lebih, beri \"lebih_ok\": true.")
 
 tot_kew = sum(a["kewajiban"] for a in iu["anggota"])
-if tot_kew + iu["subsidi_kantor"]["nominal"] != iu["target"]:
-    err.append(f"Total kewajiban {tot_kew} + subsidi {iu['subsidi_kantor']['nominal']} != target {iu['target']}")
 
 masuk = sum(p["nominal"] for p in iu["pembayaran"])
 sisa = sum(max(0, a["kewajiban"] - paid.get(a["nama"], 0)) for a in iu["anggota"])
@@ -120,7 +118,8 @@ if not okdate(rb.get("per_tanggal")):
     err.append("rab.json: per_tanggal harus YYYY-MM-DD.")
 naik_grup = sum(a.get("kenaikan_grup", 0) for a in iu["anggota"])  # kenaikan iuran grup (G2) = mengurangi bagian RAB yang ditanggung Zainal
 rab_total = rb["sewa"]["nominal"] + rb_nilai
-# pembelian di luar vendor (belanja.json) = menambah target dana, ditanggung lewat tambahan_belanja anggota (Zainal)
+# pembelian di luar vendor (belanja.json) = menambah target dana, ditanggung bersama semua anggota;
+# bagian yang sudah dibagi per orang = tambahan_belanja, sisanya "bersama" (belum dibagi)
 bl_nilai = bl_paid = 0
 bl_ids = set()
 for it in bl["item"]:
@@ -154,8 +153,11 @@ for it in bl["item"]:
 if rab_total + bl_nilai != iu["target"]:
     err.append(f"Target ({iu['target']}) harus = sewa ({rb['sewa']['nominal']}) + total nilai kontrak vendor ({rb_nilai}) + pembelian di luar vendor ({bl_nilai}) = {rab_total + bl_nilai}.")
 tambahan_bl = sum(a.get("tambahan_belanja", 0) for a in iu["anggota"])
-if tambahan_bl != bl_nilai:
-    err.append(f"Total tambahan_belanja anggota ({tambahan_bl}) harus = total pembelian di luar vendor ({bl_nilai}).")
+bl_bersama = bl_nilai - tambahan_bl
+if bl_bersama < 0:
+    err.append(f"Total tambahan_belanja anggota ({tambahan_bl}) melebihi total pembelian di luar vendor ({bl_nilai}).")
+if tot_kew + sk["nominal"] + bl_bersama != iu["target"]:
+    err.append(f"Total kewajiban {tot_kew} + subsidi {sk['nominal']} + pembelian bersama yang belum dibagi {bl_bersama} != target {iu['target']}")
 tambahan = sum(a.get("tambahan_rab", 0) for a in iu["anggota"])
 # kenaikan RAB = kenaikan subsidi kantor (mis. jadi 50% sewa) + total tambahan_rab anggota (ditanggung Zainal)
 sk_lama = sk.get("nominal_lama", sk["nominal"])
@@ -223,7 +225,7 @@ if len(tl) != 1:
 elif nonneg_int(tl[0].get("nominal")):
     harus = rb_paid + sewa_paid + bl_paid - (masuk - tl[0]["nominal"])
     if tl[0]["nominal"] != harus:
-        err.append(f"Baris talangan {tl[0]['nama']} ({tl[0]['nominal']}) harus {harus} (transfer ke vendor {rb_paid} + bayar sewa {sewa_paid} + pembelian di luar vendor {bl_paid} - pembayaran lain {masuk - tl[0]['nominal']})." + ("" if harus > 0 else " Hasilnya <= 0: talangan sudah terganti semua, tanyakan ke pemilik."))
+        err.append(f"Baris talangan {tl[0]['nama']} ({tl[0]['nominal']}) harus {harus} (transfer ke vendor {rb_paid} + bayar sewa {sewa_paid} + pembelian di luar vendor {bl_paid} - pembayaran lain {masuk - tl[0]['nominal']})." + (" Kalau ini pembayaran baru yang ditalangi Zainal, tambahkan baris Zainal sendiri (langsung: true), jangan menaikkan baris talangan." if harus > tl[0]["nominal"] else "" if harus > 0 else " Hasilnya <= 0: kurangi baris langsung Zainal berikutnya (17 Des, Rp300 jt); tanyakan ke pemilik."))
 
 # ---------- cek gambar ----------
 for a in ds["area"]:
@@ -316,7 +318,7 @@ for k in rb["kontrak"]:
     if k.get("di_luar_target"):
         print(f"  di luar target   : {k['judul']} {rp(k['nilai'])}, dibayar {rp(sum(b['nominal'] for b in k['bayar']))}")
 print(f"  bayar sewa       : {rp(sewa_paid)} dari {rp(rb['sewa']['nominal'])}  (+ subsidi {rp(sk['nominal'])} {sk['status']})")
-print(f"  di luar vendor   : {len(bl['item'])} pembelian, {rp(bl_paid)} dari {rp(bl_nilai)}  (sisa {rp(bl_nilai - bl_paid)})")
+print(f"  di luar vendor   : {len(bl['item'])} pembelian, {rp(bl_paid)} dari {rp(bl_nilai)}  (sisa {rp(bl_nilai - bl_paid)}; ditanggung bersama, belum dibagi per orang {rp(bl_bersama)})")
 if masuk > rb_paid + sewa_paid + bl_paid:
     print(f"  iuran belum dipakai: {rp(masuk - rb_paid - sewa_paid - bl_paid)}  (iuran masuk {rp(masuk)} - transfer ke vendor - bayar sewa - pembelian)")
 elif masuk < rb_paid + sewa_paid + bl_paid:
